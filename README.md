@@ -1004,7 +1004,6 @@ out geom;
 **Event:** Techfest 2026-27, IIT Bombay, EV Infra & Green Mobility AI Challenge, Challenge 1: EV Infra Map India. Finale 16-18 December 2026.
 
 **Licences and attribution**
-- Code: no licence file has been added yet; add one before publishing the repository.
 - Data keeps its own licences: OpenStreetMap (c) OpenStreetMap contributors, ODbL; OpenChargeMap, CC BY 4.0; WorldPop, CC BY 4.0. VAHAN, NDMC, BRPL, CEA, Census and DataMeet files are public documents or open data used as cited. ESA WorldCover and VIIRS night lights are credited to their providers.
 - The official Delhi total of 1,919 stations is used only as a benchmark.
 
