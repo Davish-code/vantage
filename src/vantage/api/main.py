@@ -69,6 +69,9 @@ def optimize_live(group: str = "light", plugs: int = 300, crore: float = 0.0, ne
         raise HTTPException(503, f"data file missing: {e.filename}")
 
 @app.get("/")
-def home(): return FileResponse(WEB / "index.html")
+def home(): return FileResponse(WEB / "v2" / "index.html")
+
+@app.get("/legacy")
+def legacy(): return FileResponse(WEB / "index.html")
 
 app.mount("/static", StaticFiles(directory=WEB), name="static")
