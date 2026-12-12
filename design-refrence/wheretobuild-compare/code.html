@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VANTAGE — Where to build</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#0e6a5b",
+            "tertiary-container": "#ae321a",
+            "secondary-fixed-dim": "#a9caee",
+            "outline-variant": "#bec9c5",
+            "on-primary-container": "#99e8d5",
+            "on-surface-variant": "#3f4946",
+            "on-background": "#131e18",
+            "inverse-surface": "#28332d",
+            "surface-container": "#e4f1e7",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb4a4",
+            "on-secondary-fixed-variant": "#284968",
+            "surface-dim": "#d0ddd4",
+            "surface-container-lowest": "#ffffff",
+            "secondary": "#416181",
+            "surface-variant": "#d9e6dc",
+            "tertiary-fixed": "#ffdad3",
+            "on-primary": "#ffffff",
+            "primary": "#005145",
+            "primary-fixed": "#a2f2de",
+            "primary-container": "#0f6b5c",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed": "#3e0500",
+            "on-secondary-container": "#40607f",
+            "on-secondary-fixed": "#001d33",
+            "outline": "#6f7976",
+            "on-tertiary": "#ffffff",
+            "background": "#f0fdf3",
+            "inverse-on-surface": "#e7f4ea",
+            "error-container": "#ffdad6",
+            "surface-container-high": "#dfebe2",
+            "secondary-fixed": "#cfe5ff",
+            "on-primary-fixed-variant": "#005144",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f0fdf3",
+            "on-primary-fixed": "#00201a",
+            "tertiary": "#8c1a04",
+            "on-tertiary-container": "#ffcec4",
+            "secondary-container": "#badaff",
+            "on-surface": "#131e18",
+            "surface-container-highest": "#d9e6dc",
+            "primary-fixed-dim": "#86d5c3",
+            "error": "#ba1a1a",
+            "inverse-primary": "#86d5c3",
+            "on-tertiary-fixed-variant": "#8b1903",
+            "surface": "#f0fdf3",
+            "surface-container-low": "#eaf7ed"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "title-md": [
+              "\"Source Sans 3\""
+            ],
+            "display-lg-mobile": [
+              "Newsreader"
+            ],
+            "body-sm": [
+              "\"Source Sans 3\""
+            ],
+            "headline-md": [
+              "Newsreader"
+            ],
+            "display-lg": [
+              "Newsreader"
+            ],
+            "headline-sm": [
+              "Newsreader"
+            ],
+            "label-lg": [
+              "\"Source Sans 3\""
+            ],
+            "label-md": [
+              "\"Source Sans 3\""
+            ],
+            "body-md": [
+              "\"Source Sans 3\""
+            ],
+            "label-sm": [
+              "\"Source Sans 3\""
+            ],
+            "headline-lg-mobile": [
+              "Newsreader"
+            ],
+            "headline-lg": [
+              "Newsreader"
+            ],
+            "body-lg": [
+              "\"Source Sans 3\""
+            ]
+          },
+          "fontSize": {
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg-mobile": [
+              "30px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "30px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "display-lg": [
+              "40px",
+              {
+                "lineHeight": "46px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "600"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "18px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.03em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "15px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg-mobile": [
+              "26px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "38px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-lg": [
+              "17px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased min-h-screen">
+<!-- Fixed Left Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-60 flex flex-col justify-between py-6 z-40 border-r border-outline-variant dark:border-outline bg-surface-container-low dark:bg-surface-container-high">
+<div>
+<!-- Brand Header -->
+<div class="px-5 pb-6 border-b border-outline-variant">
+<div class="text-headline-md font-headline-md font-semibold text-on-surface dark:text-inverse-on-surface tracking-tight">VANTAGE</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Delhi-NCR EV Charging</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="mt-5 flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span>Map</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+<span>Forecast 2030</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg border-l-4 border-primary dark:border-inverse-primary text-primary dark:text-inverse-primary font-bold pl-3 bg-surface-container transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">add_location_alt</span>
+<span>Where to build</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">pie_chart</span>
+<span>Allocation</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span>Method &amp; trust</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="px-5 pt-4 border-t border-outline-variant flex flex-col gap-3">
+<div class="flex items-start gap-2.5 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] mt-0.5 shrink-0">info</span>
+<span>INDICATIVE · built on public data + stated assumptions</span>
+</div>
+<div class="flex items-center gap-2.5 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] shrink-0">groups</span>
+<span>Team TensorVolt · Techfest 2026-27</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-60 min-h-screen">
+<div class="max-w-[1200px] mx-auto px-8 pt-8 pb-12">
+<!-- Page Header -->
+<header class="mb-6">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Where to build</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1">Which sites to build first, how much it costs, and how sure we are.</p>
+</header>
+<!-- Sticky Secondary Tab Bar -->
+<div class="sticky top-0 z-30 bg-background border-b border-outline-variant mb-6">
+<nav aria-label="Where to build sections" class="flex items-center gap-6 overflow-x-auto">
+<button class="py-3 border-b-2 border-primary text-primary font-label-lg text-label-lg whitespace-nowrap" type="button">Compare methods</button>
+<button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Run the optimizer</button>
+<button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Money</button>
+<button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Where it matters</button>
+<button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Home, fleet and depots</button>
+<button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Highways</button>
+<button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Road-distance check</button>
+</nav>
+</div>
+<!-- 12-Column Bento Grid for Tab Content -->
+<div class="grid grid-cols-12 gap-6">
+<!-- CARD 1: Grouped Horizontal Bar Chart (Full Width) -->
+<section class="col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="border-b border-outline-variant pb-4 mb-6">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">How much better is the VANTAGE optimiser than simple rules?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Share of peak-hour charging demand that can be served with 15 minutes or less average wait, after adding the new plugs. Same judge for all methods. What-if: registry scaled to the full official network.</p>
+</div>
+<!-- Legend -->
+<div class="flex flex-wrap items-center gap-6 mb-6 text-label-md font-label-md text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-surface-container-highest border border-outline-variant inline-block"></span>
+<span>Today</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-5 h-3 bg-surface-variant border border-outline inline-block"></span>
+<span>Simple rules (range)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-primary-container inline-block"></span>
+<span class="text-on-surface">VANTAGE</span>
+</div>
+</div>
+<!-- Grouped Horizontal Bar Chart -->
+<div class="space-y-8">
+<!-- Group 1: 2W/3W slow plugs -->
+<div class="grid grid-cols-12 items-center gap-4">
+<div class="col-span-3">
+<div class="font-title-md text-title-md text-on-surface">2W/3W slow plugs</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">300 plugs added</div>
+</div>
+<div class="col-span-9 space-y-2.5">
+<!-- Today -->
+<div class="flex items-center gap-3">
+<span class="w-24 font-label-md text-label-md text-on-surface-variant">Today</span>
+<div class="flex-1 h-5 bg-surface-container-low relative rounded-lg overflow-hidden">
+<div class="h-full bg-surface-container-highest border-r border-outline" style="width: 38%;"></div>
+</div>
+<span class="w-24 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">38%</span>
+</div>
+<!-- Simple rules band -->
+<div class="flex items-center gap-3">
+<span class="w-24 font-label-md text-label-md text-on-surface-variant">Simple rules</span>
+<div class="flex-1 h-5 bg-surface-container-low relative rounded-lg overflow-hidden">
+<div class="h-full bg-surface-variant border-x border-outline absolute top-0" style="left: 48%; width: 6%;"></div>
+</div>
+<span class="w-24 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">48-54%</span>
+</div>
+<!-- VANTAGE with clean hover tooltip -->
+<div class="flex items-center gap-3 relative group">
+<span class="w-24 font-label-md text-label-md text-primary">VANTAGE</span>
+<div class="flex-1 h-6 bg-surface-container-low relative rounded-lg">
+<div class="h-full bg-primary-container rounded-l-lg cursor-pointer transition-opacity duration-150" data-tooltip="VANTAGE · 66% (300 plugs)" style="width: 66%;"></div>
+<!-- Clean Hover Tooltip -->
+<div class="absolute -top-9 left-[66%] -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2.5 py-1 rounded text-label-sm font-label-sm whitespace-nowrap pointer-events-none z-10">
+                      VANTAGE: 66%
+                    </div>
+</div>
+<span class="w-24 text-right font-label-md text-label-md text-primary tabular-nums">66% (300 plugs)</span>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant"></div>
+<!-- Group 2: Cars fast plugs -->
+<div class="grid grid-cols-12 items-center gap-4">
+<div class="col-span-3">
+<div class="font-title-md text-title-md text-on-surface">Cars fast plugs</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">90 plugs added</div>
+</div>
+<div class="col-span-9 space-y-2.5">
+<!-- Today -->
+<div class="flex items-center gap-3">
+<span class="w-24 font-label-md text-label-md text-on-surface-variant">Today</span>
+<div class="flex-1 h-5 bg-surface-container-low relative rounded-lg overflow-hidden">
+<div class="h-full bg-surface-container-highest border-r border-outline" style="width: 56%;"></div>
+</div>
+<span class="w-24 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">56%</span>
+</div>
+<!-- Simple rules band -->
+<div class="flex items-center gap-3">
+<span class="w-24 font-label-md text-label-md text-on-surface-variant">Simple rules</span>
+<div class="flex-1 h-5 bg-surface-container-low relative rounded-lg overflow-hidden">
+<div class="h-full bg-surface-variant border-x border-outline absolute top-0" style="left: 63%; width: 1%;"></div>
+</div>
+<span class="w-24 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">63-64%</span>
+</div>
+<!-- VANTAGE -->
+<div class="flex items-center gap-3">
+<span class="w-24 font-label-md text-label-md text-primary">VANTAGE</span>
+<div class="flex-1 h-6 bg-surface-container-low relative rounded-lg overflow-hidden">
+<div class="h-full bg-primary-container rounded-l-lg" style="width: 76%;"></div>
+</div>
+<span class="w-24 text-right font-label-md text-label-md text-primary tabular-nums">76% (90 plugs)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Scale Axis -->
+<div class="grid grid-cols-12 gap-4 mt-4">
+<div class="col-span-3"></div>
+<div class="col-span-9 flex justify-between pl-24 pr-24 text-label-sm font-label-sm text-on-surface-variant tabular-nums">
+<span>0%</span>
+<span>25%</span>
+<span>50%</span>
+<span>75%</span>
+<span>100%</span>
+</div>
+</div>
+<!-- Callout -->
+<div class="mt-6 pt-4 border-t border-outline-variant flex items-center gap-2.5 text-body-md font-body-md text-on-surface">
+<span class="w-2 h-2 rounded-full bg-primary-container shrink-0"></span>
+<span class="font-semibold">VANTAGE leads the best simple rule by about 12 points in both groups.</span>
+</div>
+</section>
+<!-- CARD 2: Sensitivity Table (5 cols) -->
+<section class="col-span-12 lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between">
+<div>
+<div class="border-b border-outline-variant pb-4 mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Does the answer hold if charging use is different? (sensitivity)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Charging use is an assumption, so we re-solve at 0.5x, 1x and 2x the baseline sessions per EV. Cells show VANTAGE / best simple rule, % of peak demand served.</p>
+</div>
+<!-- Toggle Switch -->
+<div class="flex items-center justify-between mb-5">
+<label class="font-label-md text-label-md text-on-surface cursor-pointer select-none" for="gap-toggle">Show the gap in points</label>
+<button aria-checked="false" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border border-outline bg-surface-container-low transition-colors duration-150 focus:outline-none" id="gap-toggle" role="switch" type="button">
+<span class="pointer-events-none inline-block h-4 w-4 translate-x-0.5 translate-y-0.5 rounded-full bg-on-surface-variant transition-transform duration-150" id="gap-toggle-knob"></span>
+</button>
+</div>
+<!-- Sensitivity Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant">
+<th class="py-2.5 pr-3 font-label-md text-label-md uppercase text-on-surface-variant">Group</th>
+<th class="py-2.5 px-3 font-label-md text-label-md uppercase text-on-surface-variant text-right">0.5x</th>
+<th class="py-2.5 px-3 font-label-md text-label-md uppercase text-on-surface-variant text-right">1x</th>
+<th class="py-2.5 pl-3 font-label-md text-label-md uppercase text-on-surface-variant text-right">2x</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant tabular-nums">
+<tr>
+<td class="py-3.5 pr-3 font-label-lg text-label-lg text-on-surface">2W/3W</td>
+<td class="py-3.5 px-3 text-right font-body-md text-body-md text-primary bg-surface-container-low sensitivity-cell" data-default="xx / xx" data-gap="+xx pts">xx / xx</td>
+<td class="py-3.5 px-3 text-right font-body-md text-body-md text-primary bg-surface-container-low sensitivity-cell" data-default="xx / xx" data-gap="+xx pts">xx / xx</td>
+<td class="py-3.5 pl-3 text-right font-body-md text-body-md text-primary bg-surface-container-low sensitivity-cell" data-default="xx / xx" data-gap="+xx pts">xx / xx</td>
+</tr>
+<tr>
+<td class="py-3.5 pr-3 font-label-lg text-label-lg text-on-surface">Cars</td>
+<td class="py-3.5 px-3 text-right font-body-md text-body-md text-primary bg-surface-container-low sensitivity-cell" data-default="xx / xx" data-gap="+xx pts">xx / xx</td>
+<td class="py-3.5 px-3 text-right font-body-md text-body-md text-primary bg-surface-container-low sensitivity-cell" data-default="xx / xx" data-gap="+xx pts">xx / xx</td>
+<td class="py-3.5 pl-3 text-right font-body-md text-body-md text-primary bg-surface-container-low sensitivity-cell" data-default="xx / xx" data-gap="+xx pts">xx / xx</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- CARD 3: Equal-budget comparison (7 cols) -->
+<section class="col-span-12 lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="border-b border-outline-variant pb-4 mb-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Equal-budget comparison with 4 baselines and 2 ablations (real Delhi data)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Same demand, same candidate sites, same judge, same budget. Share of peak demand served, at baseline charging use.</p>
+</div>
+<!-- Segmented Control -->
+<div aria-label="Vehicle group" class="inline-flex border border-outline-variant rounded-lg bg-surface-container-low p-0.5 shrink-0" role="group">
+<button class="px-3 py-1.5 rounded text-label-md font-label-md bg-surface-container-lowest text-primary border border-outline-variant seg-btn-3" data-group="2W/3W" type="button">2W/3W</button>
+<button class="px-3 py-1.5 rounded text-label-md font-label-md text-on-surface-variant hover:text-on-surface seg-btn-3" data-group="Cars" type="button">Cars</button>
+</div>
+</div>
+<!-- Ranked Horizontal Bar List -->
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="w-24 font-label-md text-label-md text-primary">VANTAGE</span>
+<div class="flex-1 h-5 bg-surface-container-low rounded-lg overflow-hidden">
+<div class="h-full bg-primary-container" style="width: 78%;"></div>
+</div>
+<span class="w-12 text-right font-label-md text-label-md text-primary tabular-nums">xx%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-24 font-label-md text-label-md text-on-surface-variant">Baseline 1</span>
+<div class="flex-1 h-5 bg-surface-container-low rounded-lg overflow-hidden">
+<div class="h-full bg-surface-container-highest border-r border-outline" style="width: 64%;"></div>
+</div>
+<span class="w-12 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">xx%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-24 font-label-md text-label-md text-on-surface-variant">Baseline 2</span>
+<div class="flex-1 h-5 bg-surface-container-low rounded-lg overflow-hidden">
+<div class="h-full bg-surface-container-highest border-r border-outline" style="width: 60%;"></div>
+</div>
+<span class="w-12 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">xx%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-24 font-label-md text-label-md text-on-surface-variant">Baseline 3</span>
+<div class="flex-1 h-5 bg-surface-container-low rounded-lg overflow-hidden">
+<div class="h-full bg-surface-container-highest border-r border-outline" style="width: 55%;"></div>
+</div>
+<span class="w-12 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">xx%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-24 font-label-md text-label-md text-on-surface-variant">Baseline 4</span>
+<div class="flex-1 h-5 bg-surface-container-low rounded-lg overflow-hidden">
+<div class="h-full bg-surface-container-highest border-r border-outline" style="width: 50%;"></div>
+</div>
+<span class="w-12 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">xx%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-24 font-label-md text-label-md text-on-surface-variant">Ablation 1</span>
+<div class="flex-1 h-5 bg-surface-container-low rounded-lg overflow-hidden">
+<div class="h-full bg-surface-container-highest border-r border-outline" style="width: 46%;"></div>
+</div>
+<span class="w-12 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">xx%</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-24 font-label-md text-label-md text-on-surface-variant">Ablation 2</span>
+<div class="flex-1 h-5 bg-surface-container-low rounded-lg overflow-hidden">
+<div class="h-full bg-surface-container-highest border-r border-outline" style="width: 42%;"></div>
+</div>
+<span class="w-12 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">xx%</span>
+</div>
+</div>
+</section>
+<!-- CARD 4: Coverage vs budget (diminishing returns) (Full Width) -->
+<section class="col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="border-b border-outline-variant pb-4 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Coverage vs budget (diminishing returns)</h2>
+<!-- Segmented Control -->
+<div aria-label="Vehicle group" class="inline-flex border border-outline-variant rounded-lg bg-surface-container-low p-0.5 shrink-0" role="group">
+<button class="px-3 py-1.5 rounded text-label-md font-label-md bg-surface-container-lowest text-primary border border-outline-variant seg-btn-4" data-group="2W/3W" type="button">2W/3W</button>
+<button class="px-3 py-1.5 rounded text-label-md font-label-md text-on-surface-variant hover:text-on-surface seg-btn-4" data-group="Cars" type="button">Cars</button>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-6 items-center">
+<!-- Line Chart Area -->
+<div class="col-span-12 lg:col-span-8">
+<div class="relative border-l border-b border-outline-variant h-60 pl-4 pb-4">
+<!-- Y-axis label -->
+<div class="absolute -left-2 top-1/2 -translate-y-1/2 -rotate-90 origin-center font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">share of demand served</div>
+<!-- SVG Line Chart -->
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 600 200">
+<!-- Horizontal Gridlines -->
+<line stroke="#bec9c5" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="600" y1="40" y2="40"></line>
+<line stroke="#bec9c5" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="600" y1="100" y2="100"></line>
+<line stroke="#bec9c5" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="600" y1="160" y2="160"></line>
+<!-- Best simple rule line (grey) -->
+<path d="M 0 170 Q 180 125, 360 105 T 600 88" fill="none" stroke="#6f7976" stroke-width="2"></path>
+<!-- VANTAGE line (green #0F6B5C) -->
+<path d="M 0 170 Q 150 90, 340 55 T 600 32" fill="none" stroke="#0f6b5c" stroke-width="2.5"></path>
+<!-- Draggable Vertical Marker -->
+<g class="cursor-ew-resize" id="chart-marker" transform="translate(300, 0)">
+<line stroke="#005145" stroke-dasharray="4 3" stroke-width="1.5" x1="0" x2="0" y1="0" y2="200"></line>
+<circle cx="0" cy="60" fill="#0f6b5c" r="4.5" stroke="#ffffff" stroke-width="1.5"></circle>
+<circle cx="0" cy="112" fill="#6f7976" r="4.5" stroke="#ffffff" stroke-width="1.5"></circle>
+<rect fill="#005145" height="14" rx="2" width="16" x="-8" y="192"></rect>
+</g>
+</svg>
+<!-- X-axis label -->
+<div class="text-center font-label-sm text-label-sm text-on-surface-variant mt-2">plugs added</div>
+</div>
+</div>
+<!-- Live Readout Card/Strip -->
+<div class="col-span-12 lg:col-span-4">
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-5">
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant mb-2">Live readout</div>
+<div class="font-headline-sm text-headline-sm text-on-surface tabular-nums">At xx plugs: VANTAGE xx% vs rule xx%</div>
+<div class="mt-4 pt-3 border-t border-outline-variant flex items-center gap-4 text-label-md font-label-md">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="w-3 h-0.5 bg-primary-container inline-block"></span>
+<span>VANTAGE</span>
+</div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-3 h-0.5 bg-outline inline-block"></span>
+<span>Best simple rule</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FOOTER NOTE CARD -->
+<footer class="col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl px-6 py-4 flex flex-wrap items-center gap-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed border border-tertiary-fixed-dim text-on-tertiary-fixed-variant font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            Assumed
+          </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Indicative decision support. Transformer headroom is synthetic (assumption A-GRID-1).</p>
+</footer>
+</div>
+</div>
+</main>
+<script>
+    // Toggle switch in Card 2
+    const gapToggle = document.getElementById('gap-toggle');
+    const gapKnob = document.getElementById('gap-toggle-knob');
+    const cells = document.querySelectorAll('.sensitivity-cell');
+    let showGap = false;
+
+    gapToggle.addEventListener('click', () => {
+      showGap = !showGap;
+      gapToggle.setAttribute('aria-checked', String(showGap));
+      if (showGap) {
+        gapToggle.classList.remove('bg-surface-container-low');
+        gapToggle.classList.add('bg-primary-container');
+        gapKnob.classList.remove('translate-x-0.5', 'bg-on-surface-variant');
+        gapKnob.classList.add('translate-x-4', 'bg-on-primary');
+      } else {
+        gapToggle.classList.add('bg-surface-container-low');
+        gapToggle.classList.remove('bg-primary-container');
+        gapKnob.classList.add('translate-x-0.5', 'bg-on-surface-variant');
+        gapKnob.classList.remove('translate-x-4', 'bg-on-primary');
+      }
+      cells.forEach(cell => {
+        cell.textContent = showGap ? cell.dataset.gap : cell.dataset.default;
+      });
+    });
+
+    // Segmented controls in Card 3 & Card 4
+    function setupSegmentedControl(selector) {
+      const buttons = document.querySelectorAll(selector);
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => {
+            b.classList.remove('bg-surface-container-lowest', 'text-primary', 'border', 'border-outline-variant');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-surface-container-lowest', 'text-primary', 'border', 'border-outline-variant');
+          btn.classList.remove('text-on-surface-variant');
+        });
+      });
+    }
+    setupSegmentedControl('.seg-btn-3');
+    setupSegmentedControl('.seg-btn-4');
+
+    // Draggable vertical marker on Card 4
+    const marker = document.getElementById('chart-marker');
+    const svg = marker.closest('svg');
+    let isDragging = false;
+
+    marker.addEventListener('mousedown', () => { isDragging = true; });
+    window.addEventListener('mouseup', () => { isDragging = false; });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const rect = svg.getBoundingClientRect();
+      let x = ((e.clientX - rect.left) / rect.width) * 600;
+      x = Math.max(20, Math.min(580, x));
+      marker.setAttribute('transform', `translate(${x}, 0)`);
+    });
+  </script>
+</body></html>

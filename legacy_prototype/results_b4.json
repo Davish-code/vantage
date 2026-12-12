@@ -1,0 +1,131 @@
+{
+ "40": {
+  "VANTAGE": {
+   "cov_total": 0.6622359779205975,
+   "cov_swap": 0.836934404339755,
+   "cov_dcfc": 0.2387586624613135,
+   "grid_violations": 1,
+   "spent": 39.863329866846854,
+   "milp_obj_cov": 0.7709613145482184,
+   "solve_s": 9.7,
+   "status": 0,
+   "gap": 0.0011890258713837096,
+   "nbin": 4008,
+   "nflow": 16632
+  },
+  "B1_grid_rule": {
+   "cov_total": 0.43859130914542266,
+   "cov_swap": 0.5239192319186595,
+   "cov_dcfc": 0.2317523558108956,
+   "grid_violations": 3,
+   "spent": 38.93517969884617
+  },
+  "B2_demand_prop": {
+   "cov_total": 0.3894374114520043,
+   "cov_swap": 0.45088677654089443,
+   "cov_dcfc": 0.2404812205010649,
+   "grid_violations": 2,
+   "spent": 37.824072821781925
+  },
+  "B3_greedy": {
+   "cov_total": 0.6168272534355461,
+   "cov_swap": 0.7920923191867133,
+   "cov_dcfc": 0.19197637721746433,
+   "grid_violations": 1,
+   "spent": 36.49552296515688
+  },
+  "B4_capgreedy": {
+   "cov_total": 0.6216935314362038,
+   "cov_swap": 0.7832566295833027,
+   "cov_dcfc": 0.23005687801575,
+   "grid_violations": 1,
+   "spent": 39.28527083414292
+  }
+ },
+ "80": {
+  "VANTAGE": {
+   "cov_total": 0.7452541998545728,
+   "cov_swap": 0.8739356310652984,
+   "cov_dcfc": 0.43332427492308667,
+   "grid_violations": 1,
+   "spent": 79.93290675232369,
+   "milp_obj_cov": 0.8404090159105816,
+   "solve_s": 11.4,
+   "status": 0,
+   "gap": 0.003418744336476678,
+   "nbin": 4008,
+   "nflow": 16632
+  },
+  "B1_grid_rule": {
+   "cov_total": 0.5502679882265638,
+   "cov_swap": 0.6652573326984222,
+   "cov_dcfc": 0.27152833440432683,
+   "grid_violations": 3,
+   "spent": 78.43789646524806
+  },
+  "B2_demand_prop": {
+   "cov_total": 0.45625466502497647,
+   "cov_swap": 0.5258357745386097,
+   "cov_dcfc": 0.28758673785765637,
+   "grid_violations": 3,
+   "spent": 77.20787204961564
+  },
+  "B3_greedy": {
+   "cov_total": 0.6733753391626262,
+   "cov_swap": 0.8184197955196199,
+   "cov_dcfc": 0.3217806610689756,
+   "grid_violations": 4,
+   "spent": 74.00319721318728
+  },
+  "B4_capgreedy": {
+   "cov_total": 0.7403589787605389,
+   "cov_swap": 0.9126827367908128,
+   "cov_dcfc": 0.3226379727027928,
+   "grid_violations": 1,
+   "spent": 79.96477032892392
+  }
+ },
+ "120": {
+  "VANTAGE": {
+   "cov_total": 0.7832301574505889,
+   "cov_swap": 0.8744882569462621,
+   "cov_dcfc": 0.5620161729833197,
+   "grid_violations": 1,
+   "spent": 119.70556916764133,
+   "milp_obj_cov": 0.9041395474127023,
+   "solve_s": 12.5,
+   "status": 0,
+   "gap": 0.0019287740830464203,
+   "nbin": 4008,
+   "nflow": 16632
+  },
+  "B1_grid_rule": {
+   "cov_total": 0.5842429522575325,
+   "cov_swap": 0.6738334043629165,
+   "cov_dcfc": 0.3670714245796442,
+   "grid_violations": 5,
+   "spent": 117.55483914927316
+  },
+  "B2_demand_prop": {
+   "cov_total": 0.4812019089634712,
+   "cov_swap": 0.5368254821594733,
+   "cov_dcfc": 0.346367715341262,
+   "grid_violations": 5,
+   "spent": 119.41806743901228
+  },
+  "B3_greedy": {
+   "cov_total": 0.6860376133990079,
+   "cov_swap": 0.8242436430125994,
+   "cov_dcfc": 0.3510196077953132,
+   "grid_violations": 7,
+   "spent": 118.96962550350011
+  },
+  "B4_capgreedy": {
+   "cov_total": 0.8119497872775554,
+   "cov_swap": 0.9931622804489882,
+   "cov_dcfc": 0.37268206341266025,
+   "grid_violations": 1,
+   "spent": 119.77693624214419
+  }
+ }
+}

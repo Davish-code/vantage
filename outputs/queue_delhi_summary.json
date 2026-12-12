@@ -1,0 +1,113 @@
+{
+  "assumptions": {
+    "sessions_per_ev_per_day": {
+      "light": 0.041666666666666664,
+      "car": 0.1
+    },
+    "session_min": {
+      "light": 30,
+      "car": 30
+    },
+    "peak_hour_share": 0.1,
+    "max_avg_wait_min": 10,
+    "note": "ASSUMPTIONS, not measurements. Registry covers ~8% of official Delhi stations."
+  },
+  "results": {
+    "registry_as_is": {
+      "light": {
+        "sessions_x0.5": {
+          "pct_EVs_with_any_charger_in_reach": 59.5,
+          "pct_EVs_served_by_adequate_station": 10.5,
+          "stations_considered": 144,
+          "stations_adequate": 66,
+          "stations_overloaded": 38
+        },
+        "sessions_x1.0": {
+          "pct_EVs_with_any_charger_in_reach": 59.5,
+          "pct_EVs_served_by_adequate_station": 6.4,
+          "stations_considered": 144,
+          "stations_adequate": 27,
+          "stations_overloaded": 67
+        },
+        "sessions_x2.0": {
+          "pct_EVs_with_any_charger_in_reach": 59.5,
+          "pct_EVs_served_by_adequate_station": 2.7,
+          "stations_considered": 144,
+          "stations_adequate": 11,
+          "stations_overloaded": 114
+        }
+      },
+      "car": {
+        "sessions_x0.5": {
+          "pct_EVs_with_any_charger_in_reach": 80.5,
+          "pct_EVs_served_by_adequate_station": 25.4,
+          "stations_considered": 136,
+          "stations_adequate": 91,
+          "stations_overloaded": 26
+        },
+        "sessions_x1.0": {
+          "pct_EVs_with_any_charger_in_reach": 80.5,
+          "pct_EVs_served_by_adequate_station": 8.4,
+          "stations_considered": 136,
+          "stations_adequate": 39,
+          "stations_overloaded": 47
+        },
+        "sessions_x2.0": {
+          "pct_EVs_with_any_charger_in_reach": 80.5,
+          "pct_EVs_served_by_adequate_station": 0.0,
+          "stations_considered": 136,
+          "stations_adequate": 0,
+          "stations_overloaded": 88
+        }
+      }
+    },
+    "what_if_registry_complete": {
+      "light": {
+        "sessions_x0.5": {
+          "pct_EVs_with_any_charger_in_reach": 59.5,
+          "pct_EVs_served_by_adequate_station": 47.3,
+          "stations_considered": 144,
+          "stations_adequate": 139,
+          "stations_overloaded": 5
+        },
+        "sessions_x1.0": {
+          "pct_EVs_with_any_charger_in_reach": 59.5,
+          "pct_EVs_served_by_adequate_station": 38.8,
+          "stations_considered": 144,
+          "stations_adequate": 133,
+          "stations_overloaded": 10
+        },
+        "sessions_x2.0": {
+          "pct_EVs_with_any_charger_in_reach": 59.5,
+          "pct_EVs_served_by_adequate_station": 28.3,
+          "stations_considered": 144,
+          "stations_adequate": 120,
+          "stations_overloaded": 22
+        }
+      },
+      "car": {
+        "sessions_x0.5": {
+          "pct_EVs_with_any_charger_in_reach": 80.5,
+          "pct_EVs_served_by_adequate_station": 76.9,
+          "stations_considered": 136,
+          "stations_adequate": 135,
+          "stations_overloaded": 1
+        },
+        "sessions_x1.0": {
+          "pct_EVs_with_any_charger_in_reach": 80.5,
+          "pct_EVs_served_by_adequate_station": 61.8,
+          "stations_considered": 136,
+          "stations_adequate": 130,
+          "stations_overloaded": 6
+        },
+        "sessions_x2.0": {
+          "pct_EVs_with_any_charger_in_reach": 80.5,
+          "pct_EVs_served_by_adequate_station": 55.0,
+          "stations_considered": 136,
+          "stations_adequate": 126,
+          "stations_overloaded": 9
+        }
+      }
+    }
+  }
+}

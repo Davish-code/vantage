@@ -1,0 +1,16 @@
+{
+  "ev_total": 476964.0,
+  "stations_used": 170,
+  "points_used": 380.0,
+  "slow_swap_2W3W": {
+    "ev_share_with_zero_access_pct": 50.8,
+    "median_pts_per_1000EV": 0.0,
+    "mean_pts_per_1000EV_pop_weighted": 0.56
+  },
+  "fast_dc_cars": {
+    "ev_share_with_zero_access_pct": 26.2,
+    "median_pts_per_1000EV": 0.06,
+    "mean_pts_per_1000EV_pop_weighted": 2.2
+  },
+  "note": "INDICATIVE: registry has ~8% of the official Delhi stations; unknown-class stations count 50%; no home-charging adjustment"
+}

@@ -1,0 +1,125 @@
+{
+ "note": "INDICATIVE. Demand served = share of peak demand inside a station's reach with a <= W_max average wait.",
+ "groups": {
+  "light": {
+   "label": "2W/3W slow AC + swap",
+   "points": [
+    {
+     "plugs": 0,
+     "vantage": 0.376,
+     "b4_greedy": 0.376
+    },
+    {
+     "plugs": 50,
+     "vantage": 0.425,
+     "b4_greedy": 0.418
+    },
+    {
+     "plugs": 100,
+     "vantage": 0.478,
+     "b4_greedy": 0.463
+    },
+    {
+     "plugs": 200,
+     "vantage": 0.573,
+     "b4_greedy": 0.54
+    },
+    {
+     "plugs": 300,
+     "vantage": 0.66,
+     "b4_greedy": 0.615
+    },
+    {
+     "plugs": 450,
+     "vantage": 0.747,
+     "b4_greedy": 0.723
+    },
+    {
+     "plugs": 600,
+     "vantage": 0.851,
+     "b4_greedy": 0.776
+    },
+    {
+     "plugs": 800,
+     "vantage": 0.874,
+     "b4_greedy": 0.814
+    },
+    {
+     "plugs": 1000,
+     "vantage": 0.903,
+     "b4_greedy": 0.831
+    }
+   ],
+   "gain_pct_points_per_100_plugs": [
+    0.1,
+    0.11,
+    0.09,
+    0.09,
+    0.06,
+    0.07,
+    0.01,
+    0.01
+   ]
+  },
+  "car": {
+   "label": "Cars fast DC",
+   "points": [
+    {
+     "plugs": 0,
+     "vantage": 0.562,
+     "b4_greedy": 0.562
+    },
+    {
+     "plugs": 15,
+     "vantage": 0.597,
+     "b4_greedy": 0.591
+    },
+    {
+     "plugs": 30,
+     "vantage": 0.631,
+     "b4_greedy": 0.615
+    },
+    {
+     "plugs": 60,
+     "vantage": 0.697,
+     "b4_greedy": 0.668
+    },
+    {
+     "plugs": 90,
+     "vantage": 0.756,
+     "b4_greedy": 0.722
+    },
+    {
+     "plugs": 135,
+     "vantage": 0.83,
+     "b4_greedy": 0.794
+    },
+    {
+     "plugs": 180,
+     "vantage": 0.881,
+     "b4_greedy": 0.848
+    },
+    {
+     "plugs": 250,
+     "vantage": 0.93,
+     "b4_greedy": 0.884
+    },
+    {
+     "plugs": 300,
+     "vantage": 0.951,
+     "b4_greedy": 0.898
+    }
+   ],
+   "gain_pct_points_per_100_plugs": [
+    0.23,
+    0.23,
+    0.22,
+    0.2,
+    0.16,
+    0.11,
+    0.07,
+    0.04
+   ]
+  }
+ }
+}

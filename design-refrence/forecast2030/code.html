@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VANTAGE — Forecast 2030</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed": "#3e0500",
+            "secondary-container": "#badaff",
+            "on-surface": "#131e18",
+            "on-background": "#131e18",
+            "on-tertiary-container": "#ffcec4",
+            "surface-dim": "#d0ddd4",
+            "on-primary-container": "#99e8d5",
+            "error-container": "#ffdad6",
+            "secondary": "#416181",
+            "primary": "#005145",
+            "tertiary-container": "#ae321a",
+            "secondary-fixed-dim": "#a9caee",
+            "inverse-on-surface": "#e7f4ea",
+            "on-error": "#ffffff",
+            "inverse-primary": "#86d5c3",
+            "tertiary-fixed-dim": "#ffb4a4",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed-variant": "#284968",
+            "surface-bright": "#f0fdf3",
+            "surface-container-low": "#eaf7ed",
+            "primary-fixed": "#a2f2de",
+            "on-primary": "#ffffff",
+            "primary-fixed-dim": "#86d5c3",
+            "tertiary": "#8c1a04",
+            "on-tertiary-fixed-variant": "#8b1903",
+            "on-secondary-container": "#40607f",
+            "on-error-container": "#93000a",
+            "surface-tint": "#0e6a5b",
+            "on-surface-variant": "#3f4946",
+            "on-secondary-fixed": "#001d33",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#cfe5ff",
+            "error": "#ba1a1a",
+            "tertiary-fixed": "#ffdad3",
+            "surface-container-high": "#dfebe2",
+            "surface-container-highest": "#d9e6dc",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed-variant": "#005144",
+            "primary-container": "#0f6b5c",
+            "surface": "#f0fdf3",
+            "surface-variant": "#d9e6dc",
+            "background": "#f0fdf3",
+            "surface-container": "#e4f1e7",
+            "outline-variant": "#bec9c5",
+            "inverse-surface": "#28332d",
+            "outline": "#6f7976",
+            "on-primary-fixed": "#00201a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "label-lg": ["\"Source Sans 3\""],
+            "label-sm": ["\"Source Sans 3\""],
+            "headline-lg": ["Newsreader"],
+            "label-md": ["\"Source Sans 3\""],
+            "title-md": ["\"Source Sans 3\""],
+            "headline-md": ["Newsreader"],
+            "headline-lg-mobile": ["Newsreader"],
+            "display-lg": ["Newsreader"],
+            "display-lg-mobile": ["Newsreader"],
+            "headline-sm": ["Newsreader"],
+            "body-lg": ["\"Source Sans 3\""],
+            "body-sm": ["\"Source Sans 3\""],
+            "body-md": ["\"Source Sans 3\""]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "display-lg": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "display-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-lg": ["17px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    input[type="range"] {
+      accent-color: #005145;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<aside class="fixed left-0 top-0 h-screen w-60 flex flex-col justify-between py-6 z-40 border-r border-outline-variant dark:border-outline bg-surface-container-low dark:bg-surface-container-high">
+<div>
+<div class="px-5 pb-6 border-b border-outline-variant">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-primary-container text-on-primary flex items-center justify-center font-headline-sm text-headline-sm">V</div>
+<div>
+<div class="text-headline-md font-headline-md font-semibold text-on-surface dark:text-inverse-on-surface leading-none">VANTAGE</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Delhi-NCR EV Charging</div>
+</div>
+</div>
+</div>
+<nav aria-label="Primary Navigation" class="mt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-md font-label-md text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-md font-label-md text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span>Map</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 pr-4 text-label-md font-label-md border-l-4 border-primary dark:border-inverse-primary text-primary dark:text-inverse-primary font-bold pl-3 bg-surface-container transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+<span>Forecast 2030</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-md font-label-md text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">add_location_alt</span>
+<span>Where to build</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-md font-label-md text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">pie_chart</span>
+<span>Allocation</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-md font-label-md text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span>Method &amp; trust</span>
+</a>
+</nav>
+</div>
+<div class="px-4 flex flex-col gap-3">
+<div class="flex items-start gap-2 px-3 py-2 rounded-xl bg-tertiary-fixed border border-tertiary-fixed-dim text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[16px] shrink-0 mt-0.5">info</span>
+<span class="font-label-sm text-label-sm leading-snug">INDICATIVE · built on public data + stated assumptions</span>
+</div>
+<div class="flex items-center gap-2 px-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">groups</span>
+<span class="font-body-sm text-body-sm">Team TensorVolt · Techfest 2026-27</span>
+</div>
+</div>
+</aside>
+<main class="ml-60 min-h-screen">
+<div class="max-w-[1200px] mx-auto px-8 py-8 flex flex-col gap-8">
+<header class="border-b border-outline-variant pb-6">
+<h1 class="font-display-lg text-display-lg text-on-surface">Forecast 2030</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1">How many EVs Delhi will have by 2030, and how many public charge points that needs.</p>
+<div class="flex flex-wrap items-center gap-2 mt-5">
+<a class="px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors" href="#block-registrations">Registrations</a>
+<a class="px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors" href="#block-charge-points">Charge points needed</a>
+<a class="px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors" href="#block-vehicle-class">By vehicle class</a>
+<a class="px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors" href="#block-heavy-duty">Heavy-duty</a>
+<a class="px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors" href="#block-model-check">Model check</a>
+<a class="px-3 py-1 rounded-full bg-surface-container-lowest border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors" href="#block-states">States</a>
+</div>
+</header>
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6" id="block-registrations">
+<div class="flex items-center justify-between border-b border-outline-variant pb-4 mb-5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">EV registrations per year, Delhi</h2>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-fixed border border-secondary-fixed-dim text-on-secondary-fixed-variant font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            Scenario
+          </span>
+</div>
+<div class="grid grid-cols-3 gap-4 mb-6">
+<button class="scenario-card text-left p-4 rounded-xl border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low transition-colors" data-scenario="low" type="button">
+<div class="font-label-md text-label-md text-on-surface-variant">Low</div>
+<div class="font-headline-lg text-headline-lg text-on-surface tabular-nums mt-1">11,76,772</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">EVs in Delhi by Dec 2030</div>
+</button>
+<button class="scenario-card text-left p-4 rounded-xl border-2 border-primary-container bg-surface-container-low transition-colors" data-scenario="base" type="button">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary">Base</span>
+<span class="font-label-sm text-label-sm text-primary">Selected</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-on-surface tabular-nums mt-1">13,97,938</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">EVs in Delhi by Dec 2030</div>
+</button>
+<button class="scenario-card text-left p-4 rounded-xl border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low transition-colors" data-scenario="high" type="button">
+<div class="font-label-md text-label-md text-on-surface-variant">High</div>
+<div class="font-headline-lg text-headline-lg text-on-surface tabular-nums mt-1">16,25,746</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">EVs in Delhi by Dec 2030</div>
+</button>
+</div>
+<div class="relative border border-outline-variant rounded-xl p-4 bg-surface-container-lowest">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+<div class="flex items-center gap-4 text-label-md font-label-md">
+<label class="inline-flex items-center gap-2 cursor-pointer">
+<input checked="" class="rounded border-outline text-primary focus:ring-0" type="checkbox"/>
+<span class="w-4 h-0.5 bg-on-surface inline-block"></span>
+<span class="text-on-surface">History</span>
+</label>
+<label class="inline-flex items-center gap-2 cursor-pointer">
+<input checked="" class="rounded border-outline text-primary focus:ring-0" type="checkbox"/>
+<span class="w-4 h-0.5 bg-primary-container inline-block"></span>
+<span class="text-on-surface">Base</span>
+</label>
+<label class="inline-flex items-center gap-2 cursor-pointer">
+<input checked="" class="rounded border-outline text-primary focus:ring-0" type="checkbox"/>
+<span class="w-4 h-0.5 bg-secondary inline-block border-dashed"></span>
+<span class="text-on-surface-variant">High / Low band</span>
+</label>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Monthly registrations (2021–2030)</span>
+</div>
+<div class="relative w-full h-72">
+<svg aria-label="EV registrations forecast line chart" class="w-full h-full overflow-visible" role="img" viewbox="0 0 900 260">
+<line stroke="#bec9c5" stroke-width="1" x1="50" x2="880" y1="220" y2="220"></line>
+<line stroke="#e4f1e7" stroke-width="1" x1="50" x2="880" y1="165" y2="165"></line>
+<line stroke="#e4f1e7" stroke-width="1" x1="50" x2="880" y1="110" y2="110"></line>
+<line stroke="#e4f1e7" stroke-width="1" x1="50" x2="880" y1="55" y2="55"></line>
+<line stroke="#e4f1e7" stroke-width="1" x1="50" x2="880" y1="15" y2="15"></line>
+<text class="fill-on-surface-variant text-[11px] font-label-sm tabular-nums" text-anchor="end" x="42" y="224">0</text>
+<text class="fill-on-surface-variant text-[11px] font-label-sm tabular-nums" text-anchor="end" x="42" y="169">10k</text>
+<text class="fill-on-surface-variant text-[11px] font-label-sm tabular-nums" text-anchor="end" x="42" y="114">20k</text>
+<text class="fill-on-surface-variant text-[11px] font-label-sm tabular-nums" text-anchor="end" x="42" y="59">30k</text>
+<polygon fill="#e4f1e7" opacity="0.85" points="360,152 490,130 620,102 750,68 880,28 880,108 750,126 620,144 490,155 360,152"></polygon>
+<path d="M 50 205 L 120 198 L 190 185 L 260 172 L 320 160 L 360 152" fill="none" stroke="#131e18" stroke-width="2.5"></path>
+<path d="M 360 152 L 490 130 L 620 102 L 750 68 L 880 28" fill="none" stroke="#416181" stroke-dasharray="4 3" stroke-width="1.5"></path>
+<path d="M 360 152 L 490 142 L 620 123 L 750 98 L 880 68" fill="none" stroke="#0f6b5c" stroke-width="2.5"></path>
+<path d="M 360 152 L 490 155 L 620 144 L 750 126 L 880 108" fill="none" stroke="#6f7976" stroke-dasharray="4 3" stroke-width="1.5"></path>
+<line stroke="#131e18" stroke-dasharray="3 3" stroke-width="1" x1="620" x2="620" y1="15" y2="220"></line>
+<circle cx="620" cy="102" fill="#416181" r="4" stroke="#ffffff" stroke-width="1.5"></circle>
+<circle cx="620" cy="123" fill="#0f6b5c" r="4.5" stroke="#ffffff" stroke-width="1.5"></circle>
+<circle cx="620" cy="144" fill="#6f7976" r="4" stroke="#ffffff" stroke-width="1.5"></circle>
+<text class="fill-on-surface-variant text-[11px] font-label-sm tabular-nums" x="50" y="238">2021</text>
+<text class="fill-on-surface-variant text-[11px] font-label-sm tabular-nums" x="205" y="238">2023</text>
+<text class="fill-on-surface-variant text-[11px] font-label-sm tabular-nums" x="360" y="238">2025</text>
+<text class="fill-on-surface-variant text-[11px] font-label-sm tabular-nums" x="620" y="238">2028</text>
+<text class="fill-on-surface-variant text-[11px] font-label-sm tabular-nums" x="855" y="238">2030</text>
+</svg>
+<div class="absolute top-6 left-[64%] bg-surface-container-lowest border border-outline-variant rounded-xl px-3.5 py-2.5 pointer-events-none">
+<div class="font-label-md text-label-md text-on-surface border-b border-outline-variant pb-1 mb-1.5">Jun 2028</div>
+<div class="flex flex-col gap-1 font-body-sm text-body-sm tabular-nums">
+<div class="flex items-center justify-between gap-4">
+<span class="text-secondary">High</span>
+<span class="font-semibold text-on-surface">22,410</span>
+</div>
+<div class="flex items-center justify-between gap-4">
+<span class="text-primary">Base</span>
+<span class="font-semibold text-on-surface">18,640</span>
+</div>
+<div class="flex items-center justify-between gap-4">
+<span class="text-on-surface-variant">Low</span>
+<span class="font-semibold text-on-surface">14,920</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-2 pt-2 border-t border-outline-variant">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant mb-1">
+<span>Drag to zoom</span>
+<span>2021 – 2030</span>
+</div>
+<div class="h-6 bg-surface-container-low border border-outline-variant rounded-lg relative flex items-center px-2">
+<div class="h-3 w-2/3 ml-auto bg-surface-container-highest border border-outline rounded-sm"></div>
+</div>
+</div>
+</div>
+<div class="mt-4 flex flex-wrap items-center gap-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-fixed border border-tertiary-fixed-dim text-on-tertiary-fixed-variant font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            Assumed
+          </span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Very short history: wide uncertainty is real.</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">Monthly forecast by class (damped Holt chosen by a 12-month backtest, break rule for 3-wheelers); low/base/high scenarios.</p>
+</section>
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6" id="block-charge-points">
+<div class="border-b border-outline-variant pb-4 mb-5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Charge points needed by 2030 (Delhi)</h2>
+</div>
+<div class="grid grid-cols-12 gap-8 items-start">
+<div class="col-span-7 flex flex-col gap-6">
+<div>
+<div class="flex items-baseline justify-between mb-2">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant">Today:</span>
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums ml-1">1,189-1,512</span>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-primary">By end-2030:</span>
+<span class="font-headline-md text-headline-md text-primary tabular-nums ml-1">3,939-5,012</span>
+</div>
+</div>
+<div class="w-full h-7 bg-surface-container-low border border-outline-variant rounded-lg overflow-hidden flex items-center p-1">
+<div class="h-full bg-on-surface-variant rounded-sm" style="width: 28%;"></div>
+<div class="h-full bg-primary-container rounded-sm ml-1" style="width: 56%;"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2">public charge points (base case, monthly forecast)</p>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+<div class="w-full h-3 bg-surface-container-highest rounded-sm overflow-hidden mb-2">
+<div class="h-full bg-secondary" style="width: 68%;"></div>
+</div>
+<p class="font-body-md text-body-md text-on-surface">plus about <span class="font-semibold tabular-nums">10,414</span> depot plugs for buses and goods vehicles</p>
+</div>
+</div>
+<div class="col-span-5">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-label-md font-label-md text-on-surface-variant">
+<th class="py-2 pr-3">Year</th>
+<th class="py-2 px-3 text-right">Low</th>
+<th class="py-2 px-3 text-right">Base</th>
+<th class="py-2 pl-3 text-right">High</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-sm text-body-sm tabular-nums">
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">2026</td>
+<td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td>
+<td class="py-2.5 px-3 text-right font-semibold text-on-surface">xx</td>
+<td class="py-2.5 pl-3 text-right text-on-surface-variant">xx</td>
+</tr>
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">2027</td>
+<td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td>
+<td class="py-2.5 px-3 text-right font-semibold text-on-surface">xx</td>
+<td class="py-2.5 pl-3 text-right text-on-surface-variant">xx</td>
+</tr>
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">2028</td>
+<td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td>
+<td class="py-2.5 px-3 text-right font-semibold text-on-surface">xx</td>
+<td class="py-2.5 pl-3 text-right text-on-surface-variant">xx</td>
+</tr>
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">2029</td>
+<td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td>
+<td class="py-2.5 px-3 text-right font-semibold text-on-surface">xx</td>
+<td class="py-2.5 pl-3 text-right text-on-surface-variant">xx</td>
+</tr>
+<tr>
+<td class="py-2.5 pr-3 font-medium text-on-surface">2030</td>
+<td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td>
+<td class="py-2.5 px-3 text-right font-semibold text-primary">xx</td>
+<td class="py-2.5 pl-3 text-right text-on-surface-variant">xx</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6" id="block-vehicle-class">
+<div class="flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant pb-4 mb-5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Monthly forecast by vehicle class</h2>
+<div class="flex items-center gap-4">
+<div aria-label="Vehicle class selector" class="inline-flex items-center gap-1.5" role="group">
+<button class="class-chip px-3 py-1 rounded-full border border-outline-variant bg-surface-container-lowest font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low" type="button">2W</button>
+<button class="class-chip px-3 py-1 rounded-full border border-outline-variant bg-surface-container-lowest font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low" type="button">3W</button>
+<button class="class-chip px-3 py-1 rounded-full border border-primary-container bg-primary-container font-label-md text-label-md text-on-primary" type="button">Car</button>
+<button class="class-chip px-3 py-1 rounded-full border border-outline-variant bg-surface-container-lowest font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low" type="button">Bus</button>
+<button class="class-chip px-3 py-1 rounded-full border border-outline-variant bg-surface-container-lowest font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low" type="button">Goods</button>
+</div>
+<label class="inline-flex items-center gap-2 cursor-pointer">
+<input class="sr-only peer" id="toggle-cumulative" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container-highest border border-outline rounded-full peer peer-checked:bg-primary-container relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-surface-container-lowest after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:after:translate-x-4"></div>
+<span class="font-label-md text-label-md text-on-surface">Show EV stock (cumulative)</span>
+</label>
+</div>
+</div>
+<div class="border border-outline-variant rounded-xl p-4 mb-6">
+<div class="h-56 w-full relative">
+<svg aria-label="Car monthly forecast chart" class="w-full h-full" role="img" viewbox="0 0 900 200">
+<line stroke="#bec9c5" stroke-width="1" x1="40" x2="880" y1="170" y2="170"></line>
+<line stroke="#e4f1e7" stroke-width="1" x1="40" x2="880" y1="120" y2="120"></line>
+<line stroke="#e4f1e7" stroke-width="1" x1="40" x2="880" y1="70" y2="70"></line>
+<line stroke="#e4f1e7" stroke-width="1" x1="40" x2="880" y1="20" y2="20"></line>
+<path d="M 40 162 L 150 155 L 260 144 L 360 130" fill="none" stroke="#131e18" stroke-width="2.5"></path>
+<path d="M 360 130 L 520 105 L 680 76 L 880 42" fill="none" stroke="#0f6b5c" stroke-width="2.5"></path>
+<line stroke="#131e18" stroke-dasharray="3 3" stroke-width="1" x1="560" x2="560" y1="20" y2="170"></line>
+<circle cx="560" cy="98" fill="#0f6b5c" r="4" stroke="#ffffff" stroke-width="1.5"></circle>
+<text class="fill-on-surface-variant text-[11px] font-label-sm tabular-nums" x="40" y="188">2021</text>
+<text class="fill-on-surface-variant text-[11px] font-label-sm tabular-nums" x="360" y="188">2025</text>
+<text class="fill-on-surface-variant text-[11px] font-label-sm tabular-nums" x="855" y="188">2030</text>
+</svg>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="p-4 rounded-xl border border-outline-variant bg-surface-container-lowest">
+<h3 class="font-title-md text-title-md text-on-surface mb-3">Backtest: hide the last 12 months, predict them (error, lower is better)</h3>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-label-md font-label-md text-on-surface-variant">
+<th class="py-2">Class</th>
+<th class="py-2 text-right">Holt</th>
+<th class="py-2 text-right">GBR</th>
+<th class="py-2 text-right">Logistic</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-sm text-body-sm tabular-nums">
+<tr>
+<td class="py-2 font-medium text-on-surface">2W</td>
+<td class="py-2 text-right font-semibold text-primary bg-surface-container-low px-2">xx</td>
+<td class="py-2 text-right text-on-surface-variant">xx</td>
+<td class="py-2 text-right text-on-surface-variant">xx</td>
+</tr>
+<tr>
+<td class="py-2 font-medium text-on-surface">3W</td>
+<td class="py-2 text-right font-semibold text-primary bg-surface-container-low px-2">xx</td>
+<td class="py-2 text-right text-on-surface-variant">xx</td>
+<td class="py-2 text-right text-on-surface-variant">xx</td>
+</tr>
+<tr>
+<td class="py-2 font-medium text-on-surface">Car</td>
+<td class="py-2 text-right font-semibold text-primary bg-surface-container-low px-2">xx</td>
+<td class="py-2 text-right text-on-surface-variant">xx</td>
+<td class="py-2 text-right text-on-surface-variant">xx</td>
+</tr>
+<tr>
+<td class="py-2 font-medium text-on-surface">Bus</td>
+<td class="py-2 text-right text-on-surface-variant">xx</td>
+<td class="py-2 text-right font-semibold text-primary bg-surface-container-low px-2">xx</td>
+<td class="py-2 text-right text-on-surface-variant">xx</td>
+</tr>
+<tr>
+<td class="py-2 font-medium text-on-surface">Goods</td>
+<td class="py-2 text-right font-semibold text-primary bg-surface-container-low px-2">xx</td>
+<td class="py-2 text-right text-on-surface-variant">xx</td>
+<td class="py-2 text-right text-on-surface-variant">xx</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 rounded-xl border border-outline-variant bg-surface-container-lowest">
+<h3 class="font-title-md text-title-md text-on-surface mb-3">Delhi EV stock at year end (all classes)</h3>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-label-md font-label-md text-on-surface-variant">
+<th class="py-2">Year</th>
+<th class="py-2 text-right">Stock</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-sm text-body-sm tabular-nums">
+<tr>
+<td class="py-2 font-medium text-on-surface">2026</td>
+<td class="py-2 text-right text-on-surface">xx</td>
+</tr>
+<tr>
+<td class="py-2 font-medium text-on-surface">2027</td>
+<td class="py-2 text-right text-on-surface">xx</td>
+</tr>
+<tr>
+<td class="py-2 font-medium text-on-surface">2028</td>
+<td class="py-2 text-right text-on-surface">xx</td>
+</tr>
+<tr>
+<td class="py-2 font-medium text-on-surface">2029</td>
+<td class="py-2 text-right text-on-surface">xx</td>
+</tr>
+<tr>
+<td class="py-2 font-medium text-on-surface">2030</td>
+<td class="py-2 text-right font-semibold text-primary">xx</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-4">Damped Holt is the most accurate on 4 of 5 classes.</p>
+</section>
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6" id="block-heavy-duty">
+<div class="flex flex-wrap items-center justify-between gap-4 border-b border-outline-variant pb-4 mb-5">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Heavy-duty vehicles (buses, goods carriers): depot charging need, Delhi</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">These vehicles charge mostly at depots overnight, so we size the depots (energy, plugs, grid load) for all of Delhi.</p>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed border border-tertiary-fixed-dim text-on-tertiary-fixed-variant font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            Per-vehicle numbers are assumptions with a +/-50% range.
+          </span>
+</div>
+<div class="grid grid-cols-3 gap-6 mb-6">
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+<div class="flex items-center justify-between mb-2">
+<label class="font-label-md text-label-md text-on-surface" for="slider-energy">energy per vehicle</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">+/-50%</span>
+</div>
+<input class="w-full h-1.5 bg-outline-variant rounded-lg cursor-pointer" id="slider-energy" max="150" min="50" type="range" value="100"/>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+<div class="flex items-center justify-between mb-2">
+<label class="font-label-md text-label-md text-on-surface" for="slider-window">charge window</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">+/-50%</span>
+</div>
+<input class="w-full h-1.5 bg-outline-variant rounded-lg cursor-pointer" id="slider-window" max="150" min="50" type="range" value="100"/>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+<div class="flex items-center justify-between mb-2">
+<label class="font-label-md text-label-md text-on-surface" for="slider-power">plug power</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">+/-50%</span>
+</div>
+<input class="w-full h-1.5 bg-outline-variant rounded-lg cursor-pointer" id="slider-power" max="150" min="50" type="range" value="100"/>
+</div>
+</div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-label-md font-label-md text-on-surface-variant">
+<th class="py-2.5 pr-4">Fleet segment</th>
+<th class="py-2.5 px-4 text-right">Vehicles (2030)</th>
+<th class="py-2.5 px-4 text-right">Daily energy (MWh)</th>
+<th class="py-2.5 px-4 text-right">Depot plugs</th>
+<th class="py-2.5 pl-4 text-right">Grid load (MW)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-sm text-body-sm tabular-nums">
+<tr>
+<td class="py-3 pr-4 font-medium text-on-surface">Buses</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 px-4 text-right font-semibold text-on-surface">xx</td>
+<td class="py-3 pl-4 text-right text-on-surface">xx</td>
+</tr>
+<tr>
+<td class="py-3 pr-4 font-medium text-on-surface">Goods carriers</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 px-4 text-right font-semibold text-on-surface">xx</td>
+<td class="py-3 pl-4 text-right text-on-surface">xx</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6" id="block-model-check">
+<div class="border-b border-outline-variant pb-4 mb-5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Model check: damped Holt vs gradient boosting vs logistic</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">12-month back-test, error = WAPE, lower is better</p>
+</div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-label-md font-label-md text-on-surface-variant">
+<th class="py-3 pr-4 align-bottom">Vehicle class</th>
+<th class="py-3 px-4 text-right">
+<div class="mb-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-low border border-primary-container text-primary font-label-sm text-label-sm">Used</span>
+</div>
+<div>Damped Holt (used)</div>
+</th>
+<th class="py-3 px-4 text-right align-bottom">Gradient boosting</th>
+<th class="py-3 pl-4 text-right align-bottom">Logistic S-curve</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-md text-body-md tabular-nums">
+<tr>
+<td class="py-3 pr-4 font-medium text-on-surface">2W</td>
+<td class="py-3 px-4 text-right font-semibold text-primary bg-surface-container-low">xx.x%</td>
+<td class="py-3 px-4 text-right text-on-surface-variant">xx.x%</td>
+<td class="py-3 pl-4 text-right text-on-surface-variant">xx.x%</td>
+</tr>
+<tr>
+<td class="py-3 pr-4 font-medium text-on-surface">3W</td>
+<td class="py-3 px-4 text-right font-semibold text-primary bg-surface-container-low">xx.x%</td>
+<td class="py-3 px-4 text-right text-on-surface-variant">xx.x%</td>
+<td class="py-3 pl-4 text-right text-on-surface-variant">xx.x%</td>
+</tr>
+<tr>
+<td class="py-3 pr-4 font-medium text-on-surface">Car</td>
+<td class="py-3 px-4 text-right font-semibold text-primary bg-surface-container-low">xx.x%</td>
+<td class="py-3 px-4 text-right text-on-surface-variant">xx.x%</td>
+<td class="py-3 pl-4 text-right text-on-surface-variant">xx.x%</td>
+</tr>
+<tr>
+<td class="py-3 pr-4 font-medium text-on-surface">Bus</td>
+<td class="py-3 px-4 text-right text-on-surface-variant">xx.x%</td>
+<td class="py-3 px-4 text-right font-semibold text-primary bg-surface-container-low">xx.x%</td>
+<td class="py-3 pl-4 text-right text-on-surface-variant">xx.x%</td>
+</tr>
+<tr>
+<td class="py-3 pr-4 font-medium text-on-surface">Goods</td>
+<td class="py-3 px-4 text-right font-semibold text-primary bg-surface-container-low">xx.x%</td>
+<td class="py-3 px-4 text-right text-on-surface-variant">xx.x%</td>
+<td class="py-3 pl-4 text-right text-on-surface-variant">xx.x%</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6" id="block-states">
+<div class="border-b border-outline-variant pb-4 mb-5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">States: EVs and public plugs needed by 2030</h2>
+</div>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-label-md font-label-md text-on-surface-variant">
+<th class="py-2.5 pr-4 cursor-pointer hover:text-on-surface">State ↕</th>
+<th class="py-2.5 px-4 text-right cursor-pointer hover:text-on-surface">EVs now ↕</th>
+<th class="py-2.5 px-4 text-right cursor-pointer hover:text-on-surface">EVs 2030 (base) ↕</th>
+<th class="py-2.5 px-4 text-right cursor-pointer hover:text-on-surface">Public plugs 2030 (low-high) ↕</th>
+<th class="py-2.5 pl-4 text-right cursor-pointer hover:text-on-surface">Path ↕</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-sm text-body-sm tabular-nums">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3 pr-4 font-medium text-on-surface">Uttar Pradesh</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 px-4 text-right font-semibold text-on-surface">xx</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 pl-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-primary font-label-sm text-label-sm">Path A: own history</span>
+</td>
+</tr>
+<tr class="bg-surface-container-low transition-colors">
+<td class="py-3 pr-4 font-medium text-on-surface">Maharashtra</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 px-4 text-right font-semibold text-on-surface">xx</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 pl-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-primary font-label-sm text-label-sm">Path A: own history</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3 pr-4 font-medium text-on-surface">Karnataka</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 px-4 text-right font-semibold text-on-surface">xx</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 pl-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-primary font-label-sm text-label-sm">Path A: own history</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3 pr-4 font-medium text-on-surface">Rajasthan</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 px-4 text-right font-semibold text-on-surface">xx</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 pl-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-primary font-label-sm text-label-sm">Path A: own history</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3 pr-4 font-medium text-on-surface">Tamil Nadu</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 px-4 text-right font-semibold text-on-surface">xx</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 pl-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-primary font-label-sm text-label-sm">Path A: own history</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3 pr-4 font-medium text-on-surface">Bihar</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 px-4 text-right font-semibold text-on-surface">xx</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 pl-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant text-primary font-label-sm text-label-sm">Path A: own history</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3 pr-4 font-medium text-on-surface">Madhya Pradesh</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 px-4 text-right font-semibold text-on-surface">xx</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 pl-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-fixed border border-tertiary-fixed-dim text-on-tertiary-fixed-variant font-label-sm text-label-sm">Path B: assumed</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3 pr-4 font-medium text-on-surface">Kerala</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 px-4 text-right font-semibold text-on-surface">xx</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 pl-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-fixed border border-tertiary-fixed-dim text-on-tertiary-fixed-variant font-label-sm text-label-sm">Path B: assumed</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3 pr-4 font-medium text-on-surface">Gujarat</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 px-4 text-right font-semibold text-on-surface">xx</td>
+<td class="py-3 px-4 text-right text-on-surface">xx</td>
+<td class="py-3 pl-4 text-right">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-fixed border border-tertiary-fixed-dim text-on-tertiary-fixed-variant font-label-sm text-label-sm">Path B: assumed</span>
+</td>
+</tr>
+</tbody>
+</table>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-4">Path A = own monthly history. Path B = assumed Delhi growth multiple; may overstate.</p>
+</section>
+</div>
+</main>
+<script>
+    document.querySelectorAll('.scenario-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.scenario-card').forEach(c => {
+          c.classList.remove('border-2', 'border-primary-container', 'bg-surface-container-low');
+          c.classList.add('border', 'border-outline-variant', 'bg-surface-container-lowest');
+        });
+        card.classList.remove('border', 'border-outline-variant', 'bg-surface-container-lowest');
+        card.classList.add('border-2', 'border-primary-container', 'bg-surface-container-low');
+      });
+    });
+
+    document.querySelectorAll('.class-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.class-chip').forEach(c => {
+          c.classList.remove('border-primary-container', 'bg-primary-container', 'text-on-primary');
+          c.classList.add('border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface-variant');
+        });
+        chip.classList.remove('border-outline-variant', 'bg-surface-container-lowest', 'text-on-surface-variant');
+        chip.classList.add('border-primary-container', 'bg-primary-container', 'text-on-primary');
+      });
+    });
+  </script>
+</body></html>

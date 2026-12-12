@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VANTAGE — Allocation | Delhi-NCR EV Charging</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#99e8d5",
+            "on-secondary-fixed": "#001d33",
+            "primary": "#005145",
+            "surface-container": "#e4f1e7",
+            "surface-bright": "#f0fdf3",
+            "on-tertiary-fixed-variant": "#8b1903",
+            "surface": "#f0fdf3",
+            "on-secondary-fixed-variant": "#284968",
+            "inverse-surface": "#28332d",
+            "on-surface": "#131e18",
+            "inverse-primary": "#86d5c3",
+            "on-primary-fixed-variant": "#005144",
+            "surface-variant": "#d9e6dc",
+            "primary-fixed": "#a2f2de",
+            "background": "#f0fdf3",
+            "primary-container": "#0f6b5c",
+            "on-primary-fixed": "#00201a",
+            "surface-dim": "#d0ddd4",
+            "on-tertiary-fixed": "#3e0500",
+            "tertiary-fixed": "#ffdad3",
+            "secondary-fixed-dim": "#a9caee",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#ffcec4",
+            "error": "#ba1a1a",
+            "surface-tint": "#0e6a5b",
+            "inverse-on-surface": "#e7f4ea",
+            "tertiary-container": "#ae321a",
+            "surface-container-low": "#eaf7ed",
+            "secondary": "#416181",
+            "outline-variant": "#bec9c5",
+            "secondary-container": "#badaff",
+            "on-error": "#ffffff",
+            "on-background": "#131e18",
+            "on-secondary-container": "#40607f",
+            "secondary-fixed": "#cfe5ff",
+            "on-primary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#d9e6dc",
+            "primary-fixed-dim": "#86d5c3",
+            "surface-container-high": "#dfebe2",
+            "tertiary-fixed-dim": "#ffb4a4",
+            "on-tertiary": "#ffffff",
+            "tertiary": "#8c1a04",
+            "on-surface-variant": "#3f4946",
+            "outline": "#6f7976",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["\"Source Sans 3\""],
+            "headline-lg-mobile": ["Newsreader"],
+            "headline-lg": ["Newsreader"],
+            "body-lg": ["\"Source Sans 3\""],
+            "headline-md": ["Newsreader"],
+            "body-md": ["\"Source Sans 3\""],
+            "label-lg": ["\"Source Sans 3\""],
+            "label-sm": ["\"Source Sans 3\""],
+            "title-md": ["\"Source Sans 3\""],
+            "headline-sm": ["Newsreader"],
+            "label-md": ["\"Source Sans 3\""],
+            "display-lg": ["Newsreader"],
+            "display-lg-mobile": ["Newsreader"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "body-lg": ["17px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "display-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "500" }]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"].vantage-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].vantage-slider::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 2px;
+    }
+    input[type="range"].vantage-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 16px;
+      width: 16px;
+      border-radius: 9999px;
+      background: #005145;
+      border: 2px solid #ffffff;
+      margin-top: -6px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Fixed Left Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-60 flex flex-col justify-between py-6 z-40 border-r border-outline-variant bg-surface-container-low">
+<div>
+<!-- Brand Header -->
+<div class="px-5 pb-6 border-b border-outline-variant">
+<div class="font-headline-md text-headline-md font-semibold text-on-surface tracking-tight">VANTAGE</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Delhi-NCR EV Charging</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="mt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2.5 pr-4 text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span>Map</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+<span>Forecast 2030</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">add_location_alt</span>
+<span>Where to build</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 pr-4 border-l-4 border-primary text-primary font-bold pl-3 bg-surface-container/60 transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">pie_chart</span>
+<span>Allocation</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span>Method &amp; trust</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer Notes -->
+<div class="px-5 pt-4 border-t border-outline-variant flex flex-col gap-2.5">
+<div class="flex items-start gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] mt-0.5 shrink-0">info</span>
+<span>INDICATIVE · built on public data + stated assumptions</span>
+</div>
+<div class="flex items-start gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] mt-0.5 shrink-0">groups</span>
+<span>Team TensorVolt · Techfest 2026-27</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-60 min-h-screen">
+<div class="max-w-[1360px] mx-auto px-8 pt-8 pb-12">
+<!-- Page Header -->
+<header class="pb-5">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Allocation</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+          Where a fixed plug budget does the most good, in Delhi and across India.
+        </p>
+</header>
+<!-- Sticky Underlined Secondary Tab Bar -->
+<div class="sticky top-0 z-30 bg-surface border-b border-outline-variant mb-6">
+<nav aria-label="Allocation Views" class="flex items-center gap-8"><button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" type="button">Delhi planner</button><button class="py-3 border-b-2 border-primary text-primary font-label-lg text-label-lg" type="button">India-wide</button><button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" type="button">PM E-DRIVE state split</button><button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" type="button">Census check</button></nav>
+</div>
+<!-- Two-Column Layout for "Delhi planner" -->
+<div class="space-y-6"><h2 class="font-headline-md text-headline-md text-on-surface">India-wide layer: stations, states and the PM E-DRIVE budget</h2><section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"><p class="font-body-md text-body-md text-on-surface font-medium">1,872 stations from OpenChargeMap placed in 205 of 641 districts.</p><div class="bg-amber-50 border border-amber-300 rounded-lg p-3.5 max-w-xl"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><span class="font-label-md text-label-md text-amber-950">Completeness check: in Delhi this open dataset holds 33 stations vs about 1,919 official (1.7%).</span><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-label-sm text-label-sm shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>Lower bound</span></div><p class="font-body-sm text-body-sm text-amber-900">Thin in most states because the open data is thin, not because the chargers are absent.</p></div></section><div class="grid grid-cols-12 gap-6 items-start"><section class="col-span-12 lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-6"><div class="flex items-center justify-between pb-4 border-b border-outline-variant"><div aria-label="Station filter" class="grid grid-cols-2 p-1 bg-surface-container-low border border-outline-variant rounded-lg w-full" role="group"><button class="py-1.5 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-primary font-label-md text-label-md transition-colors duration-150" type="button">All stations</button><button class="py-1.5 px-3 rounded-lg border border-transparent text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors duration-150" type="button">Fast only</button></div></div><div class="mt-4 bg-surface-container-low border border-outline-variant rounded-lg p-5 flex flex-col items-center"><div class="relative w-full max-w-[340px] aspect-[4/5] flex items-center justify-center"><svg aria-label="Stylised India dot map" class="w-full h-full" viewbox="0 0 240 280"><g><circle cx="105" cy="24" fill="#0f6b5c" r="3.5"></circle><circle cx="117" cy="28" fill="#0f6b5c" r="3"></circle><circle cx="95" cy="36" fill="#0f6b5c" r="3.5"></circle><circle cx="108" cy="38" fill="#ba1a1a" r="4"></circle><circle cx="120" cy="42" fill="#0f6b5c" r="3"></circle><circle cx="86" cy="50" fill="#0f6b5c" r="3.5"></circle><circle cx="100" cy="52" fill="#0f6b5c" r="4"></circle><circle cx="113" cy="54" fill="#ba1a1a" r="4.5"></circle><circle cx="126" cy="56" fill="#0f6b5c" r="3.5"></circle><circle cx="75" cy="66" fill="#0f6b5c" r="3"></circle><circle cx="89" cy="68" fill="#ba1a1a" r="4"></circle><circle cx="103" cy="70" fill="#0f6b5c" r="4"></circle><circle cx="117" cy="70" fill="#0f6b5c" r="3.5"></circle><circle cx="132" cy="72" fill="#0f6b5c" r="3.5"></circle><circle cx="146" cy="76" fill="#0f6b5c" r="3"></circle><circle cx="56" cy="84" fill="#0f6b5c" r="3"></circle><circle cx="70" cy="84" fill="#0f6b5c" r="3.5"></circle><circle cx="84" cy="86" fill="#0f6b5c" r="4"></circle><circle cx="98" cy="86" fill="#0f6b5c" r="3.5"></circle><circle cx="112" cy="86" fill="#ba1a1a" r="4"></circle><circle cx="127" cy="88" fill="#0f6b5c" r="3.5"></circle><circle cx="142" cy="90" fill="#0f6b5c" r="3.5"></circle><circle cx="158" cy="90" fill="#0f6b5c" r="3"></circle><circle cx="174" cy="86" fill="#0f6b5c" r="3"></circle><circle cx="190" cy="82" fill="#0f6b5c" r="2.5"></circle><circle cx="46" cy="102" fill="#ba1a1a" r="3.5"></circle><circle cx="60" cy="102" fill="#0f6b5c" r="4"></circle><circle cx="74" cy="104" fill="#0f6b5c" r="3.5"></circle><circle cx="88" cy="104" fill="#0f6b5c" r="4"></circle><circle cx="102" cy="104" fill="#0f6b5c" r="3.5"></circle><circle cx="117" cy="104" fill="#0f6b5c" r="3.5"></circle><circle cx="132" cy="106" fill="#ba1a1a" r="4"></circle><circle cx="148" cy="106" fill="#0f6b5c" r="3.5"></circle><circle cx="164" cy="104" fill="#0f6b5c" r="3"></circle><circle cx="52" cy="120" fill="#0f6b5c" r="4"></circle><circle cx="66" cy="122" fill="#ba1a1a" r="4.5"></circle><circle cx="80" cy="122" fill="#0f6b5c" r="4"></circle><circle cx="94" cy="122" fill="#0f6b5c" r="3.5"></circle><circle cx="109" cy="122" fill="#0f6b5c" r="3.5"></circle><circle cx="124" cy="122" fill="#0f6b5c" r="3.5"></circle><circle cx="139" cy="122" fill="#0f6b5c" r="3"></circle><circle cx="62" cy="140" fill="#ba1a1a" r="4.5"></circle><circle cx="76" cy="140" fill="#0f6b5c" r="4"></circle><circle cx="90" cy="140" fill="#0f6b5c" r="3.5"></circle><circle cx="104" cy="140" fill="#0f6b5c" r="4"></circle><circle cx="119" cy="140" fill="#0f6b5c" r="3.5"></circle><circle cx="134" cy="138" fill="#0f6b5c" r="3"></circle><circle cx="68" cy="158" fill="#0f6b5c" r="4"></circle><circle cx="82" cy="158" fill="#ba1a1a" r="4"></circle><circle cx="96" cy="158" fill="#0f6b5c" r="3.5"></circle><circle cx="111" cy="158" fill="#0f6b5c" r="3.5"></circle><circle cx="124" cy="156" fill="#0f6b5c" r="3"></circle><circle cx="74" cy="176" fill="#0f6b5c" r="4"></circle><circle cx="88" cy="176" fill="#ba1a1a" r="4.5"></circle><circle cx="102" cy="176" fill="#0f6b5c" r="4"></circle><circle cx="115" cy="174" fill="#0f6b5c" r="3.5"></circle><circle cx="80" cy="194" fill="#0f6b5c" r="3.5"></circle><circle cx="94" cy="194" fill="#0f6b5c" r="4"></circle><circle cx="107" cy="194" fill="#ba1a1a" r="4"></circle><circle cx="86" cy="212" fill="#ba1a1a" r="4"></circle><circle cx="99" cy="212" fill="#0f6b5c" r="4"></circle><circle cx="110" cy="210" fill="#0f6b5c" r="3.5"></circle><circle cx="90" cy="230" fill="#0f6b5c" r="3.5"></circle><circle cx="102" cy="230" fill="#0f6b5c" r="4"></circle><circle cx="95" cy="246" fill="#ba1a1a" r="3.5"></circle><circle cx="102" cy="258" fill="#0f6b5c" r="3"></circle></g></svg><div class="absolute top-[42%] left-[38%] bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm px-2.5 py-1.5 rounded-lg shadow-sm pointer-events-none">State: stations, points</div></div><div class="mt-4 flex items-center justify-center gap-6 font-body-sm text-body-sm text-on-surface-variant"><span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>Stations</span><span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-error"></span>Fast chargers</span></div></div></section><section class="col-span-12 lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-6"><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed pb-4 border-b border-outline-variant">Uttar Pradesh has the most EVs, but per person Maharashtra and Tamil Nadu lead, and Bihar and West Bengal lag.</p><div class="mt-4 flex flex-wrap items-center justify-between gap-3"><h3 class="font-headline-sm text-headline-sm text-on-surface">State (largest EV fleets)</h3><div class="flex items-center gap-2"><span class="font-label-sm text-label-sm text-on-surface-variant">Rank by:</span><div class="inline-flex p-0.5 bg-surface-container-low border border-outline-variant rounded-lg" role="group"><button class="py-1 px-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-primary font-label-sm text-label-sm" type="button">total EVs</button><button class="py-1 px-2.5 rounded-lg border border-transparent text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm" type="button">per 100,000 people</button></div></div></div><div class="overflow-x-auto mt-3"><table class="w-full text-left border-collapse"><thead><tr class="border-b border-outline-variant text-on-surface-variant font-label-sm text-label-sm uppercase"><th class="py-2.5 pr-3">State</th><th class="py-2.5 px-3 text-right">Population (WorldPop)</th><th class="py-2.5 px-3 w-36">EVs per 100,000 people</th><th class="py-2.5 px-3 text-right">EVs (VAHAN)</th><th class="py-2.5 px-3 text-right">Public plugs needed today</th><th class="py-2.5 px-3 text-right">Stations in open data</th><th class="py-2.5 px-3 text-right">Points</th><th class="py-2.5 pl-3 text-right">Fast points</th></tr></thead><tbody class="divide-y divide-outline-variant font-body-sm text-body-sm tabular-nums"><tr><td class="py-2.5 pr-3 font-medium text-on-surface">Maharashtra</td><td class="py-2.5 px-3 text-right text-on-surface-variant">129.1 million</td><td class="py-2.5 px-3"><div class="flex items-center gap-2"><div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-full"></div></div><span class="w-8 text-right font-medium text-on-surface">969</span></div></td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 pl-3 text-right text-on-surface-variant">xx</td></tr><tr><td class="py-2.5 pr-3 font-medium text-on-surface">Uttar Pradesh</td><td class="py-2.5 px-3 text-right text-on-surface-variant">235.8 million</td><td class="py-2.5 px-3"><div class="flex items-center gap-2"><div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[79%]"></div></div><span class="w-8 text-right font-medium text-on-surface">770</span></div></td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 pl-3 text-right text-on-surface-variant">xx</td></tr><tr><td class="py-2.5 pr-3 font-medium text-on-surface">Tamil Nadu</td><td class="py-2.5 px-3 text-right text-on-surface-variant">82.7 million</td><td class="py-2.5 px-3"><div class="flex items-center gap-2"><div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[94%]"></div></div><span class="w-8 text-right font-medium text-on-surface">915</span></div></td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 pl-3 text-right text-on-surface-variant">xx</td></tr><tr><td class="py-2.5 pr-3 font-medium text-on-surface">Rajasthan</td><td class="py-2.5 px-3 text-right text-on-surface-variant">82.0 million</td><td class="py-2.5 px-3"><div class="flex items-center gap-2"><div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[76%]"></div></div><span class="w-8 text-right font-medium text-on-surface">740</span></div></td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 pl-3 text-right text-on-surface-variant">xx</td></tr><tr><td class="py-2.5 pr-3 font-medium text-on-surface">Madhya Pradesh</td><td class="py-2.5 px-3 text-right text-on-surface-variant">85.8 million</td><td class="py-2.5 px-3"><div class="flex items-center gap-2"><div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[67%]"></div></div><span class="w-8 text-right font-medium text-on-surface">648</span></div></td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 pl-3 text-right text-on-surface-variant">xx</td></tr><tr><td class="py-2.5 pr-3 font-medium text-on-surface">Bihar</td><td class="py-2.5 px-3 text-right text-on-surface-variant">128.3 million</td><td class="py-2.5 px-3"><div class="flex items-center gap-2"><div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[47%]"></div></div><span class="w-8 text-right font-medium text-on-surface">456</span></div></td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 pl-3 text-right text-on-surface-variant">xx</td></tr><tr><td class="py-2.5 pr-3 font-medium text-on-surface">West Bengal</td><td class="py-2.5 px-3 text-right text-on-surface-variant">101.8 million</td><td class="py-2.5 px-3"><div class="flex items-center gap-2"><div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[36%]"></div></div><span class="w-8 text-right font-medium text-on-surface">351</span></div></td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 px-3 text-right text-on-surface-variant">xx</td><td class="py-2.5 pl-3 text-right text-on-surface-variant">xx</td></tr></tbody></table></div></section></div></div>
+<!-- Footer Note -->
+<footer class="mt-8 pt-5 border-t border-outline-variant flex items-center gap-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant border border-tertiary-fixed-dim font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+          Assumed
+        </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+          Indicative decision support. Transformer headroom is synthetic (assumption A-GRID-1).
+        </span>
+</footer>
+</div>
+</main>
+<script>
+    const btn2w3w = document.getElementById('btn-2w3w');
+    const btnCars = document.getElementById('btn-cars');
+
+    function setVehicleGroup(activeBtn, inactiveBtn) {
+      activeBtn.classList.add('bg-surface-container-lowest', 'border-outline-variant', 'text-primary');
+      activeBtn.classList.remove('border-transparent', 'text-on-surface-variant');
+      inactiveBtn.classList.remove('bg-surface-container-lowest', 'border-outline-variant', 'text-primary');
+      inactiveBtn.classList.add('border-transparent', 'text-on-surface-variant');
+    }
+
+    btn2w3w.addEventListener('click', () => setVehicleGroup(btn2w3w, btnCars));
+    btnCars.addEventListener('click', () => setVehicleGroup(btnCars, btn2w3w));
+  </script>
+</body></html>

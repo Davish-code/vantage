@@ -1,0 +1,63 @@
+{
+ "w_values": [
+  0.0,
+  0.15,
+  0.3,
+  0.5
+ ],
+ "places_used": {
+  "hospital": 1438,
+  "hotel": 626,
+  "transit": 389,
+  "mall": 535,
+  "office": 1898,
+  "college": 177
+ },
+ "assumption": "A-POI-1 weight w = 0.30 (range 0-0.5); hotels count half (A-POI-2)",
+ "groups": {
+  "light": [
+   {
+    "w": 0.0,
+    "peak_demand_served_today": 0.308,
+    "demand_in_top5pct_cells": 0.209
+   },
+   {
+    "w": 0.15,
+    "peak_demand_served_today": 0.338,
+    "demand_in_top5pct_cells": 0.206
+   },
+   {
+    "w": 0.3,
+    "peak_demand_served_today": 0.368,
+    "demand_in_top5pct_cells": 0.217
+   },
+   {
+    "w": 0.5,
+    "peak_demand_served_today": 0.407,
+    "demand_in_top5pct_cells": 0.245
+   }
+  ],
+  "car": [
+   {
+    "w": 0.0,
+    "peak_demand_served_today": 0.502,
+    "demand_in_top5pct_cells": 0.209
+   },
+   {
+    "w": 0.15,
+    "peak_demand_served_today": 0.527,
+    "demand_in_top5pct_cells": 0.206
+   },
+   {
+    "w": 0.3,
+    "peak_demand_served_today": 0.551,
+    "demand_in_top5pct_cells": 0.217
+   },
+   {
+    "w": 0.5,
+    "peak_demand_served_today": 0.582,
+    "demand_in_top5pct_cells": 0.245
+   }
+  ]
+ }
+}

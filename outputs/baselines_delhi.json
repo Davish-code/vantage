@@ -1,0 +1,101 @@
+{
+ "setup": {
+  "existing_scale": 12.67,
+  "candidate_sites": 646,
+  "wmax_min": 15.0,
+  "charging_use": "1x baseline",
+  "transformer_headroom": {
+   "is_synthetic": true,
+   "generator": "truncated_normal",
+   "assumption_id": "A-GRID-1",
+   "seed": 7,
+   "stress": 1.0,
+   "mu": 150.0,
+   "sigma": 50.0,
+   "minimum": 20.0
+  },
+  "note": "INDICATIVE. Same judge for every method. B1 puts 2 plugs in each empty 3 km square, most demand first."
+ },
+ "groups": {
+  "light": {
+   "label": "2W/3W slow AC + swap",
+   "now": 0.376,
+   "max_plugs_per_site": 8,
+   "budgets": {
+    "100": {
+     "B1_mop_3km_rule": 0.446,
+     "B2_follow_demand": 0.439,
+     "B3_cover_uncovered": 0.461,
+     "B4_queue_grid_greedy": 0.463,
+     "VANTAGE": 0.478,
+     "ablation_no_queue_model": 0.462,
+     "ablation_no_grid_limit": 0.479,
+     "no_grid_limit_sites_over_limit": 3,
+     "no_grid_limit_sites": 13
+    },
+    "300": {
+     "B1_mop_3km_rule": 0.547,
+     "B2_follow_demand": 0.475,
+     "B3_cover_uncovered": 0.544,
+     "B4_queue_grid_greedy": 0.615,
+     "VANTAGE": 0.66,
+     "ablation_no_queue_model": 0.623,
+     "ablation_no_grid_limit": 0.661,
+     "no_grid_limit_sites_over_limit": 2,
+     "no_grid_limit_sites": 58
+    },
+    "600": {
+     "B1_mop_3km_rule": 0.554,
+     "B2_follow_demand": 0.512,
+     "B3_cover_uncovered": 0.569,
+     "B4_queue_grid_greedy": 0.776,
+     "VANTAGE": 0.851,
+     "ablation_no_queue_model": 0.824,
+     "ablation_no_grid_limit": 0.785,
+     "no_grid_limit_sites_over_limit": 42,
+     "no_grid_limit_sites": 78
+    }
+   }
+  },
+  "car": {
+   "label": "Cars fast DC",
+   "now": 0.562,
+   "max_plugs_per_site": 7,
+   "budgets": {
+    "30": {
+     "B1_mop_3km_rule": 0.606,
+     "B2_follow_demand": 0.601,
+     "B3_cover_uncovered": 0.603,
+     "B4_queue_grid_greedy": 0.615,
+     "VANTAGE": 0.631,
+     "ablation_no_queue_model": 0.619,
+     "ablation_no_grid_limit": 0.634,
+     "no_grid_limit_sites_over_limit": 5,
+     "no_grid_limit_sites": 5
+    },
+    "90": {
+     "B1_mop_3km_rule": 0.691,
+     "B2_follow_demand": 0.643,
+     "B3_cover_uncovered": 0.626,
+     "B4_queue_grid_greedy": 0.722,
+     "VANTAGE": 0.756,
+     "ablation_no_queue_model": 0.728,
+     "ablation_no_grid_limit": 0.75,
+     "no_grid_limit_sites_over_limit": 13,
+     "no_grid_limit_sites": 16
+    },
+    "180": {
+     "B1_mop_3km_rule": 0.772,
+     "B2_follow_demand": 0.678,
+     "B3_cover_uncovered": 0.626,
+     "B4_queue_grid_greedy": 0.848,
+     "VANTAGE": 0.881,
+     "ablation_no_queue_model": 0.86,
+     "ablation_no_grid_limit": 0.797,
+     "no_grid_limit_sites_over_limit": 14,
+     "no_grid_limit_sites": 24
+    }
+   }
+  }
+ }
+}

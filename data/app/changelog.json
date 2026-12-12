@@ -1,0 +1,188 @@
+{
+ "added": [
+  {
+   "station": "ST00008",
+   "name": "near snow white",
+   "cls": "ac_slow",
+   "points": "1",
+   "lat": "28.633847",
+   "lon": "77.220805",
+   "sources": "ocm+osm"
+  },
+  {
+   "station": "ST00012",
+   "name": "",
+   "cls": "unknown",
+   "points": "1",
+   "lat": "28.634261",
+   "lon": "77.220642",
+   "sources": "osm"
+  },
+  {
+   "station": "ST00013",
+   "name": "",
+   "cls": "unknown",
+   "points": "1",
+   "lat": "28.634276",
+   "lon": "77.220961",
+   "sources": "osm"
+  },
+  {
+   "station": "ST00095",
+   "name": "",
+   "cls": "unknown",
+   "points": "1",
+   "lat": "28.580509",
+   "lon": "77.179372",
+   "sources": "osm"
+  },
+  {
+   "station": "ST00116",
+   "name": "",
+   "cls": "unknown",
+   "points": "1",
+   "lat": "28.689023",
+   "lon": "77.207022",
+   "sources": "osm"
+  },
+  {
+   "station": "ST00119",
+   "name": "",
+   "cls": "unknown",
+   "points": "1",
+   "lat": "28.568894",
+   "lon": "77.219475",
+   "sources": "osm"
+  },
+  {
+   "station": "ST00139",
+   "name": "",
+   "cls": "unknown",
+   "points": "1",
+   "lat": "28.642556",
+   "lon": "77.177834",
+   "sources": "osm"
+  },
+  {
+   "station": "ST00216",
+   "name": "asli pappu dhaba (2)",
+   "cls": "dc_fast",
+   "points": "2",
+   "lat": "27.823974",
+   "lon": "77.4252",
+   "sources": "ocm"
+  }
+ ],
+ "removed": [],
+ "changed": [
+  {
+   "station": "ST00007",
+   "lat": 28.634109,
+   "lon": 77.22028,
+   "changes": {
+    "cls": [
+     "ac_slow",
+     "unknown"
+    ],
+    "points": [
+     "4.0",
+     "1.0"
+    ],
+    "power_kw_max": [
+     "15",
+     ""
+    ],
+    "operator": [
+     "energy efficiency services limited (eesl)",
+     ""
+    ],
+    "name": [
+     "near snow white",
+     ""
+    ]
+   }
+  },
+  {
+   "station": "ST00069",
+   "lat": 28.688634,
+   "lon": 77.206827,
+   "changes": {
+    "points": [
+     "6.0",
+     "5.0"
+    ]
+   }
+  },
+  {
+   "station": "ST00093",
+   "lat": 28.580565,
+   "lon": 77.179697,
+   "changes": {
+    "points": [
+     "2",
+     "1"
+    ]
+   }
+  },
+  {
+   "station": "ST00104",
+   "lat": 28.568603,
+   "lon": 77.219529,
+   "changes": {
+    "points": [
+     "2",
+     "1"
+    ]
+   }
+  },
+  {
+   "station": "ST00138",
+   "lat": 28.642792,
+   "lon": 77.177442,
+   "changes": {
+    "points": [
+     "2",
+     "1"
+    ],
+    "operator": [
+     "yuma",
+     ""
+    ]
+   }
+  },
+  {
+   "station": "ST00215",
+   "lat": 27.824118,
+   "lon": 77.425613,
+   "changes": {
+    "points": [
+     "3",
+     "1"
+    ],
+    "power_kw_max": [
+     "60",
+     "25"
+    ],
+    "operator": [
+     "statiq (in)",
+     ""
+    ],
+    "name": [
+     "asli pappu dhaba (2); haldiram",
+     "haldiram"
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "old": 221,
+  "new": 229,
+  "added": 8,
+  "removed": 0,
+  "changed": 6
+ },
+ "label": "Merge distance 50 m -> 30 m (hand-label evidence)",
+ "date": "2026-12-05",
+ "old_file": "data/interim/snapshots/registry_dist50.csv",
+ "new_file": "data/interim/registry_v1_classified.csv"
+}

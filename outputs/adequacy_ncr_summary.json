@@ -1,0 +1,95 @@
+{
+  "zone_population": {
+    "Delhi": 19587424,
+    "Gurugram": 2500103,
+    "Faridabad": 2378888,
+    "Noida": 1401577,
+    "Ghaziabad": 4628099
+  },
+  "scenarios": {
+    "low": {
+      "Delhi": {
+        "evs": 476964,
+        "basis": "observed (VAHAN, 23 DL RTOs)",
+        "pct_light_EVs_no_charger_in_reach": 50.6,
+        "pct_car_EVs_no_fast_charger_in_reach": 26.1,
+        "light_pts_per_1000EV_avg": 0.57,
+        "fast_pts_per_1000EV_avg": 2.72
+      },
+      "Gurugram": {
+        "evs": 4217,
+        "basis": "SCENARIO low (1.7 EVs per 1,000 people)",
+        "pct_light_EVs_no_charger_in_reach": 72.7,
+        "pct_car_EVs_no_fast_charger_in_reach": 47.2,
+        "light_pts_per_1000EV_avg": 2.75,
+        "fast_pts_per_1000EV_avg": 20.15
+      },
+      "Faridabad": {
+        "evs": 4013,
+        "basis": "observed (VAHAN HR-51)",
+        "pct_light_EVs_no_charger_in_reach": 100.0,
+        "pct_car_EVs_no_fast_charger_in_reach": 28.9,
+        "light_pts_per_1000EV_avg": 0.0,
+        "fast_pts_per_1000EV_avg": 8.32
+      },
+      "Noida": {
+        "evs": 2364,
+        "basis": "SCENARIO low (1.7 EVs per 1,000 people)",
+        "pct_light_EVs_no_charger_in_reach": 57.7,
+        "pct_car_EVs_no_fast_charger_in_reach": 3.9,
+        "light_pts_per_1000EV_avg": 4.96,
+        "fast_pts_per_1000EV_avg": 14.5
+      },
+      "Ghaziabad": {
+        "evs": 7807,
+        "basis": "SCENARIO low (1.7 EVs per 1,000 people)",
+        "pct_light_EVs_no_charger_in_reach": 79.1,
+        "pct_car_EVs_no_fast_charger_in_reach": 66.4,
+        "light_pts_per_1000EV_avg": 2.17,
+        "fast_pts_per_1000EV_avg": 4.73
+      }
+    },
+    "high": {
+      "Delhi": {
+        "evs": 476964,
+        "basis": "observed (VAHAN, 23 DL RTOs)",
+        "pct_light_EVs_no_charger_in_reach": 50.6,
+        "pct_car_EVs_no_fast_charger_in_reach": 26.1,
+        "light_pts_per_1000EV_avg": 0.56,
+        "fast_pts_per_1000EV_avg": 2.57
+      },
+      "Gurugram": {
+        "evs": 30439,
+        "basis": "SCENARIO high (12.2 EVs per 1,000 people)",
+        "pct_light_EVs_no_charger_in_reach": 72.7,
+        "pct_car_EVs_no_fast_charger_in_reach": 47.2,
+        "light_pts_per_1000EV_avg": 0.39,
+        "fast_pts_per_1000EV_avg": 6.83
+      },
+      "Faridabad": {
+        "evs": 4013,
+        "basis": "observed (VAHAN HR-51)",
+        "pct_light_EVs_no_charger_in_reach": 100.0,
+        "pct_car_EVs_no_fast_charger_in_reach": 28.9,
+        "light_pts_per_1000EV_avg": 0.0,
+        "fast_pts_per_1000EV_avg": 8.27
+      },
+      "Noida": {
+        "evs": 17065,
+        "basis": "SCENARIO high (12.2 EVs per 1,000 people)",
+        "pct_light_EVs_no_charger_in_reach": 57.7,
+        "pct_car_EVs_no_fast_charger_in_reach": 3.9,
+        "light_pts_per_1000EV_avg": 0.64,
+        "fast_pts_per_1000EV_avg": 6.12
+      },
+      "Ghaziabad": {
+        "evs": 56348,
+        "basis": "SCENARIO high (12.2 EVs per 1,000 people)",
+        "pct_light_EVs_no_charger_in_reach": 79.1,
+        "pct_car_EVs_no_fast_charger_in_reach": 66.4,
+        "light_pts_per_1000EV_avg": 0.25,
+        "fast_pts_per_1000EV_avg": 1.37
+      }
+    }
+  }
+}

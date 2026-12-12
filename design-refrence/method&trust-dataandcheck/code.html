@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VANTAGE — Delhi-NCR EV Charging · Method &amp; trust</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#93000a",
+            "surface-variant": "#d9e6dc",
+            "surface-bright": "#f0fdf3",
+            "surface-container-high": "#dfebe2",
+            "on-tertiary-fixed": "#3e0500",
+            "secondary": "#416181",
+            "primary-container": "#0f6b5c",
+            "surface-tint": "#0e6a5b",
+            "outline": "#6f7976",
+            "secondary-fixed-dim": "#a9caee",
+            "error": "#ba1a1a",
+            "on-surface-variant": "#3f4946",
+            "surface": "#f0fdf3",
+            "primary-fixed": "#a2f2de",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#86d5c3",
+            "on-tertiary-container": "#ffcec4",
+            "tertiary-fixed-dim": "#ffb4a4",
+            "on-primary": "#ffffff",
+            "secondary-fixed": "#cfe5ff",
+            "surface-dim": "#d0ddd4",
+            "on-primary-fixed": "#00201a",
+            "on-tertiary-fixed-variant": "#8b1903",
+            "primary": "#005145",
+            "inverse-surface": "#28332d",
+            "secondary-container": "#badaff",
+            "on-surface": "#131e18",
+            "surface-container-low": "#eaf7ed",
+            "on-secondary-fixed-variant": "#284968",
+            "on-error": "#ffffff",
+            "outline-variant": "#bec9c5",
+            "on-primary-fixed-variant": "#005144",
+            "on-secondary-container": "#40607f",
+            "error-container": "#ffdad6",
+            "inverse-primary": "#86d5c3",
+            "tertiary-fixed": "#ffdad3",
+            "background": "#f0fdf3",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#d9e6dc",
+            "on-primary-container": "#99e8d5",
+            "inverse-on-surface": "#e7f4ea",
+            "surface-container": "#e4f1e7",
+            "tertiary-container": "#ae321a",
+            "tertiary": "#8c1a04",
+            "on-secondary-fixed": "#001d33",
+            "on-background": "#131e18"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["\"Source Sans 3\""],
+            "headline-sm": ["Newsreader"],
+            "headline-lg-mobile": ["Newsreader"],
+            "display-lg-mobile": ["Newsreader"],
+            "headline-md": ["Newsreader"],
+            "display-lg": ["Newsreader"],
+            "title-md": ["\"Source Sans 3\""],
+            "label-md": ["\"Source Sans 3\""],
+            "label-lg": ["\"Source Sans 3\""],
+            "body-lg": ["\"Source Sans 3\""],
+            "label-sm": ["\"Source Sans 3\""],
+            "headline-lg": ["Newsreader"],
+            "body-md": ["\"Source Sans 3\""]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "display-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "display-lg": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-lg": ["17px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Left Fixed Sidebar (SideNavBar) -->
+<aside class="fixed left-0 top-0 h-screen w-60 flex flex-col justify-between py-6 z-40 border-r border-outline-variant bg-surface-container-low">
+<div>
+<!-- Brand Header -->
+<div class="px-5 pb-6 border-b border-outline-variant">
+<div class="flex items-center gap-2.5">
+<div aria-label="VANTAGE Delhi-NCR EV Infrastructure Logo" class="w-7 h-7 rounded bg-primary flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<div>
+<div class="text-headline-md font-headline-md font-semibold text-on-surface tracking-tight leading-none">VANTAGE</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Delhi-NCR EV Charging</div>
+</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="mt-5 flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span>Map</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+<span>Forecast 2030</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">add_location_alt</span>
+<span>Where to build</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">pie_chart</span>
+<span>Allocation</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg border-l-4 border-primary text-primary font-bold pl-3 bg-surface-container transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span>Method &amp; trust</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="px-4 pt-4 border-t border-outline-variant flex flex-col gap-3">
+<div class="flex items-start gap-2 px-2.5 py-2 rounded-lg bg-tertiary-fixed border border-tertiary-fixed-dim text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[16px] mt-0.5 shrink-0">info</span>
+<span class="text-label-sm font-label-sm leading-snug">INDICATIVE · built on public data + stated assumptions</span>
+</div>
+<div class="flex items-center gap-2 px-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] shrink-0">groups</span>
+<span class="text-body-sm font-body-sm">Team TensorVolt · Techfest 2026-27</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<div class="ml-60 min-h-screen flex flex-col">
+<main class="flex-1 max-w-[1360px] w-full mx-auto px-8 pt-8 pb-12">
+<!-- Page Header -->
+<header class="pb-5">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Method &amp; trust</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1.5">
+          How the numbers are made, and exactly where they should not be trusted.
+        </p>
+</header>
+<!-- Sticky Underlined Secondary Tab Bar -->
+<div class="sticky top-0 z-30 bg-surface border-b border-outline-variant mb-8 -mx-8 px-8">
+<nav aria-label="Method &amp; trust sections" class="flex items-center gap-8"><button class="py-3.5 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" type="button">How it works and limits</button><button class="py-3.5 border-b-2 border-primary text-primary font-bold font-label-lg text-label-lg" type="button">Data and checks</button><button class="py-3.5 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" type="button">Assumptions and sensitivity</button></nav>
+</div>
+<!-- SECTION 1: How VANTAGE works -->
+<div class="flex flex-col gap-8 mb-10"><!-- CARD 1: Data sources --><section aria-labelledby="card-data-sources" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6"><div class="flex items-baseline justify-between mb-5 pb-3 border-b border-outline-variant"><h2 class="font-headline-sm text-headline-sm text-on-surface" id="card-data-sources">Data sources</h2><span class="font-body-sm text-body-sm text-on-surface-variant">10 inputs &amp; benchmarks</span></div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"><div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-2"><div class="flex items-start justify-between gap-2"><h3 class="font-title-md text-title-md text-on-surface">OpenStreetMap</h3><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant shrink-0">Core · ODbL</span></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">chargers, candidate sites, places, districts, road network</p></div><div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-2"><div class="flex items-start justify-between gap-2"><h3 class="font-title-md text-title-md text-on-surface">OpenChargeMap</h3><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant shrink-0">CC BY 4.0</span></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Public charging station registry</p></div><div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-2"><div class="flex items-start justify-between gap-2"><h3 class="font-title-md text-title-md text-on-surface">NDMC published station list</h3><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant shrink-0">Official</span></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Municipal station inventory</p></div><div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-2"><div class="flex items-start justify-between gap-2"><h3 class="font-title-md text-title-md text-on-surface">VAHAN dashboard</h3><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant shrink-0">MoRTH</span></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">active vehicles and monthly registrations</p></div><div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-2"><div class="flex items-start justify-between gap-2"><h3 class="font-title-md text-title-md text-on-surface">WorldPop 1 km population</h3><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant shrink-0">CC BY 4.0</span></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Spatial population grid</p></div><div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-2"><div class="flex items-start justify-between gap-2"><h3 class="font-title-md text-title-md text-on-surface">Census 2011</h3><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant shrink-0">Cross-check only</span></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Baseline demographic cross-check</p></div><div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-2"><div class="flex items-start justify-between gap-2"><h3 class="font-title-md text-title-md text-on-surface">ESA WorldCover and VIIRS night lights</h3><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant shrink-0">Checks &amp; demand</span></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">checks and demand</p></div><div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-2"><div class="flex items-start justify-between gap-2"><h3 class="font-title-md text-title-md text-on-surface">CEA report EVCSPCI_13008, June 2026</h3><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant shrink-0">Plausibility check only</span></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">plausibility check only</p></div><div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-2"><div class="flex items-start justify-between gap-2"><h3 class="font-title-md text-title-md text-on-surface">Official Delhi EV portal totals</h3><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant shrink-0">Benchmark only</span></div><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed"><span class="tabular-nums">1,919</span> stations — benchmark only</p></div><div class="bg-tertiary-fixed border border-tertiary-fixed-dim rounded-lg p-4 flex flex-col justify-between gap-2 md:col-span-2 lg:col-span-3"><div class="flex items-start justify-between gap-2"><h3 class="font-title-md text-title-md text-on-tertiary-fixed-variant">Synthetic: transformer headroom per site (seed 7)</h3><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-lowest text-on-tertiary-fixed-variant border border-tertiary-fixed-dim shrink-0">Synthetic</span></div><p class="font-body-sm text-body-sm text-on-tertiary-fixed-variant leading-relaxed">Random draw used where verified grid capacity is unavailable</p></div></div></section><!-- CARD 2: Night lights and land cover --><section aria-labelledby="card-night-lights" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6"><div class="flex items-baseline justify-between mb-5 pb-3 border-b border-outline-variant"><h2 class="font-headline-sm text-headline-sm text-on-surface" id="card-night-lights">Night lights and land cover (Delhi-NCR, 1 km squares)</h2></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-8"><!-- Left column: Night lights --><div><h3 class="font-title-md text-title-md text-on-surface mb-3">Night lights (VIIRS 2025)</h3><div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 mb-4"><svg aria-label="Scatter chart of light vs people" class="w-full h-36" viewbox="0 0 320 120"><line stroke="#bec9c5" stroke-width="1" x1="28" x2="304" y1="100" y2="100"></line><line stroke="#bec9c5" stroke-width="1" x1="28" x2="28" y1="12" y2="100"></line><line stroke="#005145" stroke-dasharray="4 3" stroke-width="1.5" x1="32" x2="296" y1="94" y2="20"></line><circle cx="48" cy="88" fill="#005145" opacity="0.55" r="3"></circle><circle cx="72" cy="78" fill="#005145" opacity="0.55" r="3"></circle><circle cx="95" cy="74" fill="#005145" opacity="0.55" r="3"></circle><circle cx="118" cy="68" fill="#005145" opacity="0.55" r="3"></circle><circle cx="142" cy="62" fill="#005145" opacity="0.55" r="3"></circle><circle cx="168" cy="53" fill="#005145" opacity="0.55" r="3"></circle><circle cx="192" cy="49" fill="#005145" opacity="0.55" r="3"></circle><circle cx="218" cy="42" fill="#005145" opacity="0.55" r="3"></circle><circle cx="245" cy="34" fill="#005145" opacity="0.55" r="3"></circle><circle cx="275" cy="26" fill="#005145" opacity="0.55" r="3"></circle><text fill="#3f4946" font-size="10" x="145" y="114">People</text><text fill="#3f4946" font-size="10" transform="rotate(-90 12 65)" x="12" y="65">Light</text></svg><p class="font-body-sm text-body-sm text-on-surface mt-2">light follows people (correlation <span class="tabular-nums font-semibold">0.8</span>)</p></div><p class="font-body-md text-body-md text-on-surface-variant mb-3"><span class="tabular-nums font-semibold text-on-surface">0%</span> of NCR residents live in squares with almost no measured light</p><div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-tertiary-fixed border border-tertiary-fixed-dim text-on-tertiary-fixed-variant text-label-md font-label-md"><span>Used as 30% of the commercial pull (assumption A-VIIRS-1, range 0-50%)</span></div></div><!-- Right column: Land cover --><div><h3 class="font-title-md text-title-md text-on-surface mb-3">Land cover (ESA WorldCover 10 m)</h3><div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 mb-4"><div class="flex items-center justify-between text-body-sm font-body-sm text-on-surface mb-2"><span>Built-up share per 1 km square</span><span class="tabular-nums font-semibold">19.5%</span></div><div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden border border-outline-variant"><div class="h-full bg-primary" style="width: 19.5%"></div></div><p class="font-body-sm text-body-sm text-on-surface mt-3"><span class="tabular-nums font-semibold">19.5%</span> of a square is built-up on average</p></div><p class="font-body-md text-body-md text-on-surface-variant mb-3"><span class="tabular-nums font-semibold text-on-surface">10.4%</span> of NCR residents live in squares with under <span class="tabular-nums">5%</span> built-up land</p><span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant">a quality check on the population grid</span></div></div></section><!-- CARD 3: Registry --> <section aria-labelledby="card-registry" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6"><div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-5 pb-3 border-b border-outline-variant"><h2 class="font-headline-sm text-headline-sm text-on-surface" id="card-registry">Registry: what we hold and how complete it is</h2><span class="font-label-lg text-label-lg text-primary tabular-nums">Stations: 229 vs about 1,919 official</span></div><div class="grid grid-cols-1 lg:grid-cols-3 gap-6"><!-- Column 1: Field completeness --><div><h3 class="font-title-md text-title-md text-on-surface mb-3">How complete is each field?</h3><div class="flex flex-col gap-3"><div><div class="flex justify-between text-body-sm font-body-sm mb-1"><span class="text-on-surface-variant">Field 1</span><span class="tabular-nums font-semibold text-on-surface">xx%</span></div><div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary w-1/2"></div></div></div><div><div class="flex justify-between text-body-sm font-body-sm mb-1"><span class="text-on-surface-variant">Field 2</span><span class="tabular-nums font-semibold text-on-surface">xx%</span></div><div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary w-1/2"></div></div></div><div><div class="flex justify-between text-body-sm font-body-sm mb-1"><span class="text-on-surface-variant">Field 3</span><span class="tabular-nums font-semibold text-on-surface">xx%</span></div><div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary w-1/2"></div></div></div><div><div class="flex justify-between text-body-sm font-body-sm mb-1"><span class="text-on-surface-variant">Field 4</span><span class="tabular-nums font-semibold text-on-surface">xx%</span></div><div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary w-1/2"></div></div></div><div><div class="flex justify-between text-body-sm font-body-sm mb-1"><span class="text-on-surface-variant">Field 5</span><span class="tabular-nums font-semibold text-on-surface">xx%</span></div><div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary w-1/2"></div></div></div><div><div class="flex justify-between text-body-sm font-body-sm mb-1"><span class="text-on-surface-variant">Field 6</span><span class="tabular-nums font-semibold text-on-surface">xx%</span></div><div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden"><div class="h-full bg-primary w-1/2"></div></div></div></div></div><!-- Column 2: Charging power --><div><h3 class="font-title-md text-title-md text-on-surface mb-3">Charging power (kW ledger)</h3><div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 flex items-end justify-between gap-3 h-40"><div class="flex-1 flex flex-col items-center justify-end h-full gap-1.5"><span class="text-label-sm font-label-sm text-on-surface-variant tabular-nums">xx</span><div class="w-full bg-primary rounded-t h-1/2"></div></div><div class="flex-1 flex flex-col items-center justify-end h-full gap-1.5"><span class="text-label-sm font-label-sm text-on-surface-variant tabular-nums">xx</span><div class="w-full bg-primary rounded-t h-3/4"></div></div><div class="flex-1 flex flex-col items-center justify-end h-full gap-1.5"><span class="text-label-sm font-label-sm text-on-surface-variant tabular-nums">xx</span><div class="w-full bg-primary rounded-t h-1/3"></div></div><div class="flex-1 flex flex-col items-center justify-end h-full gap-1.5"><span class="text-label-sm font-label-sm text-on-surface-variant tabular-nums">xx</span><div class="w-full bg-primary rounded-t h-2/3"></div></div></div></div><!-- Column 3: Merge rule sub-card --><div><div class="bg-surface-container-low border border-outline-variant rounded-lg p-4 flex flex-col justify-between h-full gap-4"><div><h3 class="font-title-md text-title-md text-on-surface mb-2">Is the merge rule right?</h3><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">tested on <span class="tabular-nums">200</span> hand-labelled pairs; records closer than <span class="tabular-nums">30 m</span> are one station</p></div><div class="grid grid-cols-2 gap-3 pt-3 border-t border-outline-variant"><div><div class="text-label-sm font-label-sm text-on-surface-variant uppercase">Precision</div><div class="text-headline-sm font-headline-sm text-on-surface tabular-nums mt-0.5">xx%</div></div><div><div class="text-label-sm font-label-sm text-on-surface-variant uppercase">Recall</div><div class="text-headline-sm font-headline-sm text-on-surface tabular-nums mt-0.5">xx%</div></div></div></div></div></div><div class="mt-5 pt-3 border-t border-outline-variant text-body-sm font-body-sm text-on-surface-variant">Last change to the registry: <span class="tabular-nums font-semibold text-on-surface">xx</span></div></section></div>
+<!-- SECTION 2: Honest limits (please read) -->
+<!-- Footer Note -->
+<footer class="pt-5 border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<p>Indicative decision support · built on public data and stated assumptions. Only decision-grade cells should drive capital siting.</p>
+<p class="shrink-0">VANTAGE · Delhi-NCR</p>
+</footer>
+</main>
+</div>
+<!-- Right-hand Inspection Drawer -->
+<script>
+    const drawer = document.getElementById('inspection-drawer');
+    const drawerTitle = document.getElementById('drawer-title');
+    const drawerBody = document.getElementById('drawer-body');
+    const drawerKicker = document.getElementById('drawer-kicker');
+
+    function openDrawer(title, body, kicker) {
+      drawerTitle.textContent = title;
+      drawerBody.textContent = body;
+      drawerKicker.textContent = kicker || 'Stage Inspection';
+      drawer.classList.remove('translate-x-full');
+    }
+
+    function closeDrawer() {
+      drawer.classList.add('translate-x-full');
+    }
+  </script>
+</body></html>

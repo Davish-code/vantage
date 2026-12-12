@@ -1,0 +1,113 @@
+{
+ "labelled_pairs": 200,
+ "usable_pairs": 197,
+ "unsure_pct": 1.5,
+ "matcher_rule": "same if closer than 30 m",
+ "at_50m": {
+  "precision": 0.915,
+  "recall": 0.982,
+  "f1": 0.947,
+  "tp": 87.9,
+  "fp": 8.1,
+  "fn": 1.6
+ },
+ "threshold_sweep": {
+  "25": {
+   "precision": 0.964,
+   "recall": 0.982,
+   "f1": 0.973,
+   "tp": 87.9,
+   "fp": 3.3,
+   "fn": 1.6
+  },
+  "30": {
+   "precision": 0.915,
+   "recall": 0.982,
+   "f1": 0.947,
+   "tp": 87.9,
+   "fp": 8.1,
+   "fn": 1.6
+  },
+  "40": {
+   "precision": 0.846,
+   "recall": 1.0,
+   "f1": 0.917,
+   "tp": 89.5,
+   "fp": 16.3,
+   "fn": 0.0
+  },
+  "50": {
+   "precision": 0.833,
+   "recall": 1.0,
+   "f1": 0.909,
+   "tp": 89.5,
+   "fp": 17.9,
+   "fn": 0.0
+  },
+  "60": {
+   "precision": 0.818,
+   "recall": 1.0,
+   "f1": 0.9,
+   "tp": 89.5,
+   "fp": 19.9,
+   "fn": 0.0
+  },
+  "80": {
+   "precision": 0.762,
+   "recall": 1.0,
+   "f1": 0.865,
+   "tp": 89.5,
+   "fp": 27.9,
+   "fn": 0.0
+  },
+  "100": {
+   "precision": 0.697,
+   "recall": 1.0,
+   "f1": 0.821,
+   "tp": 89.5,
+   "fp": 38.9,
+   "fn": 0.0
+  },
+  "150": {
+   "precision": 0.522,
+   "recall": 1.0,
+   "f1": 0.686,
+   "tp": 89.5,
+   "fp": 81.9,
+   "fn": 0.0
+  }
+ },
+ "labeller_agreement_on_shared_pairs": {
+  "Akshay-Dipanjan": {
+   "kappa": 1.0,
+   "pairs": 19
+  },
+  "Akshay-Palash": {
+   "kappa": 1.0,
+   "pairs": 19
+  },
+  "Akshay-Sneha": {
+   "kappa": 0.61,
+   "pairs": 19
+  },
+  "Dipanjan-Palash": {
+   "kappa": 1.0,
+   "pairs": 20
+  },
+  "Dipanjan-Sneha": {
+   "kappa": 0.61,
+   "pairs": 19
+  },
+  "Palash-Sneha": {
+   "kappa": 0.61,
+   "pairs": 19
+  }
+ },
+ "labellers": [
+  "Akshay",
+  "Dipanjan",
+  "Palash",
+  "Sneha"
+ ],
+ "note": "Pairs were sampled in distance bands and weighted back to the true mix. Unsure pairs are left out, so results describe the pairs people could judge."
+}

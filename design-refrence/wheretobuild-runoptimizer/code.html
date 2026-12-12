@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VANTAGE — Where to build</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#0e6a5b",
+            "tertiary-container": "#ae321a",
+            "secondary-fixed-dim": "#a9caee",
+            "outline-variant": "#bec9c5",
+            "on-primary-container": "#99e8d5",
+            "on-surface-variant": "#3f4946",
+            "on-background": "#131e18",
+            "inverse-surface": "#28332d",
+            "surface-container": "#e4f1e7",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb4a4",
+            "on-secondary-fixed-variant": "#284968",
+            "surface-dim": "#d0ddd4",
+            "surface-container-lowest": "#ffffff",
+            "secondary": "#416181",
+            "surface-variant": "#d9e6dc",
+            "tertiary-fixed": "#ffdad3",
+            "on-primary": "#ffffff",
+            "primary": "#005145",
+            "primary-fixed": "#a2f2de",
+            "primary-container": "#0f6b5c",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed": "#3e0500",
+            "on-secondary-container": "#40607f",
+            "on-secondary-fixed": "#001d33",
+            "outline": "#6f7976",
+            "on-tertiary": "#ffffff",
+            "background": "#f0fdf3",
+            "inverse-on-surface": "#e7f4ea",
+            "error-container": "#ffdad6",
+            "surface-container-high": "#dfebe2",
+            "secondary-fixed": "#cfe5ff",
+            "on-primary-fixed-variant": "#005144",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f0fdf3",
+            "on-primary-fixed": "#00201a",
+            "tertiary": "#8c1a04",
+            "on-tertiary-container": "#ffcec4",
+            "secondary-container": "#badaff",
+            "on-surface": "#131e18",
+            "surface-container-highest": "#d9e6dc",
+            "primary-fixed-dim": "#86d5c3",
+            "error": "#ba1a1a",
+            "inverse-primary": "#86d5c3",
+            "on-tertiary-fixed-variant": "#8b1903",
+            "surface": "#f0fdf3",
+            "surface-container-low": "#eaf7ed"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "title-md": [
+              "\"Source Sans 3\""
+            ],
+            "display-lg-mobile": [
+              "Newsreader"
+            ],
+            "body-sm": [
+              "\"Source Sans 3\""
+            ],
+            "headline-md": [
+              "Newsreader"
+            ],
+            "display-lg": [
+              "Newsreader"
+            ],
+            "headline-sm": [
+              "Newsreader"
+            ],
+            "label-lg": [
+              "\"Source Sans 3\""
+            ],
+            "label-md": [
+              "\"Source Sans 3\""
+            ],
+            "body-md": [
+              "\"Source Sans 3\""
+            ],
+            "label-sm": [
+              "\"Source Sans 3\""
+            ],
+            "headline-lg-mobile": [
+              "Newsreader"
+            ],
+            "headline-lg": [
+              "Newsreader"
+            ],
+            "body-lg": [
+              "\"Source Sans 3\""
+            ]
+          },
+          "fontSize": {
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg-mobile": [
+              "30px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "30px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "display-lg": [
+              "40px",
+              {
+                "lineHeight": "46px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "600"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "18px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.03em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "15px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg-mobile": [
+              "26px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "38px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-lg": [
+              "17px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased min-h-screen">
+<!-- Fixed Left Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-60 flex flex-col justify-between py-6 z-40 border-r border-outline-variant dark:border-outline bg-surface-container-low dark:bg-surface-container-high">
+<div>
+<!-- Brand Header -->
+<div class="px-5 pb-6 border-b border-outline-variant">
+<div class="text-headline-md font-headline-md font-semibold text-on-surface dark:text-inverse-on-surface tracking-tight">VANTAGE</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Delhi-NCR EV Charging</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="mt-5 flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span>Map</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+<span>Forecast 2030</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg border-l-4 border-primary dark:border-inverse-primary text-primary dark:text-inverse-primary font-bold pl-3 bg-surface-container transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">add_location_alt</span>
+<span>Where to build</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">pie_chart</span>
+<span>Allocation</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span>Method &amp; trust</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="px-5 pt-4 border-t border-outline-variant flex flex-col gap-3">
+<div class="flex items-start gap-2.5 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] mt-0.5 shrink-0">info</span>
+<span>INDICATIVE · built on public data + stated assumptions</span>
+</div>
+<div class="flex items-center gap-2.5 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] shrink-0">groups</span>
+<span>Team TensorVolt · Techfest 2026-27</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-60 min-h-screen">
+<div class="max-w-[1200px] mx-auto px-8 pt-8 pb-12">
+<!-- Page Header -->
+<header class="mb-6">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Where to build</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1">Which sites to build first, how much it costs, and how sure we are.</p>
+</header>
+<!-- Sticky Secondary Tab Bar -->
+<div class="sticky top-0 z-30 bg-background border-b border-outline-variant mb-6">
+<nav aria-label="Where to build sections" class="flex items-center gap-6 overflow-x-auto">
+<button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Compare methods</button>
+<button class="py-3 border-b-2 border-primary text-primary font-label-lg text-label-lg whitespace-nowrap" type="button">Run the optimizer</button>
+<button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Money</button>
+<button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Where it matters</button>
+<button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Home, fleet and depots</button>
+<button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Highways</button>
+<button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Road-distance check</button>
+</nav>
+</div>
+<!-- 12-Column Bento Grid for Tab Content -->
+<div class="grid grid-cols-12 gap-6"><div class="col-span-12"><h2 class="font-headline-md text-headline-md text-on-surface">Run the optimizer now (live)</h2><p class="font-body-md text-body-md text-on-surface-variant mt-1">Pick the vehicle type and a budget. The solver runs on the server and returns sites in seconds (target: under 60 s).</p></div><section class="col-span-12 lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-between gap-6"><div class="space-y-5"><div><div class="font-label-md text-label-md text-on-surface mb-2">Vehicle type</div><div class="grid grid-cols-2 border border-outline-variant rounded-lg bg-surface-container-low p-0.5" role="group"><button class="px-3 py-2 rounded text-label-md font-label-md bg-surface-container-lowest text-primary border border-outline-variant" type="button">2W/3W slow plugs</button><button class="px-3 py-2 rounded text-label-md font-label-md text-on-surface-variant hover:text-on-surface" type="button">Cars fast plugs</button></div></div><div><div class="font-label-md text-label-md text-on-surface mb-2">Budget in</div><div class="grid grid-cols-2 border border-outline-variant rounded-lg bg-surface-container-low p-0.5" role="group"><button class="px-3 py-2 rounded text-label-md font-label-md bg-surface-container-lowest text-primary border border-outline-variant" type="button">Plugs</button><button class="px-3 py-2 rounded text-label-md font-label-md text-on-surface-variant hover:text-on-surface" type="button">Rupees (crore, trenching included)</button></div></div><div><div class="flex items-center justify-between border border-outline-variant rounded-lg bg-surface-container-low px-3 py-2 mb-3"><button aria-label="Decrease budget" class="w-8 h-8 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg flex items-center justify-center hover:bg-surface-container" type="button">-</button><div class="flex items-baseline gap-1.5 tabular-nums"><span class="font-headline-sm text-headline-sm text-on-surface">300</span><span class="font-body-sm text-body-sm text-on-surface-variant">plugs</span></div><button aria-label="Increase budget" class="w-8 h-8 rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label-lg flex items-center justify-center hover:bg-surface-container" type="button">+</button></div><input aria-label="Budget slider" class="w-full accent-primary cursor-pointer" max="1000" min="50" type="range" value="300"/></div><div><div class="font-label-md text-label-md text-on-surface mb-2">Grid</div><div class="grid grid-cols-2 border border-outline-variant rounded-lg bg-surface-container-low p-0.5" role="group"><button class="px-3 py-2 rounded text-label-md font-label-md bg-surface-container-lowest text-primary border border-outline-variant" type="button">Central headroom</button><button class="px-3 py-2 rounded text-label-md font-label-md text-on-surface-variant hover:text-on-surface" type="button">Tight (headroom x0.5)</button></div></div><div><div class="font-label-md text-label-md text-on-surface mb-2">Distance</div><div class="grid grid-cols-2 border border-outline-variant rounded-lg bg-surface-container-low p-0.5" role="group"><button class="px-3 py-2 rounded text-label-md font-label-md bg-surface-container-lowest text-primary border border-outline-variant" type="button">Straight line x 1.3</button><button class="px-3 py-2 rounded text-label-md font-label-md text-on-surface-variant hover:text-on-surface" type="button">Road network</button></div></div></div><button class="relative overflow-hidden w-full py-3.5 px-5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2" type="button"><span>Solving... 7 s</span><span class="absolute bottom-0 left-0 h-1 bg-primary-fixed" style="width: 45%;"></span></button></section><section class="col-span-12 lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col gap-5"><div class="space-y-3"><div class="flex items-center gap-3"><span class="w-48 font-label-md text-label-md text-on-surface-variant shrink-0">Served today (what-if network)</span><div class="flex-1 h-5 bg-surface-container-low rounded-lg overflow-hidden"><div class="h-full bg-surface-container-highest border-r border-outline" style="width: 38%;"></div></div><span class="w-12 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">xx%</span></div><div class="flex items-center gap-3"><span class="w-48 font-label-md text-label-md text-primary shrink-0">→ After VANTAGE plan</span><div class="flex-1 h-5 bg-surface-container-low rounded-lg overflow-hidden"><div class="h-full bg-primary-container" style="width: 66%;"></div></div><span class="w-12 text-right font-label-md text-label-md text-primary tabular-nums">xx%</span></div><div class="flex items-center gap-3"><span class="w-48 font-label-md text-label-md text-on-surface-variant shrink-0">→ Best simple rule</span><div class="flex-1 h-5 bg-surface-container-low rounded-lg overflow-hidden"><div class="h-full bg-surface-variant border-r border-outline" style="width: 54%;"></div></div><span class="w-12 text-right font-label-md text-label-md text-on-surface-variant tabular-nums">xx%</span></div></div><div class="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-4 border-t border-outline-variant"><div class="bg-surface-container-low rounded-lg p-3"><div class="font-label-sm text-label-sm text-on-surface-variant">Plugs</div><div class="font-title-md text-title-md text-on-surface tabular-nums mt-0.5">xx</div></div><div class="bg-surface-container-low rounded-lg p-3"><div class="font-label-sm text-label-sm text-on-surface-variant">Sites</div><div class="font-title-md text-title-md text-on-surface tabular-nums mt-0.5">xx</div></div><div class="bg-surface-container-low rounded-lg p-3"><div class="font-label-sm text-label-sm text-on-surface-variant">Cost (assumed) in rupees crore</div><div class="font-title-md text-title-md text-on-surface tabular-nums mt-0.5">xx</div></div><div class="bg-surface-container-low rounded-lg p-3"><div class="font-label-sm text-label-sm text-on-surface-variant">Solver time</div><div class="font-title-md text-title-md text-on-surface tabular-nums mt-0.5">xx</div></div><div class="bg-surface-container-low rounded-lg p-3 flex flex-col justify-between"><div class="font-label-sm text-label-sm text-on-surface-variant">Within 60 s</div><div class="flex items-center gap-1 text-primary font-label-md text-label-md mt-0.5"><span class="material-symbols-outlined text-[18px]">check_circle</span></div></div></div><div class="font-body-sm text-body-sm text-on-surface-variant">Transformer headroom: central (A-GRID-1)</div><div class="relative bg-surface-container-low border border-outline-variant rounded-xl h-72 overflow-hidden"><svg class="w-full h-full" viewbox="0 0 600 300"><defs><pattern height="24" id="grid-1km" patternunits="userSpaceOnUse" width="24"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#d9e6dc" stroke-width="1"></path></pattern></defs><rect fill="url(#grid-1km)" height="300" width="600"></rect><path d="M 370 0 Q 395 80, 380 150 T 420 300" fill="none" stroke="#a9caee" stroke-opacity="0.6" stroke-width="8"></path><path d="M 120 40 L 290 25 L 470 70 L 510 210 L 340 265 L 150 245 Z" fill="none" stroke="#bec9c5" stroke-dasharray="4 3" stroke-width="1.5"></path><circle cx="210" cy="110" fill="#0f6b5c" fill-opacity="0.85" r="6" stroke="#ffffff" stroke-width="1.5"></circle><circle cx="265" cy="145" fill="#0f6b5c" fill-opacity="0.9" r="9" stroke="#ffffff" stroke-width="1.5"></circle><circle cx="330" cy="95" fill="#0f6b5c" fill-opacity="0.85" r="7" stroke="#ffffff" stroke-width="1.5"></circle><circle cx="355" cy="185" fill="#0f6b5c" fill-opacity="0.85" r="5" stroke="#ffffff" stroke-width="1.5"></circle><circle cx="235" cy="200" fill="#0f6b5c" fill-opacity="0.85" r="8" stroke="#ffffff" stroke-width="1.5"></circle><circle cx="425" cy="135" fill="#0f6b5c" fill-opacity="0.85" r="6" stroke="#ffffff" stroke-width="1.5"></circle></svg><div class="absolute top-[38%] left-[44%] -translate-x-1/2 -translate-y-full bg-inverse-surface text-inverse-on-surface px-2.5 py-1 rounded text-label-sm font-label-sm whitespace-nowrap pointer-events-none">kind, plugs</div><button class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-label-md font-label-md text-on-surface hover:bg-surface-container transition-colors duration-150" type="button">Export sites (CSV)</button></div></section><footer class="col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl px-6 py-4 flex flex-wrap items-center gap-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed border border-tertiary-fixed-dim text-on-tertiary-fixed-variant font-label-md text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>INDICATIVE</span><p class="font-body-sm text-body-sm text-on-surface-variant">INDICATIVE. What-if full official network; synthetic transformer headroom (A-GRID-1); plug prices from the BRPL booklet 2023, site and trenching costs assumed.</p></footer></div>
+</div>
+</main>
+<script>
+    // Toggle switch in Card 2
+    const gapToggle = document.getElementById('gap-toggle');
+    const gapKnob = document.getElementById('gap-toggle-knob');
+    const cells = document.querySelectorAll('.sensitivity-cell');
+    let showGap = false;
+
+    gapToggle.addEventListener('click', () => {
+      showGap = !showGap;
+      gapToggle.setAttribute('aria-checked', String(showGap));
+      if (showGap) {
+        gapToggle.classList.remove('bg-surface-container-low');
+        gapToggle.classList.add('bg-primary-container');
+        gapKnob.classList.remove('translate-x-0.5', 'bg-on-surface-variant');
+        gapKnob.classList.add('translate-x-4', 'bg-on-primary');
+      } else {
+        gapToggle.classList.add('bg-surface-container-low');
+        gapToggle.classList.remove('bg-primary-container');
+        gapKnob.classList.add('translate-x-0.5', 'bg-on-surface-variant');
+        gapKnob.classList.remove('translate-x-4', 'bg-on-primary');
+      }
+      cells.forEach(cell => {
+        cell.textContent = showGap ? cell.dataset.gap : cell.dataset.default;
+      });
+    });
+
+    // Segmented controls in Card 3 & Card 4
+    function setupSegmentedControl(selector) {
+      const buttons = document.querySelectorAll(selector);
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => {
+            b.classList.remove('bg-surface-container-lowest', 'text-primary', 'border', 'border-outline-variant');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-surface-container-lowest', 'text-primary', 'border', 'border-outline-variant');
+          btn.classList.remove('text-on-surface-variant');
+        });
+      });
+    }
+    setupSegmentedControl('.seg-btn-3');
+    setupSegmentedControl('.seg-btn-4');
+
+    // Draggable vertical marker on Card 4
+    const marker = document.getElementById('chart-marker');
+    const svg = marker.closest('svg');
+    let isDragging = false;
+
+    marker.addEventListener('mousedown', () => { isDragging = true; });
+    window.addEventListener('mouseup', () => { isDragging = false; });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const rect = svg.getBoundingClientRect();
+      let x = ((e.clientX - rect.left) / rect.width) * 600;
+      x = Math.max(20, Math.min(580, x));
+      marker.setAttribute('transform', `translate(${x}, 0)`);
+    });
+  </script>
+</body></html>

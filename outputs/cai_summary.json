@@ -1,0 +1,138 @@
+{
+ "wmax_min": 15.0,
+ "a_star": {
+  "light": 1.273,
+  "car": 1.273
+ },
+ "what_if_scale": 12.67,
+ "zones": {
+  "low": {
+   "Delhi": {
+    "light": {
+     "asis_pct_demand_underserved": 95.5,
+     "asis_pct_no_station_in_reach": 40.2
+    },
+    "car": {
+     "asis_pct_demand_underserved": 88.0,
+     "asis_pct_no_station_in_reach": 19.4
+    }
+   },
+   "Gurugram": {
+    "light": {
+     "asis_pct_demand_underserved": 70.1,
+     "asis_pct_no_station_in_reach": 53.8
+    },
+    "car": {
+     "asis_pct_demand_underserved": 38.7,
+     "asis_pct_no_station_in_reach": 30.4
+    }
+   },
+   "Faridabad": {
+    "light": {
+     "asis_pct_demand_underserved": 100.0,
+     "asis_pct_no_station_in_reach": 100.0
+    },
+    "car": {
+     "asis_pct_demand_underserved": 58.0,
+     "asis_pct_no_station_in_reach": 16.1
+    }
+   },
+   "Noida": {
+    "light": {
+     "asis_pct_demand_underserved": 76.4,
+     "asis_pct_no_station_in_reach": 53.8
+    },
+    "car": {
+     "asis_pct_demand_underserved": 43.0,
+     "asis_pct_no_station_in_reach": 2.2
+    }
+   },
+   "Ghaziabad": {
+    "light": {
+     "asis_pct_demand_underserved": 90.3,
+     "asis_pct_no_station_in_reach": 63.5
+    },
+    "car": {
+     "asis_pct_demand_underserved": 55.0,
+     "asis_pct_no_station_in_reach": 41.7
+    }
+   }
+  },
+  "high": {
+   "Delhi": {
+    "light": {
+     "asis_pct_demand_underserved": 95.5,
+     "asis_pct_no_station_in_reach": 40.2
+    },
+    "car": {
+     "asis_pct_demand_underserved": 89.3,
+     "asis_pct_no_station_in_reach": 19.4
+    }
+   },
+   "Gurugram": {
+    "light": {
+     "asis_pct_demand_underserved": 100.0,
+     "asis_pct_no_station_in_reach": 53.8
+    },
+    "car": {
+     "asis_pct_demand_underserved": 54.6,
+     "asis_pct_no_station_in_reach": 30.4
+    }
+   },
+   "Faridabad": {
+    "light": {
+     "asis_pct_demand_underserved": 100.0,
+     "asis_pct_no_station_in_reach": 100.0
+    },
+    "car": {
+     "asis_pct_demand_underserved": 58.7,
+     "asis_pct_no_station_in_reach": 16.1
+    }
+   },
+   "Noida": {
+    "light": {
+     "asis_pct_demand_underserved": 97.6,
+     "asis_pct_no_station_in_reach": 53.8
+    },
+    "car": {
+     "asis_pct_demand_underserved": 65.2,
+     "asis_pct_no_station_in_reach": 2.2
+    }
+   },
+   "Ghaziabad": {
+    "light": {
+     "asis_pct_demand_underserved": 99.8,
+     "asis_pct_no_station_in_reach": 63.5
+    },
+    "car": {
+     "asis_pct_demand_underserved": 80.4,
+     "asis_pct_no_station_in_reach": 41.7
+    }
+   }
+  },
+  "what_if": {
+   "light": {
+    "pct_demand_underserved": 65.5,
+    "pct_cells_underserved": 79.6
+   },
+   "car": {
+    "pct_demand_underserved": 46.0,
+    "pct_cells_underserved": 63.9
+   }
+  }
+ },
+ "legacy": {
+  "light": {
+   "city_avg_plugs_per_Erlang": 2.53,
+   "A_star": 1.273,
+   "citywide_ratio_CAI": 1.99
+  },
+  "car": {
+   "city_avg_plugs_per_Erlang": 4.63,
+   "A_star": 1.273,
+   "citywide_ratio_CAI": 3.64
+  },
+  "delhi_evs_per_official_point": 195.0,
+  "delhi_evs_per_official_station": 249.0
+ }
+}

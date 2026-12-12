@@ -1,0 +1,209 @@
+{
+ "registry": [
+  {
+   "id": "P-PI",
+   "name": "Peak-hour share of daily charging (pi)",
+   "value": 0.1,
+   "low": 0.08,
+   "high": 0.12,
+   "source": "R1 3.2",
+   "deviation": "none (first prototype used 0.12)"
+  },
+  {
+   "id": "P-PHI-L",
+   "name": "Share of 2W/3W charging in public per day (phi)",
+   "value": 0.25,
+   "low": 0.125,
+   "high": 0.375,
+   "source": "R1 3.2 prior",
+   "deviation": "model uses the same load in Erlangs: 0.25 x 5 min swap = 0.0417 x 30 min"
+  },
+  {
+   "id": "P-PHI-C",
+   "name": "Share of cars charging in public per day (phi)",
+   "value": 0.1,
+   "low": 0.05,
+   "high": 0.15,
+   "source": "R1 3.2 prior",
+   "deviation": "none (first prototype used 0.08)"
+  },
+  {
+   "id": "P-S-C",
+   "name": "Car fast-DC session length (min)",
+   "value": 30,
+   "low": 15,
+   "high": 45,
+   "source": "R1 section 6 (30 min)",
+   "deviation": "none (first prototype used 40)"
+  },
+  {
+   "id": "P-S-L",
+   "name": "2W/3W session length in model (min)",
+   "value": 30,
+   "low": 15,
+   "high": 45,
+   "source": "ASSUMED (slow AC); swap is 5 min in R1",
+   "deviation": "documented equivalence above"
+  },
+  {
+   "id": "P-W",
+   "name": "Longest average queue wait (min)",
+   "value": 15.0,
+   "low": 10,
+   "high": 20,
+   "source": "R1 3.3",
+   "deviation": "none"
+  },
+  {
+   "id": "P-CS2",
+   "name": "Charging-time variability Cs2 (Allen-Cunneen)",
+   "value": 0.5,
+   "low": 0.25,
+   "high": 1.0,
+   "source": "R1 3.3 formula; value ASSUMED",
+   "deviation": "first prototype used plain M/M/c (Cs2 = 1)"
+  },
+  {
+   "id": "P-CF",
+   "name": "Coincidence factor for many plugs (CF-inf)",
+   "value": 0.6,
+   "low": 0.5,
+   "high": 0.8,
+   "source": "R1 3.5 (range 0.5-0.8 planned)",
+   "deviation": "none"
+  },
+  {
+   "id": "P-GRID",
+   "name": "Transformer headroom per site (kW)",
+   "value": 150.0,
+   "low": 75,
+   "high": 225,
+   "source": "R1: SYNTHETIC truncated normal mu 150, sigma 50, min 20; plus 0.5x stress",
+   "deviation": "first prototype used a flat 150 kW for every site"
+  },
+  {
+   "id": "P-T",
+   "name": "Travel-time limit (min) at 24 km/h, circuity 1.3",
+   "value": 10.0,
+   "low": 7,
+   "high": 15,
+   "source": "R1 section 6",
+   "deviation": "reach 3.08 km used for 2W/3W; cars keep 5 km (DEV-1, tested at 3.08 in the sensitivity table). Circuity 1.3 CHECKED against the real OSM road network (527k nodes): median 1.259, p10-p90 1.15-1.48, so the 3.08 km reach is slightly cautious (3.17 km measured)"
+  },
+  {
+   "id": "P-POI",
+   "name": "Weight of places (offices, malls, hospitals, colleges, hotels, transit) in where EVs charge, w",
+   "value": 0.3,
+   "low": 0.0,
+   "high": 0.5,
+   "source": "assumed",
+   "deviation": "share = (1-w) residents + w places; hotels count half; w = 0 if the places file is missing"
+  },
+  {
+   "id": "P-ROAD",
+   "name": "Weight of road traffic pull in demand, delta",
+   "value": 0.1,
+   "low": 0.0,
+   "high": 0.2,
+   "source": "assumed",
+   "deviation": "road length x class weight (motorway 4 ... minor 0.3), binned to 500 m; delta = 0 if the road file is missing"
+  },
+  {
+   "id": "P-G",
+   "name": "Density effect on public charging, g(u) = 1 - a + 2a x min(1, density/15000)",
+   "value": 0.4,
+   "low": 0.0,
+   "high": 0.6,
+   "source": "assumed",
+   "deviation": "dense flat-living areas charge more in public (no home charger); renormalised so the city total is unchanged"
+  },
+  {
+   "id": "P-FLEET",
+   "name": "Fleet share of vehicles (placed by places+roads, not by residence): cars 0.15, 2W/3W 0.10",
+   "value": 0.15,
+   "low": 0.0,
+   "high": 0.3,
+   "source": "assumed",
+   "deviation": "fleet flag from the report: fleets register at HQ, operate elsewhere"
+  },
+  {
+   "id": "P-VIIRS",
+   "name": "Night-light share of the commercial pull (lam): places = 0.7 x OSM places + 0.3 x VIIRS night lights",
+   "value": 0.3,
+   "low": 0.0,
+   "high": 0.5,
+   "source": "assumed",
+   "deviation": "Round 1 named night lights for the commercial term C; weight is an assumption, switches off if the VIIRS table is missing"
+  }
+ ],
+ "derived": {
+  "reach_km_from_Tmax": 3.08,
+  "A_star_car_30min_4plugs": 1.27,
+  "A_star_light_30min_4plugs": 1.27,
+  "A_star_plain_MMc": 1.34,
+  "report_A_star": "about 1.3 (4W fast)",
+  "max_plugs_150kW_60kW_by_CFinf": {
+   "0.5": 4,
+   "0.6": 3,
+   "0.8": 2
+  },
+  "worked_example": "R1 section 3.5: 5 plugs 16.6 min, 6 plugs 4.3 min (reproduced by tests)"
+ },
+ "cea_check": {
+  "cea_light_duty_public_mwh_per_day": 226,
+  "assumed_kwh_per_session": {
+   "2W/3W": 3.7,
+   "car": 25.0
+  },
+  "readings": {
+   "central (report-equivalent load)": {
+    "mwh_per_day": 233,
+    "vs_cea_pct": 3
+   },
+   "report phi read literally (25% of 2W/3W charge 3.7 kWh daily)": {
+    "mwh_per_day": 548,
+    "vs_cea_pct": 143
+   },
+   "first prototype (0.02 / 0.08 sessions)": {
+    "mwh_per_day": 166,
+    "vs_cea_pct": -26
+   }
+  },
+  "note": "Plausibility check only: kWh per session is assumed, and CEA says some utilities did not report. The report's phi read literally would imply about 2.4x the measured electricity."
+ },
+ "deviations": [
+  {
+   "id": "DEV-1",
+   "what": "Cars use a 5 km reach (about 12 min at 24 km/h); 2W/3W use the report's 3.08 km",
+   "why": "car drivers accept a longer trip to a fast charger",
+   "tested": "short-reach case in the sensitivity table (car 3.08 km)"
+  },
+  {
+   "id": "DEV-2",
+   "what": "2W/3W load is modelled as 0.0417 sessions of 30 min per EV per day",
+   "why": "same Erlang load as the report's 25% x 5-min swap, but our supply counts slow AC as well as swap",
+   "tested": "charging-use x0.5 to x1.5 cases"
+  },
+  {
+   "id": "DEV-3",
+   "what": "Cs2 = 0.5 (assumed) in the Allen-Cunneen factor",
+   "why": "report gives the formula but no value",
+   "tested": "Cs2 0.25 and 1.0 cases"
+  },
+  {
+   "id": "DEV-4",
+   "what": "Transformer headroom is SYNTHETIC for every candidate site",
+   "why": "no DISCOM headroom data is public (same as the report)",
+   "tested": "flat 150 kW and 0.5x stress cases"
+  }
+ ],
+ "headroom": {
+  "mu": 150.0,
+  "sigma": 50.0,
+  "minimum": 20.0,
+  "seed": 7,
+  "stress": 0.5,
+  "is_synthetic": true,
+  "assumption_id": "A-GRID-1"
+ }
+}

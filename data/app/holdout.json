@@ -1,0 +1,31 @@
+{
+ "n_known_stations": 158,
+ "hide_share": 0.3,
+ "splits": 200,
+ "groups": {
+  "light": {
+   "hidden_in_underserved_pct": 16.1,
+   "population_in_underserved_pct": 75.6,
+   "enrichment": 0.21,
+   "enrichment_p5_p95": [
+    0.12,
+    0.31
+   ]
+  },
+  "car": {
+   "hidden_in_underserved_pct": 5.9,
+   "population_in_underserved_pct": 56.3,
+   "enrichment": 0.1,
+   "enrichment_p5_p95": [
+    0.03,
+    0.19
+   ]
+  }
+ },
+ "demand_check": {
+  "median_pop_in_station_cells": 12593,
+  "median_pop_all_cells": 5796,
+  "share_of_stations_in_top_third_populated_cells_pct": 54.4
+ },
+ "reading": "RESULT: enrichment is below 1. Real stations cluster, so a hidden station usually has neighbours that already cover its cell; this test therefore CANNOT confirm under-served flags and we do not claim it does. What it does show (demand_check): real stations sit in more populated cells, so the demand layer points the right way. Under-served flags stay INDICATIVE."
+}

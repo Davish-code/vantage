@@ -1,0 +1,16 @@
+{
+  "evaluation": {
+    "cv_accuracy": 0.743,
+    "cv_accuracy_sd": 0.012,
+    "cv_balanced_accuracy": 0.75,
+    "majority_baseline": 0.612,
+    "n_train": 103
+  },
+  "unknown_stations": {
+    "total": 126,
+    "no_operator_or_name": 95,
+    "with_text": 31,
+    "confident_predictions": 9
+  },
+  "warning": "Labelled stations are mostly OpenChargeMap records (power known); unknowns are mostly OSM records with no tags. The two groups differ, so treat predictions as soft probabilities, not facts."
+}

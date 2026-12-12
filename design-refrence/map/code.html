@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VANTAGE — Map | Delhi-NCR EV Charging</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "on-primary-container": "#99e8d5",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#ffb4a4",
+            "on-secondary-container": "#40607f",
+            "surface-variant": "#d9e6dc",
+            "inverse-surface": "#28332d",
+            "on-primary-fixed": "#00201a",
+            "secondary-fixed": "#cfe5ff",
+            "primary": "#005145",
+            "primary-fixed": "#a2f2de",
+            "inverse-on-surface": "#e7f4ea",
+            "inverse-primary": "#86d5c3",
+            "outline-variant": "#bec9c5",
+            "on-primary-fixed-variant": "#005144",
+            "tertiary-container": "#ae321a",
+            "background": "#f7f4ee",
+            "secondary-fixed-dim": "#a9caee",
+            "surface-dim": "#d0ddd4",
+            "on-error-container": "#93000a",
+            "on-tertiary-container": "#ffcec4",
+            "on-primary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-fixed": "#ffdad3",
+            "on-tertiary-fixed-variant": "#8b1903",
+            "primary-fixed-dim": "#86d5c3",
+            "surface-bright": "#f7f4ee",
+            "surface": "#f7f4ee",
+            "outline": "#6f7976",
+            "error": "#ba1a1a",
+            "surface-container-high": "#dfebe2",
+            "on-surface-variant": "#3f4946",
+            "surface-container-highest": "#d9e6dc",
+            "tertiary": "#8c1a04",
+            "secondary-container": "#badaff",
+            "secondary": "#416181",
+            "on-secondary-fixed-variant": "#284968",
+            "primary-container": "#0f6b5c",
+            "on-secondary-fixed": "#001d33",
+            "surface-container": "#e4f1e7",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-tint": "#0e6a5b",
+            "on-background": "#131e18",
+            "on-tertiary-fixed": "#3e0500",
+            "surface-container-low": "#efeae0",
+            "on-surface": "#131e18"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "margin": "2rem",
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "body-lg": ["\"Source Sans 3\""],
+            "label-sm": ["\"Source Sans 3\""],
+            "body-md": ["\"Source Sans 3\""],
+            "display-lg-mobile": ["Newsreader"],
+            "label-lg": ["\"Source Sans 3\""],
+            "headline-md": ["Newsreader"],
+            "headline-sm": ["Newsreader"],
+            "body-sm": ["\"Source Sans 3\""],
+            "label-md": ["\"Source Sans 3\""],
+            "headline-lg": ["Newsreader"],
+            "title-md": ["\"Source Sans 3\""],
+            "display-lg": ["Newsreader"],
+            "headline-lg-mobile": ["Newsreader"]
+          },
+          "fontSize": {
+            "body-lg": ["17px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "display-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .hatched-pattern {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 3px,
+        rgba(19, 30, 24, 0.25) 3px,
+        rgba(19, 30, 24, 0.25) 4.5px
+      );
+    }
+    /* Custom thin scrollbar for control panel */
+    .thin-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: #d5cfc3;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body class="bg-[#F7F4EE] text-on-surface font-body-md text-body-md antialiased overflow-hidden">
+<!-- Left Fixed Sidebar (240px = w-60) -->
+<aside class="fixed left-0 top-0 h-screen w-60 flex flex-col justify-between py-6 z-40 border-r border-[#E3DDD0] bg-[#EFEAE0]">
+<div>
+<!-- Brand Header -->
+<div class="px-4 pb-6 border-b border-[#E3DDD0]">
+<div class="text-headline-md font-headline-md font-semibold text-on-surface tracking-tight">VANTAGE</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Delhi-NCR EV Charging</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main Navigation" class="mt-4 flex flex-col space-y-1">
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant pl-4 hover:bg-[#E6E0D4] hover:text-on-surface transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 border-l-4 border-primary text-primary font-bold pl-3 bg-[#E6E0D4]/70 transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span>Map</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant pl-4 hover:bg-[#E6E0D4] hover:text-on-surface transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span>Forecast 2030</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant pl-4 hover:bg-[#E6E0D4] hover:text-on-surface transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined" data-icon="add_location_alt">add_location_alt</span>
+<span>Where to build</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant pl-4 hover:bg-[#E6E0D4] hover:text-on-surface transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined" data-icon="pie_chart">pie_chart</span>
+<span>Allocation</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-on-surface-variant pl-4 hover:bg-[#E6E0D4] hover:text-on-surface transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span>Method &amp; trust</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="px-4 pt-4 border-t border-[#E3DDD0] space-y-2.5">
+<div class="flex items-start gap-2 p-2 rounded-lg bg-[#FBF5E6] border border-[#E8D5A7] text-[#B7791F] font-label-sm text-label-sm">
+<span class="material-symbols-outlined shrink-0 mt-0.5" data-icon="info" style="font-size: 14px;">info</span>
+<span>INDICATIVE · built on public data + stated assumptions</span>
+</div>
+<div class="flex items-center gap-2 px-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined shrink-0" data-icon="groups" style="font-size: 16px;">groups</span>
+<span>Team TensorVolt · Techfest 2026-27</span>
+</div>
+</div>
+</aside>
+<!-- Main Map Canvas Area -->
+<main class="ml-60 h-screen relative flex overflow-hidden bg-[#F7F4EE]">
+<!-- Interactive Map Viewport -->
+<div class="relative flex-1 h-full overflow-hidden select-none">
+<!-- Pale Quiet Base Map + Yamuna River + Delhi-NCR Boundary + Full 1km Grid -->
+<svg aria-label="Delhi-NCR 1 km EV Charging Access Grid" class="absolute inset-0 w-full h-full" preserveaspectratio="xMidYMid slice" viewbox="0 0 1200 900">
+<!-- Base Land -->
+<rect fill="#F7F4EE" height="900" width="1200"></rect>
+<!-- 1 km Grid of Square Cells filling the entire map area -->
+<g id="grid-cells" opacity="0.88"></g>
+<!-- Subtle Delhi-NCR Outer Boundary -->
+<path d="M 220 120 L 490 95 L 740 130 L 890 250 L 940 480 L 860 720 L 620 810 L 340 760 L 180 540 L 160 310 Z" fill="none" pointer-events="none" stroke="#8C867A" stroke-width="1.5"></path>
+<!-- Inner NCT Delhi Boundary -->
+<path d="M 410 260 L 580 230 L 690 310 L 710 490 L 630 610 L 460 590 L 390 440 Z" fill="none" pointer-events="none" stroke="#57534E" stroke-dasharray="4 3" stroke-width="1.4"></path>
+<!-- Yamuna River (thin quiet line) -->
+<path d="M 550 80 C 560 180, 590 250, 620 340 C 645 415, 610 510, 645 610 C 670 680, 710 770, 750 860" fill="none" opacity="0.75" pointer-events="none" stroke="#93C5FD" stroke-linecap="round" stroke-width="4"></path>
+<!-- Known Charging Stations (Small dark-green dots #005145) -->
+<g fill="#005145" id="station-dots" pointer-events="none" stroke="#ffffff" stroke-width="0.8"></g>
+<!-- Selected cell highlight outline (#0F6B5C) -->
+<rect class="hidden pointer-events-none" fill="none" height="24" id="selected-cell-outline" stroke="#0F6B5C" stroke-width="2.5" width="24" x="0" y="0"></rect>
+</svg>
+<!-- Hover Tooltip (hidden until hover) -->
+<div class="hidden absolute z-20 bg-white border border-[#E3DDD0] rounded-lg px-3 py-2 pointer-events-none shadow-sm" id="map-tooltip">
+<div class="font-label-sm text-label-sm text-on-surface-variant">Cell: <span class="text-on-surface font-semibold tabular-nums" id="tt-cell">—</span></div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Access: <span class="text-on-surface font-semibold tabular-nums" id="tt-access">—</span></div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">CAI: <span class="text-on-surface font-semibold tabular-nums" id="tt-cai">—</span></div>
+</div>
+<!-- LEFT CONTROL PANEL (300px wide, top-left 16px margin, white, 1px border, fixed max-height) -->
+<section class="absolute top-4 left-4 w-[300px] max-h-[calc(100vh-32px)] bg-white border border-[#E3DDD0] rounded-lg z-30 flex flex-col shadow-sm overflow-hidden">
+<!-- Panel Header -->
+<div class="flex items-center justify-between px-3.5 py-2.5 border-b border-[#E3DDD0] shrink-0">
+<span class="font-title-md text-title-md text-on-surface">Map controls</span>
+<button aria-label="Collapse map controls" class="p-1 rounded hover:bg-[#F7F4EE] text-on-surface-variant transition-colors" id="toggle-panel-btn" type="button">
+<span class="material-symbols-outlined" data-icon="expand_less" id="toggle-panel-icon">expand_less</span>
+</button>
+</div>
+<!-- Collapsible Body Wrapper -->
+<div class="flex flex-col flex-1 min-h-0" id="panel-body">
+<!-- Internal Scrolling Area (Accordions) -->
+<div class="flex-1 overflow-y-auto thin-scroll divide-y divide-[#E3DDD0]">
+<!-- ACCORDION 1: What to colour (OPEN by default) -->
+<div class="accordion-item">
+<button aria-expanded="true" class="accordion-trigger w-full flex items-center justify-between px-3.5 py-2.5 text-left hover:bg-[#F7F4EE]/60 transition-colors" type="button">
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">What to colour</span>
+<span class="material-symbols-outlined accordion-icon text-on-surface-variant">expand_less</span>
+</button>
+<div class="accordion-content px-3.5 pb-3.5 pt-1 space-y-2.5">
+<!-- Sub-heading: Access -->
+<div>
+<div class="font-label-md text-label-md text-on-surface mb-1.5">Access</div>
+<div class="space-y-1">
+<label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded border border-primary bg-[#F7F4EE] cursor-pointer">
+<input checked="" class="text-primary focus:ring-0 border-outline" name="colour_metric" type="radio"/>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Slow AC + swap access (2W, 3W)</span>
+</label>
+<label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded border border-[#E3DDD0] bg-white hover:bg-[#F7F4EE] cursor-pointer">
+<input class="text-primary focus:ring-0 border-outline" name="colour_metric" type="radio"/>
+<span class="font-body-sm text-body-sm text-on-surface">Fast DC access (cars)</span>
+</label>
+</div>
+</div>
+<!-- Sub-heading: CAI (charging adequacy) -->
+<div>
+<div class="font-label-md text-label-md text-on-surface mb-1.5">CAI (charging adequacy)</div>
+<div class="space-y-1">
+<label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded border border-[#E3DDD0] bg-white hover:bg-[#F7F4EE] cursor-pointer">
+<input class="text-primary focus:ring-0 border-outline" name="colour_metric" type="radio"/>
+<span class="font-body-sm text-body-sm text-on-surface">CAI: 2W/3W (registry as is)</span>
+</label>
+<label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded border border-[#E3DDD0] bg-white hover:bg-[#F7F4EE] cursor-pointer">
+<input class="text-primary focus:ring-0 border-outline" name="colour_metric" type="radio"/>
+<span class="font-body-sm text-body-sm text-on-surface">CAI: cars (registry as is)</span>
+</label>
+<label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded border border-[#E3DDD0] bg-white hover:bg-[#F7F4EE] cursor-pointer">
+<input class="text-primary focus:ring-0 border-outline" name="colour_metric" type="radio"/>
+<span class="font-body-sm text-body-sm text-on-surface">CAI: 2W/3W (Delhi what-if, full network)</span>
+</label>
+<label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded border border-[#E3DDD0] bg-white hover:bg-[#F7F4EE] cursor-pointer">
+<input class="text-primary focus:ring-0 border-outline" name="colour_metric" type="radio"/>
+<span class="font-body-sm text-body-sm text-on-surface">CAI: cars (Delhi what-if, full network)</span>
+</label>
+</div>
+</div>
+<label class="flex items-center gap-2.5 px-2.5 py-1.5 rounded border border-[#E3DDD0] bg-white hover:bg-[#F7F4EE] cursor-pointer">
+<input class="text-primary focus:ring-0 border-outline" name="colour_metric" type="radio"/>
+<span class="font-body-sm text-body-sm text-on-surface">No colouring</span>
+</label>
+</div>
+</div>
+<!-- ACCORDION 2: Region and scenario (CLOSED by default) -->
+<div class="accordion-item">
+<button aria-expanded="false" class="accordion-trigger w-full flex items-center justify-between px-3.5 py-2.5 text-left hover:bg-[#F7F4EE]/60 transition-colors" type="button">
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Region and scenario</span>
+<span class="material-symbols-outlined accordion-icon text-on-surface-variant">expand_more</span>
+</button>
+<div class="accordion-content hidden px-3.5 pb-3.5 pt-1 space-y-3">
+<!-- Region -->
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1.5">Region</div>
+<div class="grid grid-cols-2 border border-[#E3DDD0] rounded overflow-hidden">
+<button class="py-1.5 px-2 bg-primary-container text-on-primary font-label-md text-label-md text-center" type="button">Whole NCR</button>
+<button class="py-1.5 px-2 bg-white text-on-surface-variant hover:bg-[#F7F4EE] font-label-md text-label-md text-center border-l border-[#E3DDD0]" type="button">Delhi only</button>
+</div>
+</div>
+<!-- NCR EV scenario -->
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1.5">NCR EV scenario</div>
+<div class="grid grid-cols-2 border border-[#E3DDD0] rounded overflow-hidden">
+<button class="py-1.5 px-2 bg-primary-container text-on-primary font-label-md text-label-md text-center" type="button">Low</button>
+<button class="py-1.5 px-2 bg-white text-on-surface-variant hover:bg-[#F7F4EE] font-label-md text-label-md text-center border-l border-[#E3DDD0]" type="button">High</button>
+</div>
+</div>
+</div>
+</div>
+<!-- ACCORDION 3: Show on map (CLOSED by default) -->
+<div class="accordion-item">
+<button aria-expanded="false" class="accordion-trigger w-full flex items-center justify-between px-3.5 py-2.5 text-left hover:bg-[#F7F4EE]/60 transition-colors" type="button">
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Show on map</span>
+<span class="material-symbols-outlined accordion-icon text-on-surface-variant">expand_more</span>
+</button>
+<div class="accordion-content hidden px-3.5 pb-3.5 pt-1 space-y-2">
+<!-- Toggle ON -->
+<label class="flex items-center justify-between gap-2 cursor-pointer">
+<span class="font-body-sm text-body-sm text-on-surface">Known charging stations</span>
+<input checked="" class="sr-only peer" id="toggle-stations" type="checkbox"/>
+<div class="w-8 h-4 bg-outline-variant peer-checked:bg-primary-container rounded-full relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-on-primary after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
+</label>
+<!-- Toggle OFF -->
+<label class="flex items-center justify-between gap-2 cursor-pointer">
+<span class="font-body-sm text-body-sm text-on-surface">Allocation blocks (Allocation tab)</span>
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-8 h-4 bg-outline-variant peer-checked:bg-primary-container rounded-full relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-on-primary after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
+</label>
+<!-- Toggle OFF -->
+<label class="flex items-center justify-between gap-2 cursor-pointer">
+<span class="font-body-sm text-body-sm text-on-surface">Recommended new sites (Delhi)</span>
+<input class="sr-only peer" id="toggle-recommended" type="checkbox"/>
+<div class="w-8 h-4 bg-outline-variant peer-checked:bg-primary-container rounded-full relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-on-primary after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
+</label>
+<!-- Toggle OFF -->
+<label class="flex items-center justify-between gap-2 cursor-pointer">
+<span class="font-body-sm text-body-sm text-on-surface">Trust: hatch cells that are only indicative</span>
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-8 h-4 bg-outline-variant peer-checked:bg-primary-container rounded-full relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-on-primary after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
+</label>
+<!-- Toggle OFF -->
+<label class="flex items-center justify-between gap-2 cursor-pointer">
+<span class="font-body-sm text-body-sm text-on-surface">Street basemap (needs internet)</span>
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-8 h-4 bg-outline-variant peer-checked:bg-primary-container rounded-full relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-on-primary after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:after:translate-x-4"></div>
+</label>
+</div>
+</div>
+<!-- ACCORDION 4: Plan a build (CLOSED by default) -->
+<div class="accordion-item">
+<button aria-expanded="false" class="accordion-trigger w-full flex items-center justify-between px-3.5 py-2.5 text-left hover:bg-[#F7F4EE]/60 transition-colors" type="button">
+<span class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Plan a build</span>
+<span class="material-symbols-outlined accordion-icon text-on-surface-variant">expand_more</span>
+</button>
+<div class="accordion-content hidden px-3.5 pb-3.5 pt-1 space-y-3" id="plan-build-group">
+<!-- Vehicle group -->
+<div>
+<div class="font-label-md text-label-md text-on-surface mb-1">Vehicle group</div>
+<div class="grid grid-cols-2 border border-[#E3DDD0] rounded overflow-hidden">
+<button class="py-1 px-2 bg-primary-container text-on-primary font-label-sm text-label-sm text-center" type="button">2W / 3W</button>
+<button class="py-1 px-2 bg-white text-on-surface-variant font-label-sm text-label-sm text-center border-l border-[#E3DDD0]" type="button">Cars</button>
+</div>
+</div>
+<!-- Slider: Charging use -->
+<div>
+<div class="flex justify-between font-label-md text-label-md text-on-surface mb-1">
+<span>Charging use</span>
+<span class="text-on-surface-variant tabular-nums">1x baseline</span>
+</div>
+<input class="w-full accent-primary h-1.5 bg-[#EFEAE0] rounded-lg cursor-pointer" max="3" min="1" step="1" type="range" value="2"/>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mt-0.5">
+<span>0.5x</span>
+<span>1x baseline</span>
+<span>1.5x</span>
+</div>
+</div>
+<!-- Slider: New plug budget -->
+<div>
+<div class="flex justify-between font-label-md text-label-md text-on-surface mb-1">
+<span>New plug budget</span>
+<span class="text-on-surface-variant">middle</span>
+</div>
+<input class="w-full accent-primary h-1.5 bg-[#EFEAE0] rounded-lg cursor-pointer" max="3" min="1" step="1" type="range" value="2"/>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mt-0.5">
+<span>low</span>
+<span>middle</span>
+<span>high</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- PINNED FOOTER: Result strip + Export buttons (always visible, outside scrolling area) -->
+<div class="shrink-0 border-t border-[#E3DDD0] p-3.5 bg-white space-y-2.5">
+<div class="flex items-center justify-between px-2.5 py-2 bg-[#F7F4EE] border border-[#E3DDD0] rounded">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Served now → Served after plan</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold tabular-nums">xx% → xx%</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-1.5 px-2 bg-white border border-[#E3DDD0] rounded font-label-sm text-label-sm text-on-surface hover:bg-[#F7F4EE] transition-colors" type="button">
+              Export sites (CSV)
+            </button>
+<button class="py-1.5 px-2 bg-white border border-[#E3DDD0] rounded font-label-sm text-label-sm text-on-surface hover:bg-[#F7F4EE] transition-colors" type="button">
+              Export scenario (JSON)
+            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- TOP-RIGHT MAP CONTROLS -->
+<div class="absolute top-4 right-4 z-20 flex items-center bg-white border border-[#E3DDD0] rounded-lg overflow-hidden shadow-sm">
+<button aria-label="Zoom in" class="px-2.5 py-1.5 text-on-surface hover:bg-[#F7F4EE] border-r border-[#E3DDD0] font-label-lg text-label-lg" type="button">+</button>
+<button aria-label="Zoom out" class="px-2.5 py-1.5 text-on-surface hover:bg-[#F7F4EE] border-r border-[#E3DDD0] font-label-lg text-label-lg" type="button">−</button>
+<button class="px-3 py-1.5 text-on-surface-variant hover:bg-[#F7F4EE] font-label-md text-label-md" type="button">reset view</button>
+</div>
+<!-- BOTTOM-LEFT LEGEND (to the right of the floating control panel, no overlap) -->
+<div class="absolute bottom-4 left-[332px] z-20 bg-white border border-[#E3DDD0] rounded-lg px-3.5 py-2.5 flex items-center gap-5 shadow-sm">
+<div class="flex flex-col gap-1">
+<div class="w-56 h-2.5 rounded-sm" style="background: linear-gradient(90deg, #C8452B 0%, #F5C77E 50%, #0F6B5C 100%);"></div>
+<div class="flex justify-between gap-4 font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">
+<span>No suitable charger within reach</span>
+<span>Well served</span>
+</div>
+</div>
+<div class="h-7 w-px bg-[#E3DDD0]"></div>
+<div class="flex items-center gap-2 whitespace-nowrap">
+<div class="w-4 h-4 border border-[#E3DDD0] bg-[#F7F4EE] hatched-pattern rounded-sm"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Indicative only</span>
+</div>
+</div>
+<!-- BOTTOM-RIGHT HINT CHIP & ATTRIBUTION (cleanly stacked, no overlap) -->
+<div class="absolute bottom-4 right-4 z-20 flex flex-col items-end gap-1.5 pointer-events-none">
+<div class="bg-white border border-[#E3DDD0] rounded-full px-3 py-1 font-label-sm text-label-sm text-on-surface-variant shadow-sm">
+          Drag to pan, scroll to zoom, hover for details.
+        </div>
+<div class="font-label-sm text-label-sm text-on-surface-variant/80 px-1 bg-[#F7F4EE]/80 rounded">
+          © OpenStreetMap contributors
+        </div>
+</div>
+<!-- RIGHT DRAWER (HIDDEN by default, slides in over the map when a grid cell is clicked) -->
+<aside class="absolute top-0 right-0 w-80 h-full bg-white border-l border-[#E3DDD0] z-30 flex flex-col shadow-lg translate-x-full transition-transform duration-200" id="right-drawer">
+<!-- Drawer Header -->
+<div class="flex items-center justify-between px-5 py-4 border-b border-[#E3DDD0]">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Selected cell</h2>
+<button aria-label="Close drawer" class="p-1 rounded hover:bg-[#F7F4EE] text-on-surface-variant transition-colors" id="close-drawer-btn" type="button">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Drawer Body -->
+<div class="p-5 space-y-4 flex-1 overflow-y-auto">
+<div class="divide-y divide-[#E3DDD0] border-t border-b border-[#E3DDD0]">
+<div class="py-3 flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">Access</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold tabular-nums" id="drawer-access">—</span>
+</div>
+<div class="py-3 flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">CAI</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold tabular-nums" id="drawer-cai">—</span>
+</div>
+<div class="py-3 flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">Nearest known station</span>
+<span class="font-body-md text-body-md text-on-surface font-semibold tabular-nums" id="drawer-station">—</span>
+</div>
+<div class="py-3 flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">Basis</span>
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F7F4EE] border border-primary-fixed-dim text-primary font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Observed
+                </span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<script>
+    // 1. Collapsible Left Control Panel (entire panel)
+    const toggleBtn = document.getElementById('toggle-panel-btn');
+    const panelBody = document.getElementById('panel-body');
+    const toggleIcon = document.getElementById('toggle-panel-icon');
+
+    toggleBtn.addEventListener('click', () => {
+      const isHidden = panelBody.classList.toggle('hidden');
+      toggleIcon.textContent = isHidden ? 'expand_more' : 'expand_less';
+    });
+
+    // 2. Single-open Accordion logic for Control Panel groups
+    const accordionItems = document.querySelectorAll('.accordion-item');
+    accordionItems.forEach((item) => {
+      const trigger = item.querySelector('.accordion-trigger');
+      const content = item.querySelector('.accordion-content');
+      const icon = item.querySelector('.accordion-icon');
+
+      trigger.addEventListener('click', () => {
+        const isCurrentlyOpen = !content.classList.contains('hidden');
+
+        // Close all accordions
+        accordionItems.forEach((other) => {
+          other.querySelector('.accordion-content').classList.add('hidden');
+          other.querySelector('.accordion-trigger').setAttribute('aria-expanded', 'false');
+          other.querySelector('.accordion-icon').textContent = 'expand_more';
+        });
+
+        // If it was closed, open it
+        if (!isCurrentlyOpen) {
+          content.classList.remove('hidden');
+          trigger.setAttribute('aria-expanded', 'true');
+          icon.textContent = 'expand_less';
+        }
+      });
+    });
+
+    // 3. Populate full 1 km grid of square cells with ONE colour ramp:
+    //    burnt orange-red (#C8452B) -> light amber (#F5C77E) -> deep green (#0F6B5C)
+    const gridGroup = document.getElementById('grid-cells');
+    const stationGroup = document.getElementById('station-dots');
+    const selectedOutline = document.getElementById('selected-cell-outline');
+    const rightDrawer = document.getElementById('right-drawer');
+    const closeDrawerBtn = document.getElementById('close-drawer-btn');
+    const tooltip = document.getElementById('map-tooltip');
+
+    const cellSize = 24;
+    const cols = 50; // 50 * 24 = 1200
+    const rows = 38; // 38 * 24 = 912
+
+    // Helper to interpolate between #C8452B (0), #F5C77E (0.5), #0F6B5C (1)
+    function rampColor(t) {
+      const clamped = Math.max(0, Math.min(1, t));
+      let r, g, b;
+      if (clamped < 0.5) {
+        const u = clamped / 0.5;
+        r = Math.round(200 + (245 - 200) * u);
+        g = Math.round(69 + (199 - 69) * u);
+        b = Math.round(43 + (126 - 43) * u);
+      } else {
+        const u = (clamped - 0.5) / 0.5;
+        r = Math.round(245 + (15 - 245) * u);
+        g = Math.round(199 + (107 - 199) * u);
+        b = Math.round(126 + (92 - 126) * u);
+      }
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    const svgNS = 'http://www.w3.org/2000/svg';
+
+    for (let row = 0; row < rows; row++) {
+      for (let col = 0; col < cols; col++) {
+        const x = col * cellSize;
+        const y = row * cellSize;
+
+        // Deterministic spatial score centered around Delhi core (x ~ 540, y ~ 410)
+        const dx = (x - 540) / 360;
+        const dy = (y - 410) / 320;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        const noise = Math.sin(col * 0.7 + row * 0.4) * 0.12 + Math.cos(col * 0.3 - row * 0.8) * 0.1;
+        const score = Math.max(0, Math.min(1, 0.92 - dist * 0.78 + noise));
+
+        const rect = document.createElementNS(svgNS, 'rect');
+        rect.setAttribute('x', x);
+        rect.setAttribute('y', y);
+        rect.setAttribute('width', cellSize);
+        rect.setAttribute('height', cellSize);
+        rect.setAttribute('fill', rampColor(score));
+        rect.setAttribute('stroke', '#F7F4EE');
+        rect.setAttribute('stroke-width', '0.75');
+        rect.classList.add('cursor-pointer');
+
+        const cellId = `NCR-${row + 10}-${col + 10}`;
+        const accessVal = `${Math.round(score * 100)}%`;
+        const caiVal = (0.3 + score * 0.9).toFixed(2);
+        const distKm = `${(0.2 + (1 - score) * 3.4).toFixed(1)} km`;
+
+        rect.addEventListener('mouseenter', (e) => {
+          document.getElementById('tt-cell').textContent = cellId;
+          document.getElementById('tt-access').textContent = accessVal;
+          document.getElementById('tt-cai').textContent = caiVal;
+          tooltip.classList.remove('hidden');
+          tooltip.style.left = `${Math.min(e.clientX - 240 + 14, window.innerWidth - 400)}px`;
+          tooltip.style.top = `${Math.max(e.clientY - 70, 16)}px`;
+        });
+
+        rect.addEventListener('mouseleave', () => {
+          tooltip.classList.add('hidden');
+        });
+
+        rect.addEventListener('click', () => {
+          selectedOutline.setAttribute('x', x);
+          selectedOutline.setAttribute('y', y);
+          selectedOutline.classList.remove('hidden');
+
+          document.getElementById('drawer-access').textContent = accessVal;
+          document.getElementById('drawer-cai').textContent = caiVal;
+          document.getElementById('drawer-station').textContent = distKm;
+
+          rightDrawer.classList.remove('translate-x-full');
+        });
+
+        gridGroup.appendChild(rect);
+
+        // Add known charging station dots (small dark-green dots) in higher-score cells
+        if (score > 0.58 && ((col * 7 + row * 13) % 11 === 0)) {
+          const dot = document.createElementNS(svgNS, 'circle');
+          dot.setAttribute('cx', x + cellSize / 2);
+          dot.setAttribute('cy', y + cellSize / 2);
+          dot.setAttribute('r', '3');
+          stationGroup.appendChild(dot);
+        }
+      }
+    }
+
+    // 4. Close Right Drawer
+    closeDrawerBtn.addEventListener('click', () => {
+      rightDrawer.classList.add('translate-x-full');
+      selectedOutline.classList.add('hidden');
+    });
+
+    // 5. Toggle Known Charging Stations visibility
+    const toggleStations = document.getElementById('toggle-stations');
+    toggleStations.addEventListener('change', (e) => {
+      stationGroup.style.display = e.target.checked ? '' : 'none';
+    });
+  </script>
+</body></html>

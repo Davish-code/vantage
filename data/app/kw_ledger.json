@@ -1,0 +1,57 @@
+{
+ "ac_slow": {
+  "stations": 21,
+  "points": 108,
+  "stations_with_known_kw": 21,
+  "pct_stations_with_known_kw": 100.0,
+  "installed_kw_from_data": 519,
+  "installed_kw_assumed": 0,
+  "installed_kw_total": 519,
+  "pct_kw_from_data": 100.0
+ },
+ "dc_fast": {
+  "stations": 63,
+  "points": 121,
+  "stations_with_known_kw": 63,
+  "pct_stations_with_known_kw": 100.0,
+  "installed_kw_from_data": 5921,
+  "installed_kw_assumed": 0,
+  "installed_kw_total": 5921,
+  "pct_kw_from_data": 100.0
+ },
+ "swap": {
+  "stations": 19,
+  "points": 31,
+  "stations_with_known_kw": 1,
+  "pct_stations_with_known_kw": 5.3,
+  "installed_kw_from_data": 15,
+  "installed_kw_assumed": 0,
+  "installed_kw_total": 15,
+  "pct_kw_from_data": 100.0
+ },
+ "unknown": {
+  "stations": 126,
+  "points": 257,
+  "stations_with_known_kw": 0,
+  "pct_stations_with_known_kw": 0.0,
+  "installed_kw_from_data": 0,
+  "installed_kw_assumed": 4576,
+  "installed_kw_total": 4576,
+  "pct_kw_from_data": 0.0
+ },
+ "all": {
+  "stations": 229,
+  "points": 517,
+  "installed_kw_from_data": 6455,
+  "installed_kw_assumed": 4576
+ },
+ "assumptions": {
+  "typical_kw_when_unknown": {
+   "ac_slow": 7.4,
+   "dc_fast": 30.0
+  },
+  "swap_gets_no_kW": "battery swap is not a plug-power quantity",
+  "unknown_class": "typical kW weighted by the registry share_car / share_light (soft class), always counted as ASSUMED",
+  "points_x_max_kw": "known kW = points x the station's highest listed plug power (upper-ish estimate)"
+ }
+}

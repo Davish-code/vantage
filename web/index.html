@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VANTAGE · EV charging decisions for Delhi-NCR</title>
+<style>
+:root{--bg:#0f1720;--panel:#17212c;--line:#2a3846;--tx:#e8eef4;--mut:#8fa1b3;--acc:#2ec4b6;--bad:#ef476f;--warn:#ffb703;--ok:#06d6a0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+h1{font-size:18px;margin:0;letter-spacing:.5px}h1 span{color:var(--acc)}
+.tag{font-size:11px;background:#3a2a10;color:var(--warn);border:1px solid #6b4d12;padding:2px 8px;border-radius:99px}
+nav{margin-left:auto;display:flex;gap:4px}nav button{background:none;border:1px solid transparent;color:var(--mut);padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit}
+nav button.on{color:var(--tx);border-color:var(--acc);background:#10303a}
+main{padding:16px 18px;max-width:1400px;margin:auto}.tab{display:none}.tab.on{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .n{font-size:30px;font-weight:700;line-height:1.1}.card .l{color:var(--mut);font-size:12px;margin-top:4px}
+.bad{color:var(--bad)}.ok{color:var(--ok)}.acc{color:var(--acc)}.warn{color:var(--warn)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.box h3{margin:0 0 8px;font-size:14px}.mut{color:var(--mut)}small{color:var(--mut)}
+table{border-collapse:collapse;width:100%}th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600;font-size:12px}
+.maprow{display:grid;grid-template-columns:270px 1fr;gap:12px}@media(max-width:900px){.maprow{grid-template-columns:1fr}}
+.ctl label{display:block;margin:8px 0 3px;color:var(--mut);font-size:12px}
+select,input[type=range]{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px}
+.chk{display:flex;gap:6px;align-items:center;margin:5px 0;color:var(--tx)}
+#mapwrap{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0b1118;height:640px}
+canvas{display:block}#tip{position:absolute;pointer-events:none;background:#000d;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12px;display:none;max-width:260px}
+#legend{position:absolute;left:10px;bottom:10px;background:#0009;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:11px}
+#attr{position:absolute;right:6px;bottom:3px;font-size:10px;color:#9ab;background:#0007;padding:1px 4px}
+.sw{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:4px;border-radius:2px}
+ul{margin:6px 0 6px 18px;padding:0}.btn{flex:1;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px 6px;cursor:pointer;font:inherit;font-size:12px}.btn:hover{border-color:var(--acc)}.sitecard{background:#0b1118;border:1px solid var(--acc);border-radius:8px;padding:8px 10px;font-size:12px}li{margin:3px 0}
+</style></head><body>
+<header><h1><span>VANTAGE</span> · EV charging decisions, Delhi-NCR</h1><span class="tag">INDICATIVE · built on public data + stated assumptions</span>
+<nav id="nav"><button data-t="over" class="on">Overview</button><button data-t="map">Map</button><button data-t="fc">Forecast 2030</button><button data-t="plan">Where to build</button><button data-t="alloc">Allocation</button><button data-t="meth">Method &amp; trust</button></nav></header>
+<main>
+<section class="tab on" id="over"><div class="cards" id="cards"></div>
+ <div class="grid2"><div class="box"><h3>NCR zones: EVs with no charger in reach</h3><div style="margin-bottom:6px"><small>EV scenario for Gurugram / Noida / Ghaziabad (their EV counts are not public):</small> <select id="scenSel" style="width:auto"><option value="low">low</option><option value="high">high</option></select></div><div id="zoneTbl"></div><small>Delhi = observed VAHAN. Faridabad = observed VAHAN HR-51. Others = SCENARIO, low confidence.</small></div>
+ <div class="box"><h3>Delhi: simple answer</h3><div id="plain"></div></div></div></section>
+
+<section class="tab" id="map"><div class="maprow"><div class="box ctl">
+ <h3>Layers</h3>
+ <label>What to colour</label><select id="lay"><option value="light">Slow AC + swap access (2W, 3W)</option><option value="fast">Fast DC access (cars)</option><option value="cai_light">CAI: 2W/3W (registry as is)</option><option value="cai_car">CAI: cars (registry as is)</option><option value="caiwi_light">CAI: 2W/3W (Delhi what-if, full network)</option><option value="caiwi_car">CAI: cars (Delhi what-if, full network)</option><option value="none">No colouring</option></select>
+ <label>Region</label><select id="reg"><option value="ncr">Whole NCR</option><option value="Delhi">Delhi only</option></select>
+ <label>NCR EV scenario</label><select id="scen"><option value="low">low</option><option value="high">high</option></select>
+ <div class="chk"><input type="checkbox" id="stn" checked><label style="margin:0;color:inherit">Known charging stations</label></div>
+ <div class="chk"><input type="checkbox" id="allocchk"><label style="margin:0;color:inherit">Allocation blocks (Allocation tab)</label></div>
+ <div class="chk"><input type="checkbox" id="rec"><label style="margin:0;color:inherit">Recommended new sites (Delhi)</label></div>
+ <label>Vehicle group</label><select id="rgrp"></select>
+ <label>Charging use: <b id="rintv">1×</b> baseline</label><input type="range" id="rint" min="0" max="2" step="1" value="1">
+ <label>New plug budget: <b id="rbudv"></b> plugs</label><input type="range" id="rbud" min="0" max="2" step="1" value="1">
+ <div id="rres" style="margin-top:8px"></div>
+ <div style="display:flex;gap:6px;margin-top:8px"><button id="expcsv" class="btn">Export sites (CSV)</button><button id="expjson" class="btn">Export scenario (JSON)</button></div>
+ <div id="card" style="margin-top:10px"></div>
+ <div class="chk"><input type="checkbox" id="trustchk"><label style="margin:0;color:inherit">Trust: hatch cells that are only indicative</label></div>
+ <div class="chk"><input type="checkbox" id="tiles"><label style="margin:0;color:inherit">Street basemap (needs internet)</label></div>
+ <small>Drag to pan, scroll to zoom, hover for details. Red cells = no suitable charger within reach.</small></div>
+ <div id="mapwrap"><canvas id="cv"></canvas><div id="tip"></div><div id="legend"></div><div id="attr" style="display:none">© OpenStreetMap contributors</div></div></div></section>
+
+<section class="tab" id="fc"><div class="grid2"><div class="box"><h3>EV registrations per year, Delhi (monthly VAHAN, 2W+3W+cars) and 3 scenarios</h3><canvas id="fcv" width="640" height="340" style="width:100%"></canvas><div id="fclegend"></div><small>Monthly forecast by class (damped Holt chosen by a 12-month backtest, break rule for 3-wheelers); low/base/high scenarios. Very short history: wide uncertainty is real.</small></div>
+ <div class="box"><h3>Charge points needed by 2030 (Delhi)</h3><div id="needTbl"></div><small id="needNote"></small></div></div><div class="box" id="fmbox" style="margin-top:14px"><h3>Monthly forecast by vehicle class, Delhi (VAHAN monthly registrations)</h3><div style="margin-bottom:8px"><label>Vehicle class <select id="fmcls"><option>2W</option><option>3W</option><option>Car</option><option>Bus</option><option>Goods</option></select></label> <label style="margin-left:12px"><input type="checkbox" id="fmcum"> show EV stock (cumulative)</label></div><canvas id="fmcv" width="1100" height="340" style="width:100%"></canvas><div id="fmleg"></div><div id="fmnote"></div><div class="grid2"><div><h3 style="margin-top:12px">Backtest: hide the last 12 months, predict them (error, lower is better)</h3><div id="fmbt"></div></div><div><h3 style="margin-top:12px">Delhi EV stock at year end (all classes)</h3><div id="fmstock"></div></div></div></div>
+<div class="box" id="hvbox" style="margin-top:14px"><h3>Heavy-duty vehicles (buses, goods carriers): depot charging need, Delhi</h3><small>Class v3. These vehicles charge mostly at depots overnight, so we size the depots (energy, plugs, grid load) for all of Delhi. Per-vehicle numbers are assumptions with a ±50% range.</small><div id="hvcal" style="margin:8px 0"></div><div id="hvtbl"></div><div id="hvnote"></div></div>
+</section>
+
+<section class="tab" id="plan"><div class="box"><h3>How much better is the VANTAGE optimiser than simple rules?</h3><small>Share of peak-hour charging demand that can be served with ≤15 min average wait, after adding the new plugs. Same judge for all methods. What-if: registry scaled to the full official network.</small><canvas id="pcv" width="1100" height="360" style="width:100%;margin-top:8px"></canvas></div><div class="box"><h3>Does the answer hold if charging use is different? (sensitivity)</h3><small>Charging use is an assumption, so we re-solve at 0.5×, 1× and 2× the baseline sessions per EV. Cells show VANTAGE / best simple rule, % of peak demand served.</small><div id="sens"></div></div><div class="box"><h3>Equal-budget comparison with 4 baselines and 2 ablations (real Delhi data)</h3><small>Same demand, same candidate sites, same judge, same budget. Share of peak demand served, at baseline charging use.</small><div id="bl"></div></div>
+<div class="box" id="planNote"></div></section>
+
+<section class="tab" id="alloc"><div class="grid2"><div class="box"><h3>Allocation planner (PM E-DRIVE style)</h3>
+ <small>Given a plug budget, fill Delhi's planning blocks where the gain in adequacy (CAI) per plug is largest. Delhi is split into 4×4 km blocks, each inside one of the 13 real districts (OpenStreetMap), and the result is also shown per district. What-if: full existing network.</small>
+ <label class="mut" style="display:block;margin-top:8px">Vehicle group</label><select id="agrp"></select>
+ <label class="mut" style="display:block;margin-top:8px">Plug budget: <b id="abv"></b> plugs</label><input type="range" id="abud" min="0" max="10" step="1" value="3">
+ <div id="ares" style="margin-top:10px"></div><div style="margin-top:8px"><button id="aexp" class="btn" style="max-width:220px">Export allocation table (CSV)</button></div>
+ <small id="anote" style="display:block;margin-top:8px"></small></div>
+ <div class="box"><h3>Where the plugs go (top blocks)</h3><h3 style="margin-top:0">Plugs per district</h3><div id="dtbl"></div><h3 style="margin-top:14px">Top blocks</h3><div id="atbl"></div><small>Tick “Allocation blocks” on the Map tab to see them on the map.</small></div></div></section>
+<section class="tab" id="meth"><div class="grid2"><div class="box"><h3>How VANTAGE works</h3><ul>
+<li><b>UNIFY</b>: merges OpenStreetMap, OpenChargeMap and the official NDMC list into one registry (records closer than 30 m are one station; the rule was tested on 200 hand-labelled pairs), each field with its own completeness.</li>
+<li><b>CAI</b> (Charging Adequacy Index) = plugs a cell can reach per Erlang of peak demand ÷ A*, the plugs per Erlang that keep the average wait ≤ 15 min. CAI &lt; 1 means underserved.</li>
+<li><b>ALIGN</b>: spreads Delhi's 476,964 active EVs (VAHAN) over 1 km WorldPop cells, weighted by residents and by places that attract trips (offices, malls, hospitals, colleges, hotels, transit; weight 0.30, assumed), then scores charger access (E2SFCA) separately for 2W/3W and cars.</li>
+<li><b>ESTIMATE</b>: queue model (Erlang C with an Allen–Cunneen correction, ≤15 min wait); monthly forecast by vehicle class to 2030 with low/base/high scenarios and a backtest; bus and goods depots sized separately.</li>
+<li><b>RECOMMEND</b>: integer program picks where to add plugs under a budget, a per-site plug limit from transformer headroom (synthetic, flagged) and the queue model; compared with four simple rules and with ablations.</li>
+<li><b>TRUST</b>: every cell is decision-grade or indicative; stress tests, hold-out check and a source-to-output table are below.</li>
+<li><b>DECIDE</b>: this app, plus a PostGIS-backed API.</li></ul></div>
+<div class="box"><h3>Honest limits (please read)</h3><ul>
+<li>Registry holds ~8% of the official ~1,919 Delhi stations (official portal list was unavailable). Known stations are scaled ×12.67 as a what-if, so every "served" and "underserved" number is INDICATIVE.</li>
+<li>Gurugram, Noida, Ghaziabad EV counts are scenarios, not measurements.</li>
+<li>Charging behaviour (sessions per EV per day, session length, peak share, home-charging access, weight of places) are assumptions with sensitivity ranges.</li>
+<li>Candidate sites are real OSM places (metro, mall, fuel, parking) but ownership, space and grid capacity are not verified; transformer headroom is a synthetic random draw.</li>
+<li>The hold-out check could not confirm the under-served flags (real stations cluster), so only the decision-grade cells should drive decisions.</li>
+<li>Model runs on 1 km cells (H3 hexagons are a re-packaging only). Road distance uses circuity 1.3; measured on the real road network it is 1.26.</li></ul></div>
+<div class="box"><h3>Data sources</h3><ul><li>OpenStreetMap (ODbL): chargers, candidate sites, places, districts, road network</li><li>OpenChargeMap (CC BY 4.0)</li><li>NDMC published station list</li><li>VAHAN dashboard (MoRTH): active vehicles and monthly registrations</li><li>WorldPop 1 km population (CC BY 4.0)</li><li>CEA report EVCSPCI_13008 (June 2026): plausibility check only</li><li>Official Delhi EV portal totals (1,919 stations) used only as a benchmark</li><li>Synthetic: transformer headroom per site (seed 7)</li></ul></div>
+<div class="box"><h3>Earlier yearly-model backtest (superseded: the monthly forecast on the Forecast tab is the one used)</h3><div id="bt"></div></div>
+<div class="box" id="rqbox" style="grid-column:1/-1"><h3>Registry: what we hold and how complete it is</h3><small>Records from OpenStreetMap (ODbL), OpenChargeMap (CC BY 4.0) and the NDMC list are merged into one station list. Every field says how much of it is known.</small><div id="rqtop"></div><div class="grid2"><div><h3 style="margin-top:12px">How complete is each field?</h3><div id="rqfld"></div></div><div><h3 style="margin-top:12px">Charging power (kW ledger)</h3><div id="rqkw"></div></div></div><h3 style="margin-top:12px">Is the merge rule right? (hand-labelled pairs)</h3><div id="rqmatch"></div><h3 style="margin-top:12px">Last change to the registry</h3><div id="rqchg"></div><div id="rqwarn"></div></div>
+<div class="box" id="asmbox" style="grid-column:1/-1"><h3>Assumptions, ranges and how much they matter</h3><small>Every number below is either from the Round 1 report, from a measurement, or an assumption with a range. Where we differ from the report we say so (DEV-). Transformer headroom is <b>synthetic</b>.</small><div id="asmtbl"></div><h3 style="margin-top:14px">Plausibility check against CEA (measured Delhi public-charging electricity, June 2026)</h3><div id="asmcea"></div><h3 style="margin-top:14px">Sensitivity: change one assumption at a time</h3><small>Share of peak demand in under-served cells today (what-if full network), and share served after +300 light plugs / +90 car plugs by the VANTAGE optimiser vs the best simple rule (B4).</small><div id="asmsens"></div><div id="asmdev"></div></div></div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const get=async n=>{for(const u of [`/api/layers/${n}`,`data/app/${n}.json`,`/static/data/${n}.json`]){try{const r=await fetch(u);if(r.ok)return await r.json()}catch(e){}}throw new Error("cannot load "+n)};
+const fmt=n=>Math.round(n).toLocaleString("en-IN");
+let CELLS,STN,SCEN,SUM,CAI,ALLOC,BASE,PICK=null;
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.id===b.dataset.t));if(b.dataset.t==="map")resize();if(b.dataset.t==="fc"){drawFc();drawFm();drawHv()}if(b.dataset.t==="plan")drawPlan();if(b.dataset.t==="meth"){drawAsm();drawRq()}if(b.dataset.t==="alloc")allocUI()});
+
+/* ---------- overview ---------- */
+const rng=b=>{const a=[b.B2_demand_proportional,b.B3_uncovered_greedy].map(x=>Math.round(x*100));return Math.min(...a)+"–"+Math.max(...a)+"%"};
+function overview(){
+ const a=SUM.adequacy_delhi;
+ const cards=[[a.slow_swap_2W3W.ev_share_with_zero_access_pct+"%","of 2W/3W EVs have no slow charger or swap point in reach (Delhi, registry sample)","bad"],
+ [a.fast_dc_cars.ev_share_with_zero_access_pct+"%","of electric cars have no DC fast charger in reach","bad"],
+ [CAI.zones.what_if.light.pct_demand_underserved+"%","of Delhi 2W/3W peak demand is in underserved cells (CAI &lt; 1) even if the FULL official network is assumed, while the city-wide average CAI looks fine ("+CAI.legacy.light.citywide_ratio_CAI+"). Old ratio: "+fmt(CAI.legacy.delhi_evs_per_official_point)+" EVs per official point.","bad"],
+ [fmt(a.ev_total),"active EVs in Delhi (VAHAN): 2W 211k · 3W 190k · cars 67k","acc"],
+ [fmt(SUM.n_stations),"stations in our registry vs ~1,919 officially (benchmark)","warn"],
+ ...(()=>{if(!REQ||!FM)return[["…","charge points and EV forecast load with the Forecast tab data","warn"]];
+  const b=REQ.scenarios.base["2030"],T=REQ.today_2026_10,tot=k=>["2W","3W","Car","Bus","Goods"].reduce((u,c)=>u+FM.scenarios[k][c].stock_end["2030"],0);
+  return[[fmt(b.public["x1.0"][0])+"–"+fmt(b.public["x1.0"][1]),"public charge points Delhi needs by end-2030 (base case, monthly forecast), plus about "+fmt(b.depot_plugs)+" depot plugs for buses and goods vehicles. Today: "+fmt(T.public["x1.0"][0])+"–"+fmt(T.public["x1.0"][1]),"acc"],
+   [fmt(tot("base")),"EVs projected in Delhi by Dec 2030 (base, all classes); range "+fmt(tot("low"))+"–"+fmt(tot("high")),"acc"]]})()];
+ $("cards").innerHTML=cards.map(x=>`<div class="card"><div class="n ${x[2]}">${x[0]}</div><div class="l">${x[1]}</div></div>`).join("");
+ const o=SUM.optimize.groups,L=o.light.budgets["300"],C=o.car.budgets["90"];
+ $("plain").innerHTML=`<ul><li>Today only <b>${(o.light.served_share_no_new_plugs*100).toFixed(0)}%</b> of 2W/3W peak charging demand and <b>${(o.car.served_share_no_new_plugs*100).toFixed(0)}%</b> of car demand can be served with short waits (what-if: full official network).</li>
+ <li>Adding <b>300</b> slow plugs at sites chosen by VANTAGE lifts 2W/3W service to <b>${(L.VANTAGE_milp*100).toFixed(0)}%</b>; simple rules reach ${rng(L)}.</li>
+ <li>Adding <b>90</b> fast plugs lifts cars to <b>${(C.VANTAGE_milp*100).toFixed(0)}%</b> (rules: ${rng(C)}).</li>
+ <li>Use the <b>Map</b> tab to see where, and <b>Method &amp; trust</b> for limits.</li></ul>`;
+ zoneTbl();$("scenSel").onchange=zoneTbl;
+ const f=SUM.forecast,bt=f.backtest_one_step_ahead_MAPE_pct;$("bt").innerHTML="<table><tr><th>Model</th><th>Error %</th></tr>"+Object.entries(bt).sort((x,y)=>x[1].mape_pct-y[1].mape_pct).map(([k,v])=>`<tr><td>${k}${k==="linear"?" (chosen)":""}</td><td>${v.mape_pct}</td></tr>`).join("")+"</table>";
+}
+function zoneTbl(){const r=SUM.ncr.scenarios[$("scenSel").value];
+ $("zoneTbl").innerHTML="<table><tr><th>Zone</th><th>EVs</th><th>2W/3W no access</th><th>Car no DC fast</th><th>Basis</th></tr>"+Object.entries(r).map(([z,v])=>`<tr><td>${z}</td><td>${fmt(v.evs)}</td><td class="${v.pct_light_EVs_no_charger_in_reach>60?"bad":""}">${v.pct_light_EVs_no_charger_in_reach}%</td><td class="${v.pct_car_EVs_no_fast_charger_in_reach>40?"bad":""}">${v.pct_car_EVs_no_fast_charger_in_reach}%</td><td style="text-align:left"><small>${v.basis.startsWith("obs")?"observed":"scenario"}</small></td></tr>`).join("")+"</table>";}
+
+
+/* ---------- scenario sliders ---------- */
+const GN=()=>$("rgrp").value;
+const curRun=()=>{const g=SCEN.groups[GN()],m=SCEN.setup.intensities[+$("rint").value],b=g.budgets[+$("rbud").value];return{g,m,b,run:g.runs[m.toFixed(1)+"_"+b]}};
+const curSites=()=>curRun().run.sites.map(x=>[x.lat,x.lon,x.plugs,x.kind,x]);
+function updRun(){const{g,m,b,run}=curRun();$("rintv").textContent=m+"×";$("rbudv").textContent=b;PICK=null;$("card").innerHTML="";
+ const pc=x=>(x*100).toFixed(0)+"%";
+ $("rres").innerHTML=`<div class="sitecard" style="border-color:var(--line)">Peak demand served (≤15 min wait):<br>today <b>${pc(run.now)}</b> → with VANTAGE sites <b class="ok">${pc(run.vantage)}</b><br><small>simple rules: ${pc(run.rule_demand)} / ${pc(run.rule_uncovered)} · ${run.sites.length} sites, ${run.plugs_used} plugs</small></div>`;draw()}
+function sitecard(x){const k={metro:"metro station",mall:"mall",fuel:"fuel station",parking:"parking lot",grid:"grid cell centre"}[x.kind]||x.kind;
+ $("card").innerHTML=`<div class="sitecard"><b>Why here?</b> (${k})<br>• Add <b>${x.plugs}</b> plugs. ${x.design_note}.<br>• It serves ${x.demand_erlang} Erlangs of peak demand (${x.share_of_group_demand_pct}% of Delhi's group demand).<br>• ${x.pct_demand_without_any_station}% of that demand has no known station in reach today.<br>• Nearest known station: ${x.nearest_known_station_km} km.<br>• Grid check: ${x.grid_load_kw} kW ≤ ${x.grid_limit_kw} kW transformer limit.<br><small>Candidate location, to be verified with landowner and DISCOM. INDICATIVE.</small></div>`}
+function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+$("expcsv").onclick=()=>{const{g,m,b,run}=curRun();dl(`vantage_sites_${GN()}_x${m}_${b}plugs.csv`,"lat,lon,plugs,site_type,demand_erlang,pct_demand_without_station,nearest_station_km,grid_load_kw\n"+run.sites.map(x=>[x.lat,x.lon,x.plugs,x.kind,x.demand_erlang,x.pct_demand_without_any_station,x.nearest_known_station_km,x.grid_load_kw].join(",")).join("\n"),"text/csv")};
+$("expjson").onclick=()=>{const{g,m,b,run}=curRun();dl(`vantage_scenario_${GN()}_x${m}_${b}plugs.json`,JSON.stringify({group:g.label,charging_use_x:m,budget_plugs:b,note:SCEN.setup.note,result:run},null,1),"application/json")};
+["rgrp","rint","rbud"].forEach(i=>$(i).oninput=updRun);
+
+/* ---------- allocation ---------- */
+const allocCur=()=>{const g=ALLOC.groups[$("agrp").value];return{g,cp:g.checkpoints[+$("abud").value]}};
+function allocUI(){if(!ALLOC)return;const{g,cp}=allocCur(),c0=g.checkpoints[0];$("abv").textContent=fmt(cp.plugs);
+ $("ares").innerHTML=`<div class="sitecard" style="border-color:var(--line)">Demand in underserved cells (CAI &lt; 1):<br><b>${c0.pct_demand_underserved}%</b> today (what-if) → <b class="ok">${cp.pct_demand_underserved}%</b> with ${fmt(cp.plugs)} plugs<br><small>average capped CAI ${c0.avg_capped_cai} → ${cp.avg_capped_cai}</small></div>`;
+ const rows=cp.allocation.map((n,b)=>({n,b:g.blocks[b]})).filter(r=>r.n>0).sort((a,b)=>b.n-a.n).slice(0,14),mx=rows.length?rows[0].n:1;
+ $("atbl").innerHTML="<table><tr><th>Block</th><th>Plugs</th><th></th><th>Demand share</th><th>CAI now</th></tr>"+rows.map(r=>`<tr><td>${r.b.id}</td><td>${r.n}</td><td style="width:35%"><div style="background:var(--acc);height:8px;width:${100*r.n/mx}%;border-radius:4px"></div></td><td>${r.b.demand_share_pct}%</td><td>${r.b.cai_before_demand_weighted}</td></tr>`).join("")+"</table>"+(rows.length?"":"<small>Move the slider to add plugs.</small>");
+ const dd=cp.districts,d0=c0.districts;if(dd){const tot=Object.values(dd).reduce((a,v)=>a+v.plugs,0)||1;$("dtbl").innerHTML="<table><tr><th>District</th><th>Plugs</th><th>Share</th><th>Demand share</th><th>Underserved now</th><th>After</th></tr>"+Object.entries(dd).sort((a,b)=>b[1].plugs-a[1].plugs||b[1].demand_share_pct-a[1].demand_share_pct).map(([n,v])=>`<tr><td>${n}</td><td><b>${fmt(v.plugs)}</b></td><td>${cp.plugs?Math.round(100*v.plugs/tot)+"%":"–"}</td><td>${v.demand_share_pct}%</td><td>${d0[n].pct_demand_underserved}%</td><td class="${v.pct_demand_underserved<d0[n].pct_demand_underserved?"ok":""}">${v.pct_demand_underserved}%</td></tr>`).join("")+"</table>"}
+ $("anote").innerHTML=`National PM E-DRIVE budget for this class: ${fmt(g.national_pm_edrive_plugs)} plugs (MHI decides each state's share, so the slider is a what-if). ${ALLOC.setup.note}`;draw()}
+$("agrp")&&($("agrp").oninput=allocUI);$("abud").oninput=allocUI;
+$("aexp").onclick=()=>{const{g,cp}=allocCur();dl(`vantage_allocation_${$("agrp").value}_${cp.plugs}plugs.csv`,"block,district,lat,lon,plugs,demand_share_pct,cai_before\n"+cp.allocation.map((n,b)=>[g.blocks[b].id,g.blocks[b].district,g.blocks[b].lat,g.blocks[b].lon,n,g.blocks[b].demand_share_pct,g.blocks[b].cai_before_demand_weighted].join(",")).filter((_,b)=>cp.allocation[b]>0).join("\n"),"text/csv")};
+
+/* ---------- map ---------- */
+const cv=$("cv"),ctx=cv.getContext("2d");let W=800,H=640,Z=9.6,cx=0,cy=0;
+const mx=lon=>(lon+180)/360, my=lat=>(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2;
+const S=()=>256*Math.pow(2,Z);
+const toPx=(lat,lon)=>[(mx(lon)-cx)*S()+W/2,(my(lat)-cy)*S()+H/2];
+function fit(reg){let la=[],lo=[];CELLS.lat.forEach((v,i)=>{if(reg==="ncr"||CELLS.zone[i]===0){la.push(v);lo.push(CELLS.lon[i])}});
+ const a=Math.min(...la),b=Math.max(...la),c=Math.min(...lo),d=Math.max(...lo);cx=(mx(c)+mx(d))/2;cy=(my(a)+my(b))/2;
+ Z=Math.min(Math.log2(W/((mx(d)-mx(c))*256)),Math.log2(H/((my(a)-my(b))*256)))-0.05;}
+function resize(){const w=$("mapwrap");W=w.clientWidth;H=w.clientHeight;cv.width=W;cv.height=H;draw()}
+window.addEventListener("resize",()=>{if($("map").classList.contains("on"))resize()});
+const tileCache={};function tile(z,x,y){const k=z+"/"+x+"/"+y;if(tileCache[k])return tileCache[k];const im=new Image();im.crossOrigin="anonymous";im.onload=()=>draw();im.src=`https://tile.openstreetmap.org/${k}.png`;return tileCache[k]=im}
+const layArr=l=>l.startsWith("caiwi_")?CAI.cells[l.slice(6)+"_wi"]:l.startsWith("cai_")?CAI.cells[l.slice(4)+"_"+$("scen").value]:CELLS[l+"_"+$("scen").value];
+function colCai(v){if(v<=1e-9)return"#ef476f";if(v<1){const t=v,a=[255,140,66],b=[255,214,102];return`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join(",")})`}const t=Math.min(1,(v-1)/1.5),a=[110,200,120],b=[6,120,90];return`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join(",")})`}
+function nearTxt(lay,i){if(lay!=="light"&&lay!=="fast")return"";const ok=lay==="light"?["ac_slow","swap","unknown"]:["dc_fast","unknown"],reach=lay==="light"?3:5;let bd=1e9,bn=null;
+ STN.forEach(t=>{if(!ok.includes(t.cls))return;const dy=(t.lat-CELLS.lat[i])*111.2,dx=(t.lon-CELLS.lon[i])*111.2*Math.cos(CELLS.lat[i]*Math.PI/180),d=Math.hypot(dx,dy);if(d<bd){bd=d;bn=t}});
+ return bn?`<br><small>Nearest known suitable station: ${bd.toFixed(1)} km (reach used: ${reach} km). Our list holds only ~8% of Delhi's stations, so a real one may exist nearby.</small>`:""}
+function colour(v,mx_){if(v<=1e-9)return"#ef476f";const t=Math.min(1,Math.sqrt(v/mx_));const a=[255,214,102],b=[6,160,120];return`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join(",")})`}
+function draw(){ctx.fillStyle="#0b1118";ctx.fillRect(0,0,W,H);
+ if($("tiles").checked){const z=Math.max(1,Math.min(17,Math.round(Z)));const n=Math.pow(2,z),k=S()/n;ctx.globalAlpha=.55;
+  const x0=Math.floor((cx-W/2/S())*n),x1=Math.floor((cx+W/2/S())*n),y0=Math.floor((cy-H/2/S())*n),y1=Math.floor((cy+H/2/S())*n);
+  for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){if(y<0||y>=n)continue;const im=tile(z,((x%n)+n)%n,y);if(im.complete&&im.naturalWidth)ctx.drawImage(im,(x/n-cx)*S()+W/2,(y/n-cy)*S()+H/2,k+.5,k+.5)}ctx.globalAlpha=1}
+ const lay=$("lay").value,reg=$("reg").value,sc=$("scen").value;
+ if(lay!=="none"){const isCai=lay.startsWith("cai"),arr=layArr(lay);let pos=[];arr.forEach((v,i)=>{if(v>0&&(reg==="ncr"||CELLS.zone[i]===0))pos.push(v)});pos.sort((a,b)=>a-b);const mxv=pos.length?pos[Math.floor(pos.length*.9)]:1;
+  const h=0.00417,p0=toPx(0,0);const sz=Math.max(1,0.00833/360*S()),szh=sz/Math.cos(28.6*Math.PI/180);
+  ctx.globalAlpha=$("tiles").checked?.75:.95;
+  for(let i=0;i<arr.length;i++){if(arr[i]<0||(reg!=="ncr"&&CELLS.zone[i]!==0))continue;const[p,q]=toPx(CELLS.lat[i],CELLS.lon[i]);if(p<-sz||q<-sz||p>W+sz||q>H+sz)continue;ctx.fillStyle=isCai?colCai(arr[i]):colour(arr[i],mxv);ctx.fillRect(p-sz/2,q-szh/2,sz+.6,szh+.6)}ctx.globalAlpha=1;
+  if($("trustchk")&&$("trustchk").checked&&TR){ctx.strokeStyle="rgba(0,0,0,.55)";ctx.lineWidth=1;ctx.beginPath();for(let i=0;i<arr.length;i++){if(arr[i]<0||TR.grade[i]===2||(reg!=="ncr"&&CELLS.zone[i]!==0))continue;const[p,q]=toPx(CELLS.lat[i],CELLS.lon[i]);if(p<-sz||q<-sz||p>W+sz||q>H+sz)continue;ctx.moveTo(p-sz/2,q+szh/2);ctx.lineTo(p+sz/2,q-szh/2)}ctx.stroke()}
+  $("legend").innerHTML=isCai?`<div><span class="sw" style="background:#ef476f"></span>CAI 0: nothing in reach</div><div><span class="sw" style="background:linear-gradient(90deg,#ff8c42,#ffd166);width:40px"></span>CAI below 1: underserved</div><div><span class="sw" style="background:linear-gradient(90deg,#6ec878,#06785a);width:40px"></span>CAI 1 or more: adequate</div>`:`<div><span class="sw" style="background:#ef476f"></span>no suitable charger in reach</div><div><span class="sw" style="background:linear-gradient(90deg,#ffd666,#06a078);width:40px"></span>more charge points per 1,000 EVs →</div>`+($("stn").checked?`<div><span class="sw" style="background:#fff;border-radius:50%"></span>station (size = points)</div>`:"")+($("rec").checked?`<div><span class="sw" style="background:#3a86ff"></span>recommended new site</div>`:"")}
+ else $("legend").innerHTML="";
+ if($("trustchk")&&$("trustchk").checked&&lay!=="none")$("legend").innerHTML+='<div><span class="sw" style="background:repeating-linear-gradient(135deg,#555 0 2px,#ccc 2px 4px)"></span>hatched = indicative only; plain = decision-grade</div>'
+ if($("stn").checked)STN.forEach(s=>{const[p,q]=toPx(s.lat,s.lon);if(p<0||q<0||p>W||q>H)return;ctx.beginPath();ctx.arc(p,q,2.5+Math.min(5,s.points/3),0,7);ctx.fillStyle=s.cls==="dc_fast"?"#fff":s.cls==="swap"?"#c77dff":s.cls==="ac_slow"?"#cfe8ff":"#9aa7b4";ctx.fill();ctx.lineWidth=1;ctx.strokeStyle="#000";ctx.stroke()});
+ if($("rec").checked){curSites().forEach(([la,lo,n,kd,ob])=>{const[p,q]=toPx(la,lo);const r=3+Math.min(6,n*.8);ctx.beginPath();ctx.arc(p,q,r,0,7);ctx.fillStyle="#3a86ffcc";ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.stroke()})}
+ if($("allocchk").checked&&DIST){ctx.strokeStyle="#8fa1b3";ctx.lineWidth=1;ctx.fillStyle="#8fa1b3";ctx.font="11px system-ui";DIST.districts.forEach(d=>{ctx.beginPath();d.ring.forEach((q,i)=>{const[x,y]=toPx(q[0],q[1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.stroke();const m=d.ring.reduce((a,q)=>[a[0]+q[0]/d.ring.length,a[1]+q[1]/d.ring.length],[0,0]),[cx,cy]=toPx(m[0],m[1]);ctx.fillText(d.name,cx-30,cy)})}
+ if($("allocchk").checked&&ALLOC){const a=allocCur();a.cp.allocation.forEach((n,b)=>{if(!n)return;const bl=a.g.blocks[b],[p,q]=toPx(bl.lat,bl.lon),sz=Math.max(8,Math.min(60,Math.sqrt(n)*3.2));ctx.strokeStyle="#ffb703";ctx.lineWidth=2;ctx.fillStyle="#ffb70033";ctx.fillRect(p-sz/2,q-sz/2,sz,sz);ctx.strokeRect(p-sz/2,q-sz/2,sz,sz);ctx.fillStyle="#fff";ctx.font="11px system-ui";ctx.fillText(n,p-8,q+4)})}
+ $("attr").style.display=$("tiles").checked?"block":"none"}
+let drag=null;cv.onmousedown=e=>{drag=[e.clientX,e.clientY,cx,cy]};window.onmouseup=()=>drag=null;
+cv.onmousemove=e=>{const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+ if(drag){cx=drag[2]-(e.clientX-drag[0])/S();cy=drag[3]-(e.clientY-drag[1])/S();draw();return}
+ const tip=$("tip");let h=null,best=14;
+ if($("stn").checked)STN.forEach(s=>{const[p,q]=toPx(s.lat,s.lon);const d=Math.hypot(p-px,q-py);if(d<best){best=d;h=s}});
+ let hs=null,bd2=12;if($("rec").checked)curSites().forEach(x=>{const[p,q]=toPx(x[0],x[1]);const d=Math.hypot(p-px,q-py);if(d<bd2){bd2=d;hs=x}});
+ if(hs){const kn={metro:"metro station",mall:"mall",fuel:"fuel station",parking:"parking lot",grid:"grid cell centre (no real site file)"}[hs[3]]||hs[3];
+  tip.innerHTML=`<b>Recommended new site</b><br>Add <b>${hs[2]}</b> charge points here<br>Location type: ${kn}<br><small>Click the dot for the “why here” card</small>`}
+ else if(h){const cn={dc_fast:"DC fast",ac_slow:"AC slow",swap:"Battery swap",unknown:"type unknown"}[h.cls]||h.cls;
+  tip.innerHTML=`<b>${h.name}</b><br>${h.operator||"operator unknown"}<br>${cn} · ${h.points} points · zone: ${h.zone||"outside"}<br>confidence ${Math.round(h.score*100)}% · sources ${h.sources}`+(h.light_wait!=null||h.car_wait!=null?`<br>peak wait (model): 2W ${h.light_wait??"overloaded"} min · car ${h.car_wait??"overloaded"} min`:"");}
+ else{const lay=$("lay").value;if(lay==="none"){tip.style.display="none";return}const arr=layArr(lay);let bi=-1,bd=1e9;
+  const lon=((px-W/2)/S()+cx)*360-180,n=Math.PI-2*Math.PI*((py-H/2)/S()+cy),lat=180/Math.PI*Math.atan(Math.sinh(n));
+  for(let i=0;i<arr.length;i++){const d=Math.abs(CELLS.lat[i]-lat)+Math.abs(CELLS.lon[i]-lon);if(d<bd){bd=d;bi=i}}
+  if(bd>0.012){tip.style.display="none";return}
+  if(arr[bi]<0){tip.style.display="none";return}tip.innerHTML=`<b>${CELLS.zones[CELLS.zone[bi]]}</b> · 1 km cell<br>population ${fmt(CELLS.pop[bi])}<br>${lay.startsWith("cai")?(arr[bi]>0?"CAI "+arr[bi]+(arr[bi]<1?" <b style='color:#ffb703'>(underserved)</b>":" (adequate)"):"<span style='color:#ef476f'>CAI 0: no charger in reach</span>"):(arr[bi]>0?arr[bi]+" charge points per 1,000 EVs (access score)":"<span style='color:#ef476f'>no suitable charger in reach</span>"+nearTxt(lay,bi))}`}
+ tip.style.display="block";tip.style.left=Math.min(px+14,W-270)+"px";tip.style.top=Math.min(py+14,H-90)+"px"};
+cv.onclick=e=>{if(!$('rec').checked)return;const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;let b=null,bd=12;curSites().forEach(x=>{const[p,q]=toPx(x[0],x[1]);const d=Math.hypot(p-px,q-py);if(d<bd){bd=d;b=x}});if(b)sitecard(b[4])};
+cv.onmouseleave=()=>$("tip").style.display="none";
+cv.onwheel=e=>{e.preventDefault();Z=Math.max(7,Math.min(16,Z-Math.sign(e.deltaY)*.3));draw()};
+["lay","reg","scen","stn","rec","tiles","allocchk","trustchk"].forEach(i=>$(i).onchange=()=>{if(i==="reg"){fit($("reg").value)}draw()});
+
+/* ---------- charts ---------- */
+function drawFc(){const c=$("fcv"),g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);
+ if(FM){const cl=["2W","3W","Car"],hist=FM.history,yr0=2019,ann={},ys=[];for(let y=yr0;y<=2030;y++){ys.push(y)}
+  const hy=y=>{let t=0;for(let i=0;i<FM.months_history.length;i++)if(yr0+Math.floor(i/12)===y)cl.forEach(k=>t+=hist[k][i]);return t};
+  const fy=(n,y)=>{let t=0;FM.forecast_months.forEach((m,i)=>{if(+m.slice(0,4)===y)cl.forEach(k=>t+=FM.scenarios[n][k].monthly[i])});return t};
+  const H={},S={low:{},base:{},high:{}};ys.forEach(y=>{H[y]=hy(y)+(y===2026?0:0)});
+  ["low","base","high"].forEach(n=>ys.filter(y=>y>=2026).forEach(y=>S[n][y]=fy(n,y)+(y===2026?hy(2026):0)));
+  const mxv=Math.max(...Object.values(S.high))*1.1,L=60,R=20,T=14,B=34,w=c.width-L-R,h=c.height-T-B,X=i=>L+i*w/(ys.length-1),Y=v=>T+h-(v/mxv)*h;
+  g.strokeStyle="#2a3846";g.fillStyle="#8fa1b3";g.font="12px system-ui";g.lineWidth=1;
+  for(let i=0;i<=4;i++){const v=mxv*i/4,y=Y(v);g.beginPath();g.moveTo(L,y);g.lineTo(L+w,y);g.stroke();g.fillText(fmt(Math.round(v/1000))+"k",6,y+4)}
+  ys.forEach((y,i)=>g.fillText(String(y).slice(2),X(i)-8,c.height-12));
+  const line=(pts,col,dash)=>{g.beginPath();g.setLineDash(dash?[6,4]:[]);g.strokeStyle=col;g.lineWidth=2.5;pts.forEach(([y,v],i)=>{const x=X(ys.indexOf(y)),yy=Y(v);i?g.lineTo(x,yy):g.moveTo(x,yy)});g.stroke();g.setLineDash([])};
+  line(ys.filter(y=>y<=2025).map(y=>[y,H[y]]),"#e8eef4");
+  const cols={low:"#ffb703",base:"#2ec4b6",high:"#ef476f"};
+  Object.keys(cols).forEach(n=>line([[2025,H[2025]],...ys.filter(y=>y>=2026).map(y=>[y,S[n][y]])],cols[n],true));
+  $("fclegend").innerHTML=`<span class="sw" style="background:#e8eef4"></span>history (monthly VAHAN, 2W+3W+cars, by calendar year) `+Object.entries(cols).map(([n,c])=>`<span class="sw" style="background:${c};margin-left:10px"></span>${n}`).join("")+" · 2026 = Jan–Oct actual + Nov–Dec forecast"}
+ drawNeed()}
+let REQ=null;
+function drawNeed(){if(!REQ){$("needTbl").textContent="requirement layer missing: run scripts/run_requirement.py";return}
+ const T=REQ.today_2026_10,sc=["low","base","high"],ys=["2027","2028","2029","2030"],r=p=>fmt(p[0])+"–"+fmt(p[1]);
+ let h="<table><tr><th>Scenario</th>"+ys.map(y=>`<th>End ${y}</th>`).join("")+"</tr><tr><td>Today (Oct 2026)</td><td colspan=4>public "+r(T.public["x1.0"])+" · depot "+fmt(T.depot_plugs)+" plugs</td></tr>";
+ sc.forEach(n=>{h+=`<tr><td>${n}</td>`+ys.map(y=>{const b=REQ.scenarios[n][y];return`<td>${r(b.public["x1.0"])}<br><small>use ×0.5–2: ${fmt(b.public["x0.5"][0])}–${fmt(b.public["x2.0"][1])}<br>depot ${fmt(b.depot_plugs)}</small></td>`}).join("")+"</tr>"});
+ if(!T.gap||!REQ.supply_today_plugs){$("needTbl").innerHTML=h+"</table><p class=\"warn\">The gap table needs the newer results: run  python scripts/run_requirement.py  then press Ctrl+F5.</p>";$("needNote").textContent=REQ.note;return}
+ const gp=(b,g)=>{const lo=Math.min(b.gap["x0.5"][g][0],b.gap["x1.0"][g][0]),hi=b.gap["x2.0"][g][1];return `${fmt(b.gap["x1.0"][g][0])}–${fmt(b.gap["x1.0"][g][1])}<br><small>band ${fmt(lo)}–${fmt(hi)}</small>`};
+ let g2="<h3 style=\"margin-top:14px\">Gap = required plugs minus today's supply (aggregate, by class)</h3><table><tr><th>Scenario / class</th><th>Today</th>"+ys.map(y=>`<th>End ${y}</th>`).join("")+"</tr>";
+ sc.forEach(n=>["light","car"].forEach(g=>{g2+=`<tr><td>${n} · ${g==="light"?"2W/3W":"Cars"}</td><td>${gp(T,g)}</td>`+ys.map(y=>`<td>${gp(REQ.scenarios[n][y],g)}</td>`).join("")+"</tr>"}));
+ g2+=`</table><p><small>Supply today (what-if: known stations scaled to the official 1,919 network): ${fmt(REQ.supply_today_plugs.what_if.light)} plugs usable by 2W/3W, ${fmt(REQ.supply_today_plugs.what_if.car)} by cars (as-is registry: ${fmt(REQ.supply_today_plugs.as_is.light)} and ${fmt(REQ.supply_today_plugs.as_is.car)}). Range: pooled (lower) to stations-alone (upper); band: charging use ×0.5 to ×2. <b>A city-wide gap of 0 today does not mean everything is fine:</b> the Map and Where-to-build tabs show where demand still sits outside any charger's reach.</small></p>`;
+ $("needTbl").innerHTML=h+"</table>"+g2;$("needNote").textContent=REQ.note+" Official Delhi count today: 2,452 points."}
+
+let FM=null,DIST=null;
+function drawFm(){if(!FM)return;const cls=$("fmcls").value,cum=$("fmcum").checked,c=$("fmcv"),g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);
+ const hm=FM.months_history,fm=FM.forecast_months,all=[...hm,...fm],H=FM.history[cls];
+ const base=FM.scenarios.base[cls].monthly,low=FM.scenarios.low[cls].monthly,high=FM.scenarios.high[cls].monthly;
+ const cs=a=>{let t=0;return a.map(v=>t+=v)};let hh=H,B=base,Lo=low,Hi=high;
+ if(cum){const c0=cs(H);const t=c0[c0.length-1];hh=c0;const f=a=>cs(a).map(v=>v+t);B=f(base);Lo=f(low);Hi=f(high)}
+ const mx=Math.max(...hh,...Hi,...B)*1.1,L=64,R=16,T=14,Bt=34,w=c.width-L-R,h=c.height-T-Bt,X=i=>L+i*w/(all.length-1),Y=v=>T+h-v/mx*h;
+ g.strokeStyle="#2a3846";g.fillStyle="#8fa1b3";g.font="12px system-ui";g.lineWidth=1;
+ for(let i=0;i<=4;i++){const v=mx*i/4,y=Y(v);g.beginPath();g.moveTo(L,y);g.lineTo(L+w,y);g.stroke();g.fillText(v>=1000?fmt(v/1000)+"k":fmt(v),6,y+4)}
+ all.forEach((m,i)=>{if(m.endsWith("-Jan")||m.endsWith("-01")&&i>hm.length)g.fillText(m.slice(0,4),X(i)-14,c.height-12)});
+ const line=(v,off,col,dash)=>{g.beginPath();g.setLineDash(dash?[6,4]:[]);g.strokeStyle=col;g.lineWidth=2.2;v.forEach((y,i)=>{i?g.lineTo(X(i+off),Y(y)):g.moveTo(X(i+off),Y(y))});g.stroke();g.setLineDash([])};
+ line(hh,0,"#e8eef4");const o=hm.length-1,j=a=>[hh[hh.length-1],...a];
+ line(j(Lo),o,"#ffb703",1);line(j(B),o,"#2ec4b6",1);line(j(Hi),o,"#ef476f",1);
+ g.strokeStyle="#8fa1b388";g.beginPath();g.moveTo(X(o),T);g.lineTo(X(o),T+h);g.stroke();g.fillText("forecast →",X(o)+6,T+12);
+ const bk=FM.structural_break_flat_level[cls];
+ $("fmleg").innerHTML=`<span class="sw" style="background:#e8eef4"></span>real (VAHAN) <span class="sw" style="background:#ffb703;margin-left:10px"></span>low <span class="sw" style="background:#2ec4b6;margin-left:10px"></span>base <span class="sw" style="background:#ef476f;margin-left:10px"></span>high (policy path)`;
+ $("fmnote").innerHTML=`<small>Base model: <b>${bk?'flat at new level':FM.best_model[cls]}</b>${bk?` — <b>structural break detected</b> (best backtest model was ${FM.best_model[cls]}, but it cannot see the break): recent level is far from before, so base stays flat at the new level (a policy or market change that no model trained on older data could predict).`:""} Last full month: ${hm[hm.length-1]}. ${FM.assumptions["A-POL-1"].note?"High-case car share uses an assumed new-car count (A-POL-1), to be replaced by an official figure.":""}</small>`;
+ const bt=FM.backtest;let t="<table><tr><th>Class</th>"+Object.keys(bt["2W"]).map(n=>`<th>${n}</th>`).join("")+"</tr>";
+ for(const k of Object.keys(bt)){const b=FM.best_model[k];t+=`<tr><td>${k}</td>`+Object.entries(bt[k]).map(([n,v])=>`<td class="${n===b?"ok":""}">${Math.round(v.wape*100)}%</td>`).join("")+"</tr>"}
+ $("fmbt").innerHTML=t+"</table><small>Green = chosen. 3W misses badly because registrations halved in Jan 2026.</small>";
+ const ys=["2027","2028","2029","2030"];let s2="<table><tr><th>Scenario</th><th>Now</th>"+ys.map(y=>`<th>${y}</th>`).join("")+"</tr>";
+ const now=Object.values(FM.stock_2026_10).reduce((a,b)=>a+b,0);
+ for(const sc of ["low","base","high"])s2+=`<tr><td>${sc}</td><td>${fmt(now)}</td>`+ys.map(y=>`<td>${fmt(Object.values(FM.scenarios[sc]).reduce((a,b)=>a+b.stock_end[y],0))}</td>`).join("")+"</tr>";
+ $("fmstock").innerHTML=s2+"</table>"}
+$("fmcls").onchange=drawFm;$("fmcum").onchange=drawFm;
+
+let HV=null;
+function drawHv(){if(!HV)return;const c=HV.calibration,a=HV.assumptions;
+ $("hvcal").innerHTML=`<table><tr><th>Check against CEA (June 2026)</th><th>Delhi heavy-duty charging</th></tr><tr><td>CEA reported</td><td>${fmt(c.cea_mwh_per_day)} MWh/day</td></tr><tr><td>Our model (${fmt(c.stock_june_2026.Bus)} buses × ${a.Bus.kwh_per_day} kWh + ${fmt(c.stock_june_2026.Goods)} goods × ${a.Goods.kwh_per_day} kWh)</td><td>${fmt(c.model_mwh_per_day)} MWh/day (${Math.round(c.ratio_model_over_cea*100)}% of CEA)</td></tr><tr><td>Buses alone</td><td>${Math.round(c.bus_only_share_of_cea*100)}% of CEA</td></tr></table><small>${c.note}</small>`;
+ const ys=["2027","2028","2029","2030"];let t="<table><tr><th>Scenario</th><th>Year</th><th>Buses</th><th>Goods</th><th>Energy MWh/day</th><th>Peak MW</th><th>Depot plugs (central)</th><th>Plugs range (±50%)</th></tr>";
+ for(const sc of ["low","base","high"])for(const y of ys){const r=HV.need[sc][y];t+=`<tr><td>${sc}</td><td>${y}</td><td>${fmt(r.vehicles.Bus)}</td><td>${fmt(r.vehicles.Goods)}</td><td>${fmt(r.central.mwh_per_day)}</td><td>${fmt(r.central.peak_mw)}</td><td><b>${fmt(r.central.plugs)}</b></td><td>${fmt(r.low50.plugs)}–${fmt(r.high150.plugs)}</td></tr>`}
+ $("hvtbl").innerHTML=t+"</table>";
+ $("hvnote").innerHTML=`<small><b>Assumptions:</b> bus ${a.Bus.kwh_per_day} kWh/day, ${a.Bus.plug_kw} kW plugs, ${a.Bus.window_h} h overnight window (${a.Bus.assumption_id}); goods ${a.Goods.kwh_per_day} kWh/day, ${a.Goods.plug_kw} kW plugs, ${a.Goods.window_h} h window (${a.Goods.assumption_id}); charger efficiency ${a.charger_efficiency}. Peak = average power over the window, no staggering credit. <b>Data gap:</b> ${HV.data_gap}</small>`}
+
+let ASM=null,SENS=null;
+function drawAsm(){if(!ASM)return;
+ $("asmtbl").innerHTML="<table><tr><th>Assumption</th><th>Value</th><th>Range tested</th><th>Source</th><th>Difference from the report</th></tr>"+ASM.registry.map(r=>`<tr><td>${r.name}</td><td><b>${r.value}</b></td><td>${r.low} – ${r.high}</td><td>${r.source}</td><td>${r.deviation}</td></tr>`).join("")+"</table>";
+ const c=ASM.cea_check;$("asmcea").innerHTML=`<table><tr><th>Reading of the demand prior</th><th>Model energy, MWh/day</th><th>vs CEA ${fmt(c.cea_light_duty_public_mwh_per_day)} MWh/day</th></tr>`+Object.entries(c.readings).map(([k,v])=>`<tr><td>${k}</td><td>${fmt(v.mwh_per_day)}</td><td class="${Math.abs(v.vs_cea_pct)<=30?"ok":""}">${v.vs_cea_pct>0?"+":""}${v.vs_cea_pct}%</td></tr>`).join("")+`</table><small>${c.note}</small>`;
+ if(SENS){const b=SENS.cases[0].groups;let t="<table><tr><th rowspan=2>Case</th><th colspan=3>2W/3W slow + swap</th><th colspan=3>Cars fast DC</th></tr><tr><th>Under-served now</th><th>VANTAGE</th><th>Best rule</th><th>Under-served now</th><th>VANTAGE</th><th>Best rule</th></tr>";
+  for(const r of SENS.cases){const l=r.groups.light,k=r.groups.car,f=x=>Math.round(x*100)+"%";t+=`<tr><td>${r.label}</td><td>${l.pct_demand_underserved_now}%</td><td><b class="${l.vantage>l.B4?"ok":""}">${f(l.vantage)}</b></td><td>${f(l.B4)}</td><td>${k.pct_demand_underserved_now}%</td><td><b class="${k.vantage>k.B4?"ok":""}">${f(k.vantage)}</b></td><td>${f(k.B4)}</td></tr>`}
+  $("asmsens").innerHTML=t+"</table>";const win=SENS.cases.filter(r=>r.groups.light.vantage>r.groups.light.B4).length,w2=SENS.cases.filter(r=>r.groups.car.vantage>r.groups.car.B4).length;
+  $("asmsens").innerHTML+=`<small>VANTAGE beats the best simple rule in ${win} of ${SENS.cases.length} cases for 2W/3W and ${w2} of ${SENS.cases.length} for cars. Solver time limit 20 s per solve, so small gaps can be solver noise.</small>`}
+ $("asmdev").innerHTML="<h3 style='margin-top:14px'>Where we differ from the Round 1 report</h3><ul>"+ASM.deviations.map(d=>`<li><b>${d.id}</b> ${d.what}. <i>Why:</i> ${d.why}. <i>Tested:</i> ${d.tested}.</li>`).join("")+"</ul>"}
+
+let RQ=null,ME=null,TR=null;
+function drawRq(){if(!RQ)return;
+ $("rqtop").innerHTML=`<p><b>${fmt(RQ.raw_records_before_merge)}</b> raw records (${Object.entries(RQ.raw_by_source).map(([k,v])=>k.toUpperCase()+" "+v).join(", ")}) became <b>${fmt(RQ.registry_stations)}</b> stations after merging records closer than 30 m (${RQ.merged_away} merged away; ${RQ.multi_source_stations} stations confirmed by two sources).</p>`;
+ $("rqfld").innerHTML="<table><tr><th>Field</th><th>Known</th></tr>"+Object.entries(RQ.field_completeness_pct).map(([k,v])=>`<tr><td>${k}</td><td class="${v>=90?"ok":""}">${v}%</td></tr>`).join("")+"</table>";
+ const L=RQ.kw_ledger,nm={ac_slow:"Slow AC",dc_fast:"Fast DC",swap:"Battery swap",unknown:"Type unknown"};
+ $("rqkw").innerHTML="<table><tr><th>Type</th><th>Stations</th><th>Plugs</th><th>kW from data</th><th>kW assumed</th></tr>"+["ac_slow","dc_fast","swap","unknown"].map(k=>`<tr><td>${nm[k]}</td><td>${L[k].stations}</td><td>${L[k].points}</td><td>${fmt(L[k].installed_kw_from_data)}</td><td>${fmt(L[k].installed_kw_assumed)}</td></tr>`).join("")+`<tr><td><b>All</b></td><td>${L.all.stations}</td><td>${L.all.points}</td><td><b>${fmt(L.all.installed_kw_from_data)}</b></td><td><b>${fmt(L.all.installed_kw_assumed)}</b></td></tr></table><small>"Assumed" = typical kW (7.4 AC, 30 DC) used only where the source gives no power. It is never mixed into the data column.</small>`;
+ if(ME){const a=ME.at_50m;$("rqmatch").innerHTML=`<table><tr><th>Rule</th><th>Precision</th><th>Recall</th><th>F1</th><th>Pairs judged</th><th>Said unsure</th></tr><tr><td>same station if closer than ${ME.matcher_rule.match(/\d+/)[0]} m</td><td><b>${Math.round(a.precision*100)}%</b></td><td><b>${Math.round(a.recall*100)}%</b></td><td>${Math.round(a.f1*100)}%</td><td>${ME.usable_pairs} of ${ME.labelled_pairs}</td><td>${ME.unsure_pct}%</td></tr></table><small>${ME.note}</small>`}
+ else $("rqmatch").innerHTML="<small>Waiting for the 200 hand-labelled pairs. Until they are in, we cannot state how often the 50 m merge rule is right.</small>";
+ const c=RQ.last_change;$("rqchg").innerHTML=c?`<p><b>${c.date}</b> · ${c.label}: ${c.old} → ${c.new} stations (${typeof c.added==="number"?c.added:(c.added_examples||[]).length} added, ${c.removed} removed, ${c.changed} changed).</p>`:"<small>No change log yet.</small>";
+ $("rqwarn").innerHTML=`<small><b>Careful:</b> ${RQ.first_seen_warning}</small>`}
+function sens(){let h="";for(const[k,g]of Object.entries(SCEN.groups)){h+=`<h3 style="margin-top:12px">${g.label}</h3><table><tr><th>Charging use</th><th>Today</th>${g.budgets.map(b=>`<th>+${b} plugs</th>`).join("")}</tr>`;
+ for(const m of SCEN.setup.intensities){const r0=g.runs[m.toFixed(1)+"_"+g.budgets[0]];h+=`<tr><td>${m}×</td><td>${Math.round(r0.now*100)}%</td>`+g.budgets.map(b=>{const r=g.runs[m.toFixed(1)+"_"+b],best=Math.max(r.rule_demand,r.rule_uncovered);return`<td><b class="${r.vantage>best?"ok":""}">${Math.round(r.vantage*100)}</b> / ${Math.round(best*100)}</td>`}).join("")+"</tr>"}h+="</table>"}
+ $("sens").innerHTML=h}
+function baselines(){if(!BASE)return;const nm={B1_mop_3km_rule:"B1 3 km rule (MoP style)",B2_follow_demand:"B2 follow demand",B3_cover_uncovered:"B3 cover uncovered",B4_queue_grid_greedy:"B4 queue+grid greedy",VANTAGE:"VANTAGE optimiser",ablation_no_queue_model:"Ablation: no queue model",ablation_no_grid_limit:"Ablation: no grid limit"};let h="";
+ for(const[k,g]of Object.entries(BASE.groups)){const bs=Object.keys(g.budgets);h+=`<h3 style="margin-top:12px">${g.label} <small>(today ${Math.round(g.now*100)}%)</small></h3><table><tr><th>Method</th>${bs.map(b=>`<th>+${b} plugs</th>`).join("")}</tr>`;
+  for(const m of Object.keys(nm)){h+=`<tr><td>${nm[m]}</td>`+bs.map(b=>{const r=g.budgets[b];const v=r[m];return`<td class="${m==="VANTAGE"?"ok":""}"><b>${Math.round(v*100)}%</b>${m==="ablation_no_grid_limit"&&r.no_grid_limit_sites_over_limit?` <small>(${r.no_grid_limit_sites_over_limit} of ${r.no_grid_limit_sites} sites break the grid limit)</small>`:""}</td>`}).join("")+"</tr>"}h+="</table>"}
+ $("bl").innerHTML=h}
+function drawPlan(){baselines();if(SCEN)sens();const c=$("pcv"),g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);const o=SUM.optimize.groups;
+ const bars=[];for(const[gr,lab]of[["light","2W/3W slow"],["car","Cars fast DC"]])for(const b of Object.keys(o[gr].budgets))bars.push([`${lab}\n+${b} plugs`,o[gr].served_share_no_new_plugs,o[gr].budgets[b]]);
+ const L=50,T=20,B=56,w=c.width-L-10,h=c.height-T-B,gw=w/bars.length;g.font="12px system-ui";
+ for(let i=0;i<=5;i++){const y=T+h-h*i/5;g.strokeStyle="#2a3846";g.beginPath();g.moveTo(L,y);g.lineTo(L+w,y);g.stroke();g.fillStyle="#8fa1b3";g.fillText(i*20+"%",8,y+4)}
+ const keys=[["now",null,"#5b6b7b"],["B2",null,"#ffb703"],["B3",null,"#c77dff"],["VANTAGE",null,"#2ec4b6"]];
+ bars.forEach((b,i)=>{const vals=[b[1],b[2].B2_demand_proportional,b[2].B3_uncovered_greedy,b[2].VANTAGE_milp];const bw=gw/5;
+  vals.forEach((v,j)=>{const x=L+i*gw+gw*.1+j*bw,y=T+h-v*h;g.fillStyle=keys[j][2];g.fillRect(x,y,bw-3,v*h);g.fillStyle="#e8eef4";g.fillText(Math.round(v*100),x+2,y-4)});
+  g.fillStyle="#8fa1b3";b[0].split("\n").forEach((t,k)=>g.fillText(t,L+i*gw+gw*.1,T+h+18+k*15))});
+ let lx=L;[["No new plugs","#5b6b7b"],["Rule: follow demand","#ffb703"],["Rule: cover uncovered","#c77dff"],["VANTAGE optimiser","#2ec4b6"]].forEach(([t,col])=>{g.fillStyle=col;g.fillRect(lx,4,12,10);g.fillStyle="#e8eef4";g.fillText(t,lx+16,13);lx+=g.measureText(t).width+44});
+ const s=SUM.optimize.setup;$("planNote").innerHTML=`<b>Reading this:</b> candidate sites = ${s.candidate_sites} (${s.candidate_type||'grid'}), known Delhi stations scaled ×${s.existing_scale} as a what-if for the full network, per-site transformer headroom drawn at random (SYNTHETIC, A-GRID-1, μ150 kW, seed 7). Slow plugs cap at 8 per site, fast DC plugs at 3. Turn on <i>Recommended new sites</i> in the Map tab to see them. <span class="warn">${s.note}</span>`}
+
+/* ---------- start ---------- */
+(async()=>{try{[CELLS,STN,SCEN,SUM,CAI,ALLOC]=await Promise.all([get("cells"),get("stations"),get("scenarios"),get("summary"),get("cai"),get("allocation")]);
+ try{BASE=await get("baselines")}catch(e){}
+ try{FM=await get("forecast_monthly")}catch(e){}
+ try{drawFc()}catch(e){}
+ try{REQ=await get("requirement");drawNeed();overview()}catch(e){}
+ try{HV=await get("heavy")}catch(e){}
+ try{DIST=await get("districts")}catch(e){}
+ try{ASM=await get("assumptions")}catch(e){}
+ try{RQ=await get("registry_quality")}catch(e){}
+ try{TR=await get("trust");const T=TR,el=document.createElement("div");el.className="box";const rows=Object.entries(T.districts).map(([n,r])=>`<tr><td>${n}</td><td>${fmt(r.pop)}</td><td>${r.stations_known}</td><td>${r.light_pct_pop_cai_lt1}%</td><td>${r.car_pct_pop_cai_lt1}%</td><td>${r.pct_pop_decision_grade}%</td></tr>`).join("");
+ el.innerHTML=`<h3>Trust layer: how far to believe each part of the map</h3><p><b>${T.share_delhi_pop_decision_grade_pct}%</b> of Delhi residents live in <b>decision-grade</b> cells; everywhere else is <b>indicative</b> (hatched on the Map tab when you tick "Trust"), and the NCR extension is low confidence.</p><p><small>Decision-grade means: a known station within 6 km, at least 500 residents, and the verdict (CAI below 1 or not) does not change in any of 9 stress cases. ${T.test}. Reasons shown: ${T.reasons.join("; ")}.</small></p>
+ <h3 style="margin-top:12px">District drill-down (what-if scale, % of residents in under-served cells)</h3><table><tr><th>District</th><th>Residents</th><th>Known stations</th><th>2W/3W under-served</th><th>Cars under-served</th><th>Decision-grade</th></tr>${rows}</table>
+ <h3 style="margin-top:12px">Source-to-output trace</h3><table><tr><th>Output</th><th>Built from</th><th>Kind</th></tr>
+ <tr><td>Station map</td><td>OpenStreetMap (ODbL), OpenChargeMap (CC BY 4.0), NDMC official PDF; merged at 30 m</td><td>Real</td></tr>
+ <tr><td>Demand per cell</td><td>WorldPop 1 km (CC BY 4.0) × VAHAN EV stock × sessions per EV</td><td>Real + assumption (P-S-L, P-S-C, P-PI)</td></tr>
+ <tr><td>Under-served share (CAI)</td><td>Registry × E2SFCA reach × Erlang C queue; hidden stations scaled to the official 1,919</td><td>Real + assumption (P-CS2, what-if scale)</td></tr>
+ <tr><td>Grid headroom per site</td><td>Random draw, seed 7 (A-GRID-1)</td><td><b>Synthetic, flagged</b></td></tr>
+ <tr><td>2030 charge points</td><td>VAHAN monthly registrations → damped Holt forecast → queue sizing; CEA report as plausibility check</td><td>Real + forecast</td></tr>
+ <tr><td>Bus / goods depots</td><td>VAHAN counts × energy per vehicle (H-BUS-1, H-GDS-1)</td><td>Assumption (±50%)</td></tr>
+ <tr><td>New sites and allocation</td><td>Optimizer (HiGHS) on the above</td><td>Model output</td></tr></table>`;($("rqtop")||document.body).parentNode.appendChild(el)}catch(e){}
+
+ try{const NA=await get("national"),el=document.createElement("div");el.className="box";el.style.marginTop="14px";
+ const L=NA.completeness_ledger,T=NA.totals,A=NA.allocation;
+ let NP={};try{(await get("national_pop")).states.forEach(x=>NP[x.state]=x)}catch(e){}
+ const sr=NA.states.slice(0,14).map(r=>`<tr><td>${r.state}</td><td>${NP[r.state]?fmt(NP[r.state].population):"–"}</td><td>${NP[r.state]?fmt(NP[r.state].evs_per_100k):"–"}</td><td>${fmt(r.evs)}</td><td>${fmt(r.plugs_needed_today)}</td><td>${r.stations}</td><td>${r.points}</td><td>${r.fast_points}</td></tr>`).join("");
+ const ar=A.rows.slice(0,15).map(r=>`<tr><td>${r.state}</td><td>${fmt(r["A e-2W/3W"])}</td><td>${fmt(r["A e-4W fast"])}</td><td>${fmt(r["A e-bus"])}</td><td>${fmt(r["B e-2W/3W"])} / ${fmt(r["B e-4W fast"])}</td></tr>`).join("");
+ el.innerHTML=`<h3>India-wide layer: stations, states and the PM E-DRIVE budget</h3><p><b>${fmt(T.stations)}</b> stations from OpenChargeMap placed in <b>${T.districts_with_a_station}</b> of ${T.districts_total} districts and ${T.states_total} states/UTs. <b>Completeness check:</b> in Delhi this open dataset holds ${L.ocm_delhi_stations} stations vs about 1,919 official (${L.ocm_share_of_official_delhi_pct}%).</p><p><small>${L.reading}</small></p>
+ <table><tr><th>State (largest EV fleets)</th><th>Population (WorldPop)</th><th>EVs per 100,000 people</th><th>EVs (VAHAN)</th><th>Public plugs needed today</th><th>Stations in open data</th><th>Points</th><th>Fast points</th></tr>${sr}</table>
+ <h3 style="margin-top:14px">How to share the PM E-DRIVE charger budget across states</h3><p><small>${A.rule} Budget: ${Object.entries(A.budgets).map(([k,v])=>fmt(v)+" "+k).join(", ")}.</small></p>
+ <table><tr><th>State</th><th>e-2W/3W (Rule A)</th><th>e-4W fast (A)</th><th>e-bus (A)</th><th>Rule B: 2W/3W / 4W</th></tr>${ar}</table>
+ <canvas id="ncv" width="560" height="560" style="width:100%;max-width:560px;margin-top:10px"></canvas><p><small>Dots = OpenChargeMap stations (red = fast). Thin in most states because the open data is thin, not because the chargers are absent.</small></p>`;
+ $("alloc").appendChild(el);
+ const cv=el.querySelector("#ncv"),cx=cv.getContext("2d");cx.fillStyle="#0f1824";cx.fillRect(0,0,560,560);
+ for(const [la,lo,f] of NA.dots){const x=(lo-68)/(98-68)*560,y=(37.5-la)/(37.5-6)*560;cx.fillStyle=f?"#ff4d6d":"#35c9b3";cx.fillRect(x-1,y-1,3,3)}
+ }catch(e){}
+ try{const C2=await get("corridor_nh16"),el=document.createElement("div");el.className="box";el.style.marginTop="14px";
+ const q=Object.entries(C2.queue_per_stop).map(([k,v])=>`<tr><td>${k}</td><td>${fmt(v.ev_per_day)}</td><td>${v.erlangs_per_stop}</td><td><b>${v.plugs_per_stop}</b></td></tr>`).join("");
+ el.innerHTML=`<h3>Second highway: ${C2.corridor} (${fmt(C2.length_km)} km)</h3><p><b>${C2.known_fast_km.length}</b> fast-charging stops already in open data along the road; <b>${C2.new_site_km.length}</b> new stops would keep every gap at or under ${C2.rule_km} km. Longest gap: <b>${fmt(C2.max_gap_before_km)} km</b> in the open data → <b>${C2.max_gap_after_km} km</b> after.</p><table><tr><th>Traffic scenario</th><th>EVs per day on road</th><th>Peak Erlangs per stop</th><th>Plugs per stop (wait ≤15 min)</th></tr>${q}</table><p><small>${C2.limits}</small></p>`;$("plan").appendChild(el)}catch(e){}
+ try{const el=document.createElement("div");el.className="box";el.style.marginTop="14px";
+ el.innerHTML=`<h3>Run the optimizer now (live)</h3><small>Pick the vehicle type and a budget. The solver runs on the server and returns sites in seconds (target: under 60 s). Needs the API running.</small>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0"><select id="lvg"><option value="light">2W/3W slow plugs</option><option value="car">Cars fast plugs</option></select>
+ <select id="lvm"><option value="plugs">Budget in plugs</option><option value="crore">Budget in ₹ crore (trenching included)</option></select>
+ <select id="lvh"><option value="1">Grid: central headroom</option><option value="0.5">Grid: tight (headroom x0.5)</option></select>
+ <input id="lvb" type="number" value="300" min="1" style="width:90px"><button id="lvgo">Run optimizer</button><span id="lvst"></span></div><div id="lvout"></div><canvas id="lvcv" width="640" height="420" style="width:100%;max-width:640px;display:none"></canvas>`;
+ $("plan").appendChild(el);
+ el.querySelector("#lvm").onchange=e=>{el.querySelector("#lvb").value=e.target.value==="crore"?"3":"300"};
+ el.querySelector("#lvgo").onclick=async()=>{const g=el.querySelector("#lvg").value,m=el.querySelector("#lvm").value,b=+el.querySelector("#lvb").value,st=el.querySelector("#lvst");st.textContent=" solving…";const t0=performance.now();
+  try{const r=await fetch(`/api/optimize?group=${g}&${m==="crore"?"crore":"plugs"}=${b}&grid=${el.querySelector("#lvh").value}`);if(!r.ok)throw new Error((await r.json()).detail||r.status);const o=await r.json();
+   st.textContent=` done in ${((performance.now()-t0)/1000).toFixed(1)} s (solver ${o.seconds} s)`;
+   el.querySelector("#lvout").innerHTML=`<table><tr><th>Served today (what-if network)</th><th>After VANTAGE plan</th><th>Best simple rule</th><th>Plugs</th><th>Sites</th><th>Cost (assumed)</th></tr><tr><td>${(o.served_now*100).toFixed(1)}%</td><td><b>${(o.served_after*100).toFixed(1)}%</b></td><td>${(Math.max(o.rule_demand_proportional,o.rule_uncovered_greedy)*100).toFixed(1)}%</td><td>${o.plugs}</td><td>${o.sites_used}</td><td>₹${o.cost_crore} cr</td></tr></table><small>Transformer headroom: ${o.headroom}. ${o.note}</small>`;
+   const cv=el.querySelector("#lvcv"),cx=cv.getContext("2d");cv.style.display="block";cx.fillStyle="#0f1824";cx.fillRect(0,0,640,420);
+   for(const s of o.sites){const x=(s.lon-76.84)/(77.36-76.84)*640,y=(28.90-s.lat)/(28.90-28.40)*420;cx.fillStyle=g==="car"?"#ff4d6d":"#35c9b3";cx.globalAlpha=.8;cx.beginPath();cx.arc(x,y,3+Math.sqrt(s.plugs)*1.6,0,7);cx.fill()}cx.globalAlpha=1;
+  }catch(err){st.textContent=/Unexpected token|Failed to fetch/.test(err.message)?" the API is not running. Start it with uvicorn (see README).":" could not run: "+err.message}}
+ }catch(e){}
+ try{const NM=await get("network_mode"),el=document.createElement("div");el.className="box";el.style.marginTop="14px";
+ const r=NM.runs.map(x=>`<tr><td>${x.group==="light"?"2W/3W slow":"Cars fast"} (${x.plugs} plugs)</td><td>${(x.straight_line.served_now*100).toFixed(1)}% → <b>${(x.straight_line.served_after*100).toFixed(1)}%</b></td><td>${(x.road_network.served_now*100).toFixed(1)}% → <b>${(x.road_network.served_after*100).toFixed(1)}%</b></td><td>${(x.road_network.best_simple_rule*100).toFixed(1)}%</td></tr>`).join("");
+ el.innerHTML=`<h3>Real road distance vs straight line × 1.3</h3><small>${NM.note}</small><table><tr><th>Case</th><th>Straight line × 1.3: today → after plan</th><th>Real road network: today → after plan</th><th>Best simple rule (road)</th></tr>${r}</table>`;$("plan").appendChild(el)}catch(e){}
+ try{const ML=await get("forecast_ml"),FS=await get("forecast_states"),el=document.createElement("div");el.className="box";el.style.marginTop="14px";
+ const mr=Object.entries(ML.compare).map(([g,c])=>`<tr><td>${g}</td><td><b>${c.damped_holt_wape}</b></td><td>${c.ml_wape}</td><td>${c.logistic_wape}</td></tr>`).join("");
+ const sr=FS.states.slice(0,12).map(x=>`<tr><td>${x.state}</td><td>${fmt(Object.values(x.stock_now).reduce((a,b)=>a+b,0))}</td><td>${fmt(x.scenarios.base.total_2030)}</td><td>${fmt(x.scenarios.low.public_plugs_2030)}–${fmt(x.scenarios.high.public_plugs_2030)}</td><td>${x.path[0]}</td></tr>`).join("");
+ el.innerHTML=`<h3>Model check: damped Holt vs machine-learning vs logistic (12-month back-test, lower is better)</h3><small>Error = WAPE. ML engine: ${ML.engine}. ${ML.note}</small><table><tr><th>Class</th><th>Damped Holt (used)</th><th>Gradient boosting</th><th>Logistic S-curve</th></tr>${mr}</table>
+ <h3 style="margin-top:14px">States: EVs and public plugs needed by 2030</h3><small>${FS.note} Path A = own monthly history, B = assumed Delhi growth multiple.</small><table><tr><th>State</th><th>EVs now</th><th>EVs 2030 (base)</th><th>Public plugs 2030 (low–high)</th><th>Path</th></tr>${sr}</table>`;$("fc").appendChild(el)}catch(e){}
+ try{const CE=await get("census"),el=document.createElement("div");el.className="box";el.style.marginTop="14px";
+ const r=CE.states.slice(0,14).map(x=>`<tr><td>${x.state}</td><td>${fmt(x.population_2011)}</td><td>${x.worldpop_2020?fmt(x.worldpop_2020):"–"}</td><td>${x.growth_2011_to_2020||"–"}</td><td>${x.persons_per_household}</td><td>${x.urban_share_pct??"–"}%</td><td>${x.other_workers_share_pct??"–"}%</td></tr>`).join("");
+ el.innerHTML=`<h3>Census 2011 cross-check of our population grid</h3><small>${CE.note} A growth factor of roughly 1.10–1.20 from 2011 to 2020 is normal; values far outside that would mean a problem in the grid.</small><table><tr><th>State</th><th>Census 2011</th><th>WorldPop 2020</th><th>Growth ×</th><th>Persons per household</th><th>Urban share</th><th>Office/service workers</th></tr>${r}</table>`;$("alloc").appendChild(el)}catch(e){}
+ try{let VC=null,LC=null;try{VC=await get("viirs_check")}catch(e){}try{LC=await get("landcover_check")}catch(e){}
+ if(VC||LC){const el=document.createElement("div");el.className="box";el.style.marginTop="14px";
+ el.innerHTML=`<h3>Night lights and land cover (Delhi-NCR, 1 km squares)</h3>${VC?`<p><b>Night lights (VIIRS ${VC.file}):</b> light follows people (correlation ${VC.correlation_log_light_vs_log_pop}); ${VC.pop_in_dark_squares_pct}% of NCR residents live in squares with almost no measured light. Used as 30% of the commercial pull (assumption A-VIIRS-1, range 0–50%).</p>`:""}${LC?`<p><b>Land cover (ESA WorldCover 10 m):</b> on average ${(LC.mean_builtup_share*100).toFixed(1)}% of a square is built-up; ${LC.pop_in_lowbuiltup_pct}% of NCR residents live in squares with under 5% built-up land (parks, ridge, river, farmland edge): a quality check on the population grid.</p>`:""}`;$("meth").appendChild(el)}}catch(e){}
+ try{const CA=await get("costaware"),el=document.createElement("div");el.className="box";el.style.marginTop="14px";
+ let r="";for(const g in CA.groups){for(const B in CA.groups[g].budgets){const x=CA.groups[g].budgets[B];r+=`<tr><td>${g==="light"?"2W/3W slow":"Cars fast"}</td><td>${B} plugs</td><td>₹${x.spend_cr} cr</td><td>${(x.plug_count_plan.served*100).toFixed(1)}% (${x.plug_count_plan.sites} sites)</td><td><b>${(x.cost_aware_plan.served*100).toFixed(1)}%</b> (${x.cost_aware_plan.sites} sites, ${x.cost_aware_plan.plugs} plugs)</td></tr>`}}
+ el.innerHTML=`<h3>Plan by money, not by plug count (trenching inside the budget)</h3><small>Same rupee spend. Left: plan that counts plugs only, then priced. Right: plan that knows each site's cable and civil cost. Share of peak demand served.</small><table><tr><th>Type</th><th>Plug budget</th><th>Same spend</th><th>Plug-count plan</th><th>Cost-aware plan</th></tr>${r}</table><p><small>${CA.note}</small></p>`;$("plan").appendChild(el)}catch(e){}
+ try{const PL=await get("plan"),CO=await get("corridor"),el=document.createElement("div");el.className="box";el.style.marginTop="14px";
+ const pr=Object.entries(PL.plans).map(([k,v])=>`<tr><td>${k.replace("_"," +")} plugs</td><td>${v.hardware}</td><td>${v.sites}</td><td>${v.plugs}</td><td>₹${v.total_cr} cr <small>(${v.total_cr_range[0]}–${v.total_cr_range[1]})</small></td><td>${v.trenching_share_pct}%</td></tr>`).join("");
+ const q=Object.entries(CO.queue_per_stop).map(([k,v])=>`<tr><td>${k}</td><td>${fmt(v.ev_per_day)}</td><td>${v.erlangs_per_stop}</td><td>${v.plugs_per_stop}</td></tr>`).join("");
+ const W=900,sx=km=>20+km/CO.length_km*(W-40),dots=CO.known_fast_km.map(k=>`<circle cx="${sx(k)}" cy="40" r="5" fill="#9aa7b4"/>`).join("")+CO.new_site_km.map(k=>`<circle cx="${sx(k)}" cy="40" r="6" fill="#3a86ff" stroke="#fff"/>`).join("")+CO.waypoints.map(w=>`<text x="${sx(w.km)}" y="72" font-size="9" fill="#8fa1b3" text-anchor="middle">${w.name.split(" ")[0]}</text>`).join("");
+ el.innerHTML=`<h3>Cost of each plan (hardware type and trenching)</h3><table><tr><th>Plan</th><th>Hardware</th><th>Sites</th><th>Plugs</th><th>Total cost</th><th>Trenching share</th></tr>${pr}</table><p><small>Rupee figures are ASSUMPTIONS (C-COST-1 per plug, C-COST-2 trenching per site by type), shown ±40%, not quotes. Solver: median ${PL.solver.median_seconds} s, slowest ${PL.solver.max_seconds} s over ${PL.solver.runs} recorded runs (target ${PL.solver.target_seconds} s).</small></p>
+ <h3 style="margin-top:14px">Corridor: ${CO.corridor} (${CO.length_km} km, rule: a fast charger at least every ${CO.rule_km} km)</h3><svg viewBox="0 0 ${W} 85" style="width:100%"><line x1="20" y1="40" x2="${W-20}" y2="40" stroke="#4a5a6a" stroke-width="3"/>${dots}</svg><div><span class="sw" style="background:#9aa7b4"></span>known fast charger (our registry) <span class="sw" style="background:#3a86ff;margin-left:10px"></span>recommended new site (${CO.new_sites.length})</div>
+ <p>Longest gap: <b>${CO.max_gap_before_km} km</b> before → <b>${CO.max_gap_after_km} km</b> after the new sites.</p><table><tr><th>Traffic scenario</th><th>EVs per day on road</th><th>Peak Erlangs per stop</th><th>Plugs per stop (wait ≤15 min)</th></tr>${q}</table><p><small>${CO.limits}</small></p>`;$("plan").appendChild(el)}catch(e){}
+ try{const CU=await get("curve"),ST=await get("states"),el=document.createElement("div");el.className="box";el.style.marginTop="14px";
+ const cc=(g,col)=>{const pts=CU.groups[g].points,mxp=pts[pts.length-1].plugs,W=420,H=200,x=v=>40+v/mxp*(W-60),y=v=>H-25-v*(H-45);
+  const ln=k=>pts.map((q,i)=>(i?"L":"M")+x(q.plugs).toFixed(1)+" "+y(q[k]).toFixed(1)).join(" ");
+  return `<div><b>${CU.groups[g].label}</b><svg viewBox="0 0 ${W} ${H}" style="width:100%"><path d="${ln("b4_greedy")}" fill="none" stroke="#8fa1b3" stroke-width="2" stroke-dasharray="4 3"/><path d="${ln("vantage")}" fill="none" stroke="${col}" stroke-width="2.5"/>`+pts.map(q=>`<circle cx="${x(q.plugs)}" cy="${y(q.vantage)}" r="3" fill="${col}"/>`).join("")+[0,.5,1].map(t=>`<text x="4" y="${y(t)+3}" font-size="9" fill="#8fa1b3">${t*100}%</text>`).join("")+`<text x="40" y="${H-6}" font-size="9" fill="#8fa1b3">0</text><text x="${W-30}" y="${H-6}" font-size="9" fill="#8fa1b3">${mxp} plugs</text></svg></div>`};
+ const sr=ST.states.slice(0,12).map(r=>`<tr><td>${r.state}</td><td>${fmt(r.Total)}</td><td>${fmt(r["2W"]+r["3W"])}</td><td>${fmt(r.Car)}</td><td>${fmt(r.public_plugs_needed)}</td><td>${fmt(r.depot_plugs_needed)}</td></tr>`).join("");
+ const dr=ST.districts.map(d=>`<tr><td>${d.district}</td><td>${fmt(d.evs_assumed)}</td><td>${d.legacy_evs_per_point==null?"no known stations":d.legacy_evs_per_point}</td><td>${d.cai_light_median}</td><td>${d.cai_car_median}</td></tr>`).join("");
+ el.innerHTML=`<h3>Coverage vs budget (diminishing returns)</h3><div class="grid2">${cc("light","#3a86ff")}${cc("car","#06d6a0")}</div><div><span class="sw" style="background:#3a86ff"></span>VANTAGE <span class="sw" style="background:#8fa1b3;margin-left:10px"></span>best simple rule (B4). Share of peak demand served with wait ≤ 15 min. ${CU.note}</div>
+ <h3 style="margin-top:14px">National view: the charging job by state (top 12 of ${ST.states.length}; India ${fmt(ST.india_total_evs)} EVs)</h3><table><tr><th>State</th><th>EVs</th><th>2W+3W</th><th>Cars</th><th>Public plugs needed</th><th>Depot plugs</th></tr>${sr}</table>
+ <h3 style="margin-top:14px">Delhi districts: new index beside the old ratio</h3><table><tr><th>District</th><th>EVs (by population)</th><th>Old ratio: EVs per charge point</th><th>CAI 2W/3W median</th><th>CAI cars median</th></tr>${dr}</table><p><small>${ST.note}</small></p>`;$("plan").appendChild(el)}catch(e){}
+ try{const HM=await get("home"),FL=await get("fleet"),el=document.createElement("div");el.className="box";el.style.marginTop="14px";
+ const hr=g=>`<tr><td colspan=3><b>${HM.groups[g].label}</b> (assumed home access today: ${Math.round(HM.groups[g].baseline_home_access*100)}%)</td></tr>`+HM.groups[g].rows.map(r=>`<tr><td>${Math.round(r.home_access*100)}% can charge at home</td><td>${r.public_load_vs_baseline}× public load</td><td>${Math.round(r.peak_demand_served_today*1000)/10}% served today</td></tr>`).join("");
+ el.innerHTML=`<h3>Home charging: how much does it change the picture?</h3><table>${hr("light")}${hr("car")}</table><p><small>Home access and daily need are ASSUMED (A-HOME, A-NEED) and chosen so the old public-charging share is unchanged. Result: more home charging lowers the queue but barely changes <i>coverage</i>, because most of the gap is places with no charger in reach, not crowded chargers.</small></p>
+ <h3 style="margin-top:12px">Fleet-only chargers</h3><p>${FL.flagged.length} of ${FL.records} records flagged by name (${FL.pct_points_removed}% of plugs). ${FL.kind}.</p>`;($("meth")).appendChild(el)}catch(e){}
+ try{const DP=await get("depots"),el=document.createElement("div");el.className="box";el.style.marginTop="14px";
+ el.innerHTML=`<h3>Bus and goods depots: plugs by district</h3><table><tr><th>District</th><th>Share of residents</th><th>Depot plugs now</th><th>2030 base</th><th>2030 range</th></tr>`+DP.rows.map(r=>`<tr><td>${r.district}</td><td>${r.pop_share_pct}%</td><td>${fmt(r.depot_plugs_now)}</td><td>${fmt(r.depot_plugs_2030_base)}</td><td>${fmt(r.range_2030[0])}–${fmt(r.range_2030[1])}</td></tr>`).join("")+`</table><p><small>${DP.kind} ${DP.data_needed}</small></p>`;$("plan").appendChild(el)}catch(e){}
+ try{const PO=await get("poi"),el=document.createElement("div");el.className="box";el.style.marginTop="14px";const c=Object.entries(PO.places_used).map(([k,v])=>`${v} ${k}`).join(", ");
+ const r=g=>PO.groups[g].map(x=>`<tr><td>${g==="light"?"2W/3W":"Cars"}, places weight ${x.w}</td><td>${Math.round(x.peak_demand_served_today*1000)/10}% served today</td><td>${Math.round(x.demand_in_top5pct_cells*1000)/10}% of demand in the busiest 5% of cells</td></tr>`).join("");
+ el.innerHTML=`<h3>Demand follows people and places</h3><p>Places used (OpenStreetMap, ODbL): ${c}. Demand per cell = (1−w) × residents + w × places. The model uses w = 0.30, an ASSUMPTION (range 0–0.5).</p><table>${r("light")}${r("car")}</table>`;$("meth").appendChild(el)}catch(e){}
+ try{const H=await get("holdout"),g=H.groups,el=document.createElement("div");el.className="box";el.innerHTML=`<h3>Hold-out check of the adequacy index</h3><p>Hid ${H.hide_share*100}% of ${H.n_known_stations} known Delhi stations, ${H.splits} random splits. Hidden stations sat in under-served cells ${g.light.hidden_in_underserved_pct}% (light) and ${g.car.hidden_in_underserved_pct}% (car) of the time, against ${g.light.population_in_underserved_pct}% and ${g.car.population_in_underserved_pct}% for population: enrichment ${g.light.enrichment} and ${g.car.enrichment}.</p><p><small>${H.reading}</small></p>`;($("rqtop")||document.body).parentNode.appendChild(el)}catch(e){}
+ try{ME=await get("matcher_eval")}catch(e){}
+ try{SENS=await get("sensitivity")}catch(e){}
+ $("agrp").innerHTML=Object.entries(ALLOC.groups).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("");
+ $("rgrp").innerHTML=Object.entries(SCEN.groups).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join("");
+ const setB=()=>{$("rbud").max=SCEN.groups[GN()].budgets.length-1;$("rbud").value=1;};setB();$("rgrp").addEventListener("input",()=>{setB();updRun()});updRun();
+ overview();fit("ncr");
+ }catch(e){document.querySelector("main").insertAdjacentHTML("afterbegin",`<div class="box bad">Could not load data: ${e.message}. Run scripts/export_app_data.py first.</div>`)}})();
+</script></body></html>

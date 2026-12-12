@@ -1,0 +1,30 @@
+# Core numeric / data
+numpy
+pandas
+scipy            # includes the HiGHS solver used by scipy.optimize.milp / linprog
+scikit-learn
+xgboost
+matplotlib
+# Geospatial
+geopandas
+shapely>=2
+pyproj
+pyogrio
+h3>=4            # H3 hexagon grid (v4 API)
+osmnx
+networkx
+# Matching / optimisation
+rapidfuzz
+ortools
+# Backend + database
+fastapi
+uvicorn[standard]
+sqlalchemy>=2
+geoalchemy2
+psycopg[binary]
+pydantic
+python-dotenv
+requests
+# Dev
+pytest
+jupyterlab

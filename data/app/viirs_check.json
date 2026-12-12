@@ -1,0 +1,7 @@
+{
+ "squares": 11880,
+ "correlation_log_light_vs_log_pop": 0.8,
+ "pop_in_dark_squares_pct": 0.0,
+ "max_radiance": 195.3,
+ "file": "VNL_npp_2025_global_vcmslcfg_v2_c202604011200.average_masked.dat.tif"
+}

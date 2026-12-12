@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VANTAGE — Where to build</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#0e6a5b",
+            "tertiary-container": "#ae321a",
+            "secondary-fixed-dim": "#a9caee",
+            "outline-variant": "#bec9c5",
+            "on-primary-container": "#99e8d5",
+            "on-surface-variant": "#3f4946",
+            "on-background": "#131e18",
+            "inverse-surface": "#28332d",
+            "surface-container": "#e4f1e7",
+            "on-error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb4a4",
+            "on-secondary-fixed-variant": "#284968",
+            "surface-dim": "#d0ddd4",
+            "surface-container-lowest": "#ffffff",
+            "secondary": "#416181",
+            "surface-variant": "#d9e6dc",
+            "tertiary-fixed": "#ffdad3",
+            "on-primary": "#ffffff",
+            "primary": "#005145",
+            "primary-fixed": "#a2f2de",
+            "primary-container": "#0f6b5c",
+            "on-error": "#ffffff",
+            "on-tertiary-fixed": "#3e0500",
+            "on-secondary-container": "#40607f",
+            "on-secondary-fixed": "#001d33",
+            "outline": "#6f7976",
+            "on-tertiary": "#ffffff",
+            "background": "#f0fdf3",
+            "inverse-on-surface": "#e7f4ea",
+            "error-container": "#ffdad6",
+            "surface-container-high": "#dfebe2",
+            "secondary-fixed": "#cfe5ff",
+            "on-primary-fixed-variant": "#005144",
+            "on-secondary": "#ffffff",
+            "surface-bright": "#f0fdf3",
+            "on-primary-fixed": "#00201a",
+            "tertiary": "#8c1a04",
+            "on-tertiary-container": "#ffcec4",
+            "secondary-container": "#badaff",
+            "on-surface": "#131e18",
+            "surface-container-highest": "#d9e6dc",
+            "primary-fixed-dim": "#86d5c3",
+            "error": "#ba1a1a",
+            "inverse-primary": "#86d5c3",
+            "on-tertiary-fixed-variant": "#8b1903",
+            "surface": "#f0fdf3",
+            "surface-container-low": "#eaf7ed"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "title-md": [
+              "\"Source Sans 3\""
+            ],
+            "display-lg-mobile": [
+              "Newsreader"
+            ],
+            "body-sm": [
+              "\"Source Sans 3\""
+            ],
+            "headline-md": [
+              "Newsreader"
+            ],
+            "display-lg": [
+              "Newsreader"
+            ],
+            "headline-sm": [
+              "Newsreader"
+            ],
+            "label-lg": [
+              "\"Source Sans 3\""
+            ],
+            "label-md": [
+              "\"Source Sans 3\""
+            ],
+            "body-md": [
+              "\"Source Sans 3\""
+            ],
+            "label-sm": [
+              "\"Source Sans 3\""
+            ],
+            "headline-lg-mobile": [
+              "Newsreader"
+            ],
+            "headline-lg": [
+              "Newsreader"
+            ],
+            "body-lg": [
+              "\"Source Sans 3\""
+            ]
+          },
+          "fontSize": {
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "600"
+              }
+            ],
+            "display-lg-mobile": [
+              "30px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md": [
+              "24px",
+              {
+                "lineHeight": "30px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "display-lg": [
+              "40px",
+              {
+                "lineHeight": "46px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-sm": [
+              "20px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "600"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "18px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.03em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-md": [
+              "15px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg-mobile": [
+              "26px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "38px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-lg": [
+              "17px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased min-h-screen">
+<!-- Fixed Left Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-60 flex flex-col justify-between py-6 z-40 border-r border-outline-variant dark:border-outline bg-surface-container-low dark:bg-surface-container-high">
+<div>
+<!-- Brand Header -->
+<div class="px-5 pb-6 border-b border-outline-variant">
+<div class="text-headline-md font-headline-md font-semibold text-on-surface dark:text-inverse-on-surface tracking-tight">VANTAGE</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Delhi-NCR EV Charging</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="mt-5 flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span>Map</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+<span>Forecast 2030</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg border-l-4 border-primary dark:border-inverse-primary text-primary dark:text-inverse-primary font-bold pl-3 bg-surface-container transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">add_location_alt</span>
+<span>Where to build</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">pie_chart</span>
+<span>Allocation</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-4 hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span>Method &amp; trust</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="px-5 pt-4 border-t border-outline-variant flex flex-col gap-3">
+<div class="flex items-start gap-2.5 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] mt-0.5 shrink-0">info</span>
+<span>INDICATIVE · built on public data + stated assumptions</span>
+</div>
+<div class="flex items-center gap-2.5 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] shrink-0">groups</span>
+<span>Team TensorVolt · Techfest 2026-27</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-60 min-h-screen">
+<div class="max-w-[1200px] mx-auto px-8 pt-8 pb-12">
+<!-- Page Header -->
+<header class="mb-6">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Where to build</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1">Which sites to build first, how much it costs, and how sure we are.</p>
+</header>
+<!-- Sticky Secondary Tab Bar -->
+<div class="sticky top-0 z-30 bg-background border-b border-outline-variant mb-6">
+<nav aria-label="Where to build sections" class="flex items-center gap-6 overflow-x-auto"><button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Compare methods</button><button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Run the optimizer</button><button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Money</button><button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Where it matters</button><button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Home, fleet and depots</button><button class="py-3 border-b-2 border-primary text-primary font-label-lg text-label-lg font-bold whitespace-nowrap" type="button">Highways</button><button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-150" type="button">Road-distance check</button></nav>
+</div>
+<!-- 12-Column Bento Grid for Tab Content -->
+<div class="grid grid-cols-12 gap-6"><div class="col-span-12 flex items-center"><div aria-label="Highway selector" class="inline-flex items-center bg-surface-container-low border border-outline-variant rounded-lg p-1 gap-1" role="tablist"><button class="px-4 py-1.5 rounded text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-150" type="button">NH-48</button><button class="px-4 py-1.5 rounded text-label-lg font-label-lg bg-surface-container-lowest text-primary font-bold border border-outline-variant" type="button">NH-16</button></div></div><section class="col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl p-6"><div class="border-b border-outline-variant pb-4 mb-6"><h2 class="font-headline-sm text-headline-sm text-on-surface">Second highway: NH-16 Kolkata to Chennai (1,672 km)</h2></div><div class="flex flex-wrap items-center gap-6 mb-8 text-body-sm font-body-sm text-on-surface-variant"><div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-primary inline-block shrink-0"></span><span>31 fast-charging stops already in open data</span></div><div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full border-2 border-tertiary bg-surface-container-lowest inline-block shrink-0"></span><span>56 new stops that would keep every gap at or under 25 km</span></div></div><div class="pt-8 pb-4 overflow-x-auto"><div class="relative flex items-center justify-between min-w-[700px] px-2"><div class="absolute left-2 right-2 top-1/2 -translate-y-1/2 h-0.5 bg-outline-variant"></div><div class="relative z-10 flex flex-col items-center"><span class="w-3.5 h-3.5 rounded-full bg-primary border-2 border-surface-container-lowest"></span><span class="mt-2 text-label-sm font-label-sm text-on-surface-variant tabular-nums">0 km</span></div><span class="relative z-10 -mt-5 px-1.5 bg-surface-container-lowest text-label-sm font-label-sm text-on-surface-variant tabular-nums">24.8 km</span><div class="relative z-10 flex flex-col items-center"><span class="w-3.5 h-3.5 rounded-full border-2 border-tertiary bg-surface-container-lowest"></span></div><span class="relative z-10 -mt-5 px-1.5 bg-surface-container-lowest text-label-sm font-label-sm text-on-surface-variant tabular-nums">xx km</span><div class="relative z-10 flex flex-col items-center"><span class="w-3.5 h-3.5 rounded-full bg-primary border-2 border-surface-container-lowest"></span></div><span class="relative z-10 -mt-5 px-1.5 bg-surface-container-lowest text-label-sm font-label-sm text-on-surface-variant tabular-nums">24.8 km</span><div class="relative z-10 flex flex-col items-center"><div class="absolute -top-9 px-2 py-0.5 rounded bg-inverse-surface text-inverse-on-surface text-label-sm font-label-sm whitespace-nowrap tabular-nums">km 412</div><span class="w-4 h-4 rounded-full bg-primary ring-4 ring-primary-fixed border-2 border-surface-container-lowest"></span></div><span class="relative z-10 -mt-5 px-1.5 bg-surface-container-lowest text-label-sm font-label-sm text-on-surface-variant tabular-nums">xx km</span><div class="relative z-10 flex flex-col items-center"><span class="w-3.5 h-3.5 rounded-full border-2 border-tertiary bg-surface-container-lowest"></span></div><span class="relative z-10 -mt-5 px-1.5 bg-surface-container-lowest text-label-sm font-label-sm text-on-surface-variant tabular-nums">24.8 km</span><div class="relative z-10 flex flex-col items-center"><span class="w-3.5 h-3.5 rounded-full border-2 border-tertiary bg-surface-container-lowest"></span></div><span class="relative z-10 -mt-5 px-1.5 bg-surface-container-lowest text-label-sm font-label-sm text-on-surface-variant tabular-nums">xx km</span><div class="relative z-10 flex flex-col items-center"><span class="w-3.5 h-3.5 rounded-full bg-primary border-2 border-surface-container-lowest"></span></div><span class="relative z-10 -mt-5 px-1.5 bg-surface-container-lowest text-label-sm font-label-sm text-on-surface-variant tabular-nums">24.8 km</span><div class="relative z-10 flex flex-col items-center"><span class="w-3.5 h-3.5 rounded-full border-2 border-tertiary bg-surface-container-lowest"></span></div><span class="relative z-10 -mt-5 px-1.5 bg-surface-container-lowest text-label-sm font-label-sm text-on-surface-variant tabular-nums">xx km</span><div class="relative z-10 flex flex-col items-center"><span class="w-3.5 h-3.5 rounded-full bg-primary border-2 border-surface-container-lowest"></span><span class="mt-2 text-label-sm font-label-sm text-on-surface-variant tabular-nums">1,672 km</span></div></div></div><p class="font-body-md text-body-md text-on-surface-variant mt-4 pb-6 border-b border-outline-variant">Longest gap: <span class="font-semibold text-on-surface tabular-nums">840 km</span> in the open data → <span class="font-semibold text-primary tabular-nums">24.8 km</span> after.</p><div class="mt-6 space-y-4"><div class="flex flex-wrap items-center gap-3"><span class="font-label-md text-label-md text-on-surface-variant">Traffic scenario:</span><div class="inline-flex items-center bg-surface-container-low border border-outline-variant rounded-lg p-1 gap-1"><button class="px-3 py-1 rounded text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" type="button">Low 500 EVs/day</button><button class="px-3 py-1 rounded text-label-md font-label-md bg-surface-container-lowest text-primary font-bold border border-outline-variant" type="button">Base 2,000</button><button class="px-3 py-1 rounded text-label-md font-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" type="button">High 6,000</button></div></div><div class="bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 space-y-1.5 text-body-sm font-body-sm text-on-surface"><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-on-surface-variant">Peak Erlangs per stop:</span><span class="tabular-nums">0.94 / <strong class="font-bold text-primary">3.75</strong> / 11.25</span></div><div class="flex flex-wrap items-center justify-between gap-2"><span class="text-on-surface-variant">Plugs per stop (wait 15 minutes or less):</span><span class="tabular-nums">2 / <strong class="font-bold text-primary">5</strong> / 13</span></div></div></div><div class="mt-6 pt-4 border-t border-outline-variant flex flex-wrap items-center gap-2.5"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed border border-tertiary-fixed-dim text-on-tertiary-fixed-variant font-label-md text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Traffic assumed</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed border border-tertiary-fixed-dim text-on-tertiary-fixed-variant font-label-md text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Known stops are a lower bound (open data is incomplete), so new stops are an upper bound</span></div></section><footer class="col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl px-6 py-4 flex flex-wrap items-center gap-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed border border-tertiary-fixed-dim text-on-tertiary-fixed-variant font-label-md text-label-md"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Assumed</span><p class="font-body-sm text-body-sm text-on-surface-variant">Indicative decision support. Transformer headroom is synthetic (assumption A-GRID-1).</p></footer></div>
+</div>
+</main>
+<script>
+    // Toggle switch in Card 2
+    const gapToggle = document.getElementById('gap-toggle');
+    const gapKnob = document.getElementById('gap-toggle-knob');
+    const cells = document.querySelectorAll('.sensitivity-cell');
+    let showGap = false;
+
+    gapToggle.addEventListener('click', () => {
+      showGap = !showGap;
+      gapToggle.setAttribute('aria-checked', String(showGap));
+      if (showGap) {
+        gapToggle.classList.remove('bg-surface-container-low');
+        gapToggle.classList.add('bg-primary-container');
+        gapKnob.classList.remove('translate-x-0.5', 'bg-on-surface-variant');
+        gapKnob.classList.add('translate-x-4', 'bg-on-primary');
+      } else {
+        gapToggle.classList.add('bg-surface-container-low');
+        gapToggle.classList.remove('bg-primary-container');
+        gapKnob.classList.add('translate-x-0.5', 'bg-on-surface-variant');
+        gapKnob.classList.remove('translate-x-4', 'bg-on-primary');
+      }
+      cells.forEach(cell => {
+        cell.textContent = showGap ? cell.dataset.gap : cell.dataset.default;
+      });
+    });
+
+    // Segmented controls in Card 3 & Card 4
+    function setupSegmentedControl(selector) {
+      const buttons = document.querySelectorAll(selector);
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => {
+            b.classList.remove('bg-surface-container-lowest', 'text-primary', 'border', 'border-outline-variant');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-surface-container-lowest', 'text-primary', 'border', 'border-outline-variant');
+          btn.classList.remove('text-on-surface-variant');
+        });
+      });
+    }
+    setupSegmentedControl('.seg-btn-3');
+    setupSegmentedControl('.seg-btn-4');
+
+    // Draggable vertical marker on Card 4
+    const marker = document.getElementById('chart-marker');
+    const svg = marker.closest('svg');
+    let isDragging = false;
+
+    marker.addEventListener('mousedown', () => { isDragging = true; });
+    window.addEventListener('mouseup', () => { isDragging = false; });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const rect = svg.getBoundingClientRect();
+      let x = ((e.clientX - rect.left) / rect.width) * 600;
+      x = Math.max(20, Math.min(580, x));
+      marker.setAttribute('transform', `translate(${x}, 0)`);
+    });
+  </script>
+</body></html>

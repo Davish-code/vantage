@@ -1,0 +1,111 @@
+{
+ "note": "Same rupee spend, two ways to plan. Hardware: BRPL Consumer Information Booklet 2023 (measured; light = optimistic, car = extrapolated from 15 kW). Site/trenching: ASSUMED.",
+ "groups": {
+  "light": {
+   "budgets": {
+    "100": {
+     "spend_cr": 0.61,
+     "plug_count_plan": {
+      "served": 0.478,
+      "sites": 14,
+      "plugs": 100,
+      "cost_cr": 0.61
+     },
+     "cost_aware_plan": {
+      "served": 0.504,
+      "sites": 17,
+      "plugs": 136,
+      "cost_cr": 0.59
+     },
+     "seconds": 17.0
+    },
+    "300": {
+     "spend_cr": 2.13,
+     "plug_count_plan": {
+      "served": 0.66,
+      "sites": 57,
+      "plugs": 300,
+      "cost_cr": 2.13
+     },
+     "cost_aware_plan": {
+      "served": 0.745,
+      "sites": 56,
+      "plugs": 445,
+      "cost_cr": 2.12
+     },
+     "seconds": 25.2
+    },
+    "600": {
+     "spend_cr": 4.87,
+     "plug_count_plan": {
+      "served": 0.851,
+      "sites": 138,
+      "plugs": 600,
+      "cost_cr": 4.87
+     },
+     "cost_aware_plan": {
+      "served": 0.864,
+      "sites": 128,
+      "plugs": 888,
+      "cost_cr": 4.86
+     },
+     "seconds": 68.9
+    }
+   },
+   "served_no_new": 0.376
+  },
+  "car": {
+   "budgets": {
+    "30": {
+     "spend_cr": 3.42,
+     "plug_count_plan": {
+      "served": 0.631,
+      "sites": 7,
+      "plugs": 30,
+      "cost_cr": 3.42
+     },
+     "cost_aware_plan": {
+      "served": 0.632,
+      "sites": 7,
+      "plugs": 30,
+      "cost_cr": 3.39
+     },
+     "seconds": 10.7
+    },
+    "90": {
+     "spend_cr": 10.28,
+     "plug_count_plan": {
+      "served": 0.756,
+      "sites": 23,
+      "plugs": 90,
+      "cost_cr": 10.28
+     },
+     "cost_aware_plan": {
+      "served": 0.757,
+      "sites": 23,
+      "plugs": 90,
+      "cost_cr": 10.22
+     },
+     "seconds": 20.6
+    },
+    "180": {
+     "spend_cr": 20.82,
+     "plug_count_plan": {
+      "served": 0.881,
+      "sites": 59,
+      "plugs": 180,
+      "cost_cr": 20.82
+     },
+     "cost_aware_plan": {
+      "served": 0.883,
+      "sites": 56,
+      "plugs": 181,
+      "cost_cr": 20.82
+     },
+     "seconds": 30.4
+    }
+   },
+   "served_no_new": 0.562
+  }
+ }
+}

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VANTAGE — Delhi-NCR EV Charging · Method &amp; trust</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error-container": "#93000a",
+            "surface-variant": "#d9e6dc",
+            "surface-bright": "#f0fdf3",
+            "surface-container-high": "#dfebe2",
+            "on-tertiary-fixed": "#3e0500",
+            "secondary": "#416181",
+            "primary-container": "#0f6b5c",
+            "surface-tint": "#0e6a5b",
+            "outline": "#6f7976",
+            "secondary-fixed-dim": "#a9caee",
+            "error": "#ba1a1a",
+            "on-surface-variant": "#3f4946",
+            "surface": "#f0fdf3",
+            "primary-fixed": "#a2f2de",
+            "on-tertiary": "#ffffff",
+            "primary-fixed-dim": "#86d5c3",
+            "on-tertiary-container": "#ffcec4",
+            "tertiary-fixed-dim": "#ffb4a4",
+            "on-primary": "#ffffff",
+            "secondary-fixed": "#cfe5ff",
+            "surface-dim": "#d0ddd4",
+            "on-primary-fixed": "#00201a",
+            "on-tertiary-fixed-variant": "#8b1903",
+            "primary": "#005145",
+            "inverse-surface": "#28332d",
+            "secondary-container": "#badaff",
+            "on-surface": "#131e18",
+            "surface-container-low": "#eaf7ed",
+            "on-secondary-fixed-variant": "#284968",
+            "on-error": "#ffffff",
+            "outline-variant": "#bec9c5",
+            "on-primary-fixed-variant": "#005144",
+            "on-secondary-container": "#40607f",
+            "error-container": "#ffdad6",
+            "inverse-primary": "#86d5c3",
+            "tertiary-fixed": "#ffdad3",
+            "background": "#f0fdf3",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#d9e6dc",
+            "on-primary-container": "#99e8d5",
+            "inverse-on-surface": "#e7f4ea",
+            "surface-container": "#e4f1e7",
+            "tertiary-container": "#ae321a",
+            "tertiary": "#8c1a04",
+            "on-secondary-fixed": "#001d33",
+            "on-background": "#131e18"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["\"Source Sans 3\""],
+            "headline-sm": ["Newsreader"],
+            "headline-lg-mobile": ["Newsreader"],
+            "display-lg-mobile": ["Newsreader"],
+            "headline-md": ["Newsreader"],
+            "display-lg": ["Newsreader"],
+            "title-md": ["\"Source Sans 3\""],
+            "label-md": ["\"Source Sans 3\""],
+            "label-lg": ["\"Source Sans 3\""],
+            "body-lg": ["\"Source Sans 3\""],
+            "label-sm": ["\"Source Sans 3\""],
+            "headline-lg": ["Newsreader"],
+            "body-md": ["\"Source Sans 3\""]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "display-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "display-lg": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-lg": ["17px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Left Fixed Sidebar (SideNavBar) -->
+<aside class="fixed left-0 top-0 h-screen w-60 flex flex-col justify-between py-6 z-40 border-r border-outline-variant bg-surface-container-low">
+<div>
+<!-- Brand Header -->
+<div class="px-5 pb-6 border-b border-outline-variant">
+<div class="flex items-center gap-2.5">
+<div aria-label="VANTAGE Delhi-NCR EV Infrastructure Logo" class="w-7 h-7 rounded bg-primary flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<div>
+<div class="text-headline-md font-headline-md font-semibold text-on-surface tracking-tight leading-none">VANTAGE</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant mt-1">Delhi-NCR EV Charging</div>
+</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="mt-5 flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span>Map</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+<span>Forecast 2030</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">add_location_alt</span>
+<span>Where to build</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">pie_chart</span>
+<span>Allocation</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 pr-4 text-label-lg font-label-lg border-l-4 border-primary text-primary font-bold pl-3 bg-surface-container transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span>Method &amp; trust</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="px-4 pt-4 border-t border-outline-variant flex flex-col gap-3">
+<div class="flex items-start gap-2 px-2.5 py-2 rounded-lg bg-tertiary-fixed border border-tertiary-fixed-dim text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[16px] mt-0.5 shrink-0">info</span>
+<span class="text-label-sm font-label-sm leading-snug">INDICATIVE · built on public data + stated assumptions</span>
+</div>
+<div class="flex items-center gap-2 px-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] shrink-0">groups</span>
+<span class="text-body-sm font-body-sm">Team TensorVolt · Techfest 2026-27</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<div class="ml-60 min-h-screen flex flex-col">
+<main class="flex-1 max-w-[1360px] w-full mx-auto px-8 pt-8 pb-12">
+<!-- Page Header -->
+<header class="pb-5">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Method &amp; trust</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-1.5">
+          How the numbers are made, and exactly where they should not be trusted.
+        </p>
+</header>
+<!-- Sticky Underlined Secondary Tab Bar -->
+<div class="sticky top-0 z-30 bg-surface border-b border-outline-variant mb-8 -mx-8 px-8">
+<nav aria-label="Method &amp; trust sections" class="flex items-center gap-8"><button class="py-3.5 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" type="button">How it works and limits</button><button class="py-3.5 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" type="button">Data and checks</button><button class="py-3.5 border-b-2 border-primary text-primary font-bold font-label-lg text-label-lg" type="button">Assumptions and sensitivity</button></nav>
+</div>
+<!-- SECTION 1: How VANTAGE works -->
+<div class="flex flex-col gap-8 mb-10"><section aria-labelledby="card-assumptions" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6"><div class="mb-4 pb-3 border-b border-outline-variant"><h2 class="font-headline-sm text-headline-sm text-on-surface" id="card-assumptions">Assumptions, ranges and how much they matter</h2><p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Every number is either from the Round 1 report, from a measurement, or an assumption with a range. Where we differ from the report we say so (DEV-). Transformer headroom is synthetic.</p></div><div class="flex flex-wrap items-center gap-2 mb-5"><button class="px-3 py-1 rounded-full text-label-md font-label-md bg-primary text-on-primary" type="button">All</button><button class="px-3 py-1 rounded-full text-label-md font-label-md bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface" type="button">Assumed</button><button class="px-3 py-1 rounded-full text-label-md font-label-md bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface" type="button">Measured</button><button class="px-3 py-1 rounded-full text-label-md font-label-md bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface" type="button">Synthetic</button></div><div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="border-b border-outline-variant text-label-sm font-label-sm text-on-surface-variant uppercase"><th class="py-2.5 pr-4">ID</th><th class="py-2.5 pr-4">Assumption</th><th class="py-2.5 pr-4">Value</th><th class="py-2.5 pr-4">Low-High range</th><th class="py-2.5 pr-4">Source</th><th class="py-2.5">How much it matters</th></tr></thead><tbody class="divide-y divide-outline-variant text-body-sm font-body-sm"><tr class="hover:bg-surface-container-low"><td class="py-3 pr-4 font-semibold text-on-surface tabular-nums whitespace-nowrap">A-VIIRS-1</td><td class="py-3 pr-4 text-on-surface">Weight of night lights in the commercial pull</td><td class="py-3 pr-4 font-semibold text-on-surface tabular-nums whitespace-nowrap">30%</td><td class="py-3 pr-4 whitespace-nowrap"><div class="flex items-center gap-2"><span class="tabular-nums text-on-surface-variant">0-50%</span><div class="w-16 h-1.5 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-primary" style="width: 60%"></div></div></div></td><td class="py-3 pr-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant border border-tertiary-fixed-dim">Assumed</span></td><td class="py-3 whitespace-nowrap"><div aria-label="2 of 3" class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span></div></td></tr><tr class="hover:bg-surface-container-low"><td class="py-3 pr-4 font-semibold text-on-surface tabular-nums whitespace-nowrap">A-GRID-1</td><td class="py-3 pr-4 text-on-surface">Transformer headroom per site</td><td class="py-3 pr-4 font-semibold text-on-surface tabular-nums whitespace-nowrap">150 kW</td><td class="py-3 pr-4 whitespace-nowrap"><div class="flex items-center gap-2"><span class="tabular-nums text-on-surface-variant">75-225 kW</span><div class="w-16 h-1.5 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-primary" style="width: 50%"></div></div></div></td><td class="py-3 pr-4 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant border border-tertiary-fixed-dim">Synthetic</span></td><td class="py-3 whitespace-nowrap"><div aria-label="3 of 3" class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-primary"></span></div></td></tr><tr class="hover:bg-surface-container-low"><td class="py-3 pr-4 text-on-surface-variant tabular-nums">xx</td><td class="py-3 pr-4 text-on-surface-variant">xx</td><td class="py-3 pr-4 text-on-surface-variant tabular-nums">xx</td><td class="py-3 pr-4"><div class="flex items-center gap-2"><span class="tabular-nums text-on-surface-variant">xx</span><div class="w-16 h-1.5 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-primary w-1/2"></div></div></div></td><td class="py-3 pr-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant">xx</span></td><td class="py-3"><div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span></div></td></tr><tr class="hover:bg-surface-container-low"><td class="py-3 pr-4 text-on-surface-variant tabular-nums">xx</td><td class="py-3 pr-4 text-on-surface-variant">xx</td><td class="py-3 pr-4 text-on-surface-variant tabular-nums">xx</td><td class="py-3 pr-4"><div class="flex items-center gap-2"><span class="tabular-nums text-on-surface-variant">xx</span><div class="w-16 h-1.5 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-primary w-1/2"></div></div></div></td><td class="py-3 pr-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant">xx</span></td><td class="py-3"><div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span></div></td></tr><tr class="hover:bg-surface-container-low"><td class="py-3 pr-4 text-on-surface-variant tabular-nums">xx</td><td class="py-3 pr-4 text-on-surface-variant">xx</td><td class="py-3 pr-4 text-on-surface-variant tabular-nums">xx</td><td class="py-3 pr-4"><div class="flex items-center gap-2"><span class="tabular-nums text-on-surface-variant">xx</span><div class="w-16 h-1.5 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-primary w-1/2"></div></div></div></td><td class="py-3 pr-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant">xx</span></td><td class="py-3"><div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span></div></td></tr><tr class="hover:bg-surface-container-low"><td class="py-3 pr-4 text-on-surface-variant tabular-nums">xx</td><td class="py-3 pr-4 text-on-surface-variant">xx</td><td class="py-3 pr-4 text-on-surface-variant tabular-nums">xx</td><td class="py-3 pr-4"><div class="flex items-center gap-2"><span class="tabular-nums text-on-surface-variant">xx</span><div class="w-16 h-1.5 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-primary w-1/2"></div></div></div></td><td class="py-3 pr-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant">xx</span></td><td class="py-3"><div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span></div></td></tr><tr class="hover:bg-surface-container-low"><td class="py-3 pr-4 text-on-surface-variant tabular-nums">xx</td><td class="py-3 pr-4 text-on-surface-variant">xx</td><td class="py-3 pr-4 text-on-surface-variant tabular-nums">xx</td><td class="py-3 pr-4"><div class="flex items-center gap-2"><span class="tabular-nums text-on-surface-variant">xx</span><div class="w-16 h-1.5 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-primary w-1/2"></div></div></div></td><td class="py-3 pr-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant">xx</span></td><td class="py-3"><div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span></div></td></tr><tr class="hover:bg-surface-container-low"><td class="py-3 pr-4 text-on-surface-variant tabular-nums">xx</td><td class="py-3 pr-4 text-on-surface-variant">xx</td><td class="py-3 pr-4 text-on-surface-variant tabular-nums">xx</td><td class="py-3 pr-4"><div class="flex items-center gap-2"><span class="tabular-nums text-on-surface-variant">xx</span><div class="w-16 h-1.5 bg-surface-container-highest rounded-full overflow-hidden"><div class="h-full bg-primary w-1/2"></div></div></div></td><td class="py-3 pr-4"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant border border-outline-variant">xx</span></td><td class="py-3"><div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span></div></td></tr></tbody></table></div></section><section aria-labelledby="card-sensitivity" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-3 border-b border-outline-variant"><h2 class="font-headline-sm text-headline-sm text-on-surface" id="card-sensitivity">Sensitivity: change one assumption at a time</h2><div class="inline-flex rounded-lg bg-surface-container-high p-1 border border-outline-variant self-start sm:self-auto"><button class="px-3 py-1 rounded text-label-md font-label-md bg-primary text-on-primary" type="button">2W/3W</button><button class="px-3 py-1 rounded text-label-md font-label-md text-on-surface-variant hover:text-on-surface" type="button">Cars</button></div></div><div class="bg-surface-container-low border border-outline-variant rounded-lg p-5 mb-4"><div class="text-label-sm font-label-sm text-on-surface-variant uppercase mb-4">Effect on VANTAGE share of demand served</div><div class="flex flex-col gap-3"><div class="flex items-center gap-4"><span class="w-28 text-body-sm font-body-sm text-on-surface shrink-0">Assumption 1</span><div class="flex-1 flex items-center h-5 relative"><div class="w-1/2 flex justify-end pr-0.5"><div class="h-3.5 bg-tertiary-fixed-dim rounded-l" style="width: 45%"></div></div><div class="w-0.5 h-5 bg-outline shrink-0"></div><div class="w-1/2 flex justify-start pl-0.5"><div class="h-3.5 bg-primary rounded-r" style="width: 55%"></div></div></div></div><div class="flex items-center gap-4"><span class="w-28 text-body-sm font-body-sm text-on-surface shrink-0">Assumption 2</span><div class="flex-1 flex items-center h-5 relative"><div class="w-1/2 flex justify-end pr-0.5"><div class="h-3.5 bg-tertiary-fixed-dim rounded-l" style="width: 35%"></div></div><div class="w-0.5 h-5 bg-outline shrink-0"></div><div class="w-1/2 flex justify-start pl-0.5"><div class="h-3.5 bg-primary rounded-r" style="width: 40%"></div></div></div></div><div class="flex items-center gap-4"><span class="w-28 text-body-sm font-body-sm text-on-surface shrink-0">Assumption 3</span><div class="flex-1 flex items-center h-5 relative"><div class="w-1/2 flex justify-end pr-0.5"><div class="h-3.5 bg-tertiary-fixed-dim rounded-l" style="width: 28%"></div></div><div class="w-0.5 h-5 bg-outline shrink-0"></div><div class="w-1/2 flex justify-start pl-0.5"><div class="h-3.5 bg-primary rounded-r" style="width: 30%"></div></div></div></div><div class="flex items-center gap-4"><span class="w-28 text-body-sm font-body-sm text-on-surface shrink-0">Assumption 4</span><div class="flex-1 flex items-center h-5 relative"><div class="w-1/2 flex justify-end pr-0.5"><div class="h-3.5 bg-tertiary-fixed-dim rounded-l" style="width: 20%"></div></div><div class="w-0.5 h-5 bg-outline shrink-0"></div><div class="w-1/2 flex justify-start pl-0.5"><div class="h-3.5 bg-primary rounded-r" style="width: 22%"></div></div></div></div><div class="flex items-center gap-4"><span class="w-28 text-body-sm font-body-sm text-on-surface shrink-0">Assumption 5</span><div class="flex-1 flex items-center h-5 relative"><div class="w-1/2 flex justify-end pr-0.5"><div class="h-3.5 bg-tertiary-fixed-dim rounded-l" style="width: 14%"></div></div><div class="w-0.5 h-5 bg-outline shrink-0"></div><div class="w-1/2 flex justify-start pl-0.5"><div class="h-3.5 bg-primary rounded-r" style="width: 16%"></div></div></div></div><div class="flex items-center gap-4"><span class="w-28 text-body-sm font-body-sm text-on-surface shrink-0">Assumption 6</span><div class="flex-1 flex items-center h-5 relative"><div class="w-1/2 flex justify-end pr-0.5"><div class="h-3.5 bg-tertiary-fixed-dim rounded-l" style="width: 8%"></div></div><div class="w-0.5 h-5 bg-outline shrink-0"></div><div class="w-1/2 flex justify-start pl-0.5"><div class="h-3.5 bg-primary rounded-r" style="width: 10%"></div></div></div></div></div></div><p class="font-body-md text-body-md text-on-surface-variant">If the grid is tight (headroom halved), the car plan loses about 5 points; the 2W/3W plan is unchanged.</p></section><section aria-labelledby="card-cea" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6"><div class="mb-5 pb-3 border-b border-outline-variant"><h2 class="font-headline-sm text-headline-sm text-on-surface" id="card-cea">Plausibility check against CEA (measured Delhi public-charging electricity, June 2026)</h2></div><div class="bg-surface-container-low border border-outline-variant rounded-lg p-5"><div class="flex items-end justify-center gap-12 h-40"><div class="flex flex-col items-center justify-end h-full gap-2 w-28"><span class="text-label-md font-label-md text-on-surface tabular-nums">xx</span><div class="w-full bg-primary rounded-t h-2/3"></div><span class="text-body-sm font-body-sm text-on-surface-variant text-center">Model estimate</span></div><div class="flex flex-col items-center justify-end h-full gap-2 w-28"><span class="text-label-md font-label-md text-on-surface tabular-nums">xx</span><div class="w-full bg-secondary rounded-t h-3/4"></div><span class="text-body-sm font-body-sm text-on-surface-variant text-center">CEA measured</span></div></div></div></section><section aria-labelledby="card-dev" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-6"><div class="mb-4 pb-3 border-b border-outline-variant"><h2 class="font-headline-sm text-headline-sm text-on-surface" id="card-dev">Where we differ from the Round 1 report (DEV-)</h2></div><ul class="divide-y divide-outline-variant text-body-sm font-body-sm"><li class="py-3 flex items-baseline gap-4"><span class="font-semibold text-on-surface tabular-nums w-16 shrink-0">DEV-1</span><span class="text-on-surface-variant">xx</span></li><li class="py-3 flex items-baseline gap-4"><span class="font-semibold text-on-surface tabular-nums w-16 shrink-0">DEV-2</span><span class="text-on-surface-variant">xx</span></li><li class="py-3 flex items-baseline gap-4"><span class="font-semibold text-on-surface tabular-nums w-16 shrink-0">DEV-3</span><span class="text-on-surface-variant">xx</span></li><li class="py-3 flex items-baseline gap-4"><span class="font-semibold text-on-surface tabular-nums w-16 shrink-0">DEV-4</span><span class="text-on-surface-variant">xx</span></li><li class="py-3 flex items-baseline gap-4"><span class="font-semibold text-on-surface tabular-nums w-16 shrink-0">DEV-5</span><span class="text-on-surface-variant">xx</span></li></ul></section></div>
+<!-- SECTION 2: Honest limits (please read) -->
+<!-- Footer Note -->
+<footer class="pt-5 border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<p>Indicative decision support · built on public data and stated assumptions. Only decision-grade cells should drive capital siting.</p>
+<p class="shrink-0">VANTAGE · Delhi-NCR</p>
+</footer>
+</main>
+</div>
+<!-- Right-hand Inspection Drawer -->
+<script>
+    const drawer = document.getElementById('inspection-drawer');
+    const drawerTitle = document.getElementById('drawer-title');
+    const drawerBody = document.getElementById('drawer-body');
+    const drawerKicker = document.getElementById('drawer-kicker');
+
+    function openDrawer(title, body, kicker) {
+      drawerTitle.textContent = title;
+      drawerBody.textContent = body;
+      drawerKicker.textContent = kicker || 'Stage Inspection';
+      drawer.classList.remove('translate-x-full');
+    }
+
+    function closeDrawer() {
+      drawer.classList.add('translate-x-full');
+    }
+  </script>
+</body></html>

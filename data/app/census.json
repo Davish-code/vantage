@@ -1,0 +1,462 @@
+{
+ "source": "Census of India 2011 (Primary Census Abstract; Houselisting H-1) vs WorldPop 2020",
+ "states": [
+  {
+   "state": "Uttar Pradesh",
+   "population_2011": 199812341,
+   "households_2011": 33448035,
+   "persons_per_household": 5.97,
+   "urban_share_pct": 22.3,
+   "work_participation_pct": 32.9,
+   "other_workers_share_pct": 25.7,
+   "shop_office_houses_per_1000": 10.1,
+   "worldpop_2020": 235844383,
+   "growth_2011_to_2020": 1.18
+  },
+  {
+   "state": "Maharashtra",
+   "population_2011": 112374333,
+   "households_2011": 24421519,
+   "persons_per_household": 4.6,
+   "urban_share_pct": 45.2,
+   "work_participation_pct": 44.0,
+   "other_workers_share_pct": 40.9,
+   "shop_office_houses_per_1000": 17.4,
+   "worldpop_2020": 129085501,
+   "growth_2011_to_2020": 1.15
+  },
+  {
+   "state": "Bihar",
+   "population_2011": 104099452,
+   "households_2011": 18913565,
+   "persons_per_household": 5.5,
+   "urban_share_pct": 11.3,
+   "work_participation_pct": 33.4,
+   "other_workers_share_pct": 16.2,
+   "shop_office_houses_per_1000": 7.4,
+   "worldpop_2020": 128269515,
+   "growth_2011_to_2020": 1.23
+  },
+  {
+   "state": "West Bengal",
+   "population_2011": 91276115,
+   "households_2011": 20380315,
+   "persons_per_household": 4.48,
+   "urban_share_pct": 31.9,
+   "work_participation_pct": 38.1,
+   "other_workers_share_pct": 40.6,
+   "shop_office_houses_per_1000": 18.4,
+   "worldpop_2020": 101756144,
+   "growth_2011_to_2020": 1.11
+  },
+  {
+   "state": "Andhra Pradesh",
+   "population_2011": 84580777,
+   "households_2011": 21022588,
+   "persons_per_household": 4.02,
+   "urban_share_pct": 33.4,
+   "work_participation_pct": 46.6,
+   "other_workers_share_pct": 31.9,
+   "shop_office_houses_per_1000": 9.4,
+   "worldpop_2020": 93587001,
+   "growth_2011_to_2020": 1.11
+  },
+  {
+   "state": "Madhya Pradesh",
+   "population_2011": 72626809,
+   "households_2011": 15093256,
+   "persons_per_household": 4.81,
+   "urban_share_pct": 27.6,
+   "work_participation_pct": 43.5,
+   "other_workers_share_pct": 22.8,
+   "shop_office_houses_per_1000": 8.3,
+   "worldpop_2020": 85757770,
+   "growth_2011_to_2020": 1.18
+  },
+  {
+   "state": "Tamil Nadu",
+   "population_2011": 72147030,
+   "households_2011": 18524982,
+   "persons_per_household": 3.89,
+   "urban_share_pct": 48.4,
+   "work_participation_pct": 45.6,
+   "other_workers_share_pct": 47.8,
+   "shop_office_houses_per_1000": 15.3,
+   "worldpop_2020": 82654440,
+   "growth_2011_to_2020": 1.15
+  },
+  {
+   "state": "Rajasthan",
+   "population_2011": 68548437,
+   "households_2011": 12711146,
+   "persons_per_household": 5.39,
+   "urban_share_pct": 24.9,
+   "work_participation_pct": 43.6,
+   "other_workers_share_pct": 28.5,
+   "shop_office_houses_per_1000": 16.4,
+   "worldpop_2020": 81990984,
+   "growth_2011_to_2020": 1.2
+  },
+  {
+   "state": "Karnataka",
+   "population_2011": 61095297,
+   "households_2011": 13357027,
+   "persons_per_household": 4.57,
+   "urban_share_pct": 38.7,
+   "work_participation_pct": 45.6,
+   "other_workers_share_pct": 41.4,
+   "shop_office_houses_per_1000": 16.4,
+   "worldpop_2020": 70330426,
+   "growth_2011_to_2020": 1.15
+  },
+  {
+   "state": "Gujarat",
+   "population_2011": 60439692,
+   "households_2011": 12248428,
+   "persons_per_household": 4.93,
+   "urban_share_pct": 42.6,
+   "work_participation_pct": 41.0,
+   "other_workers_share_pct": 43.9,
+   "shop_office_houses_per_1000": 20.7,
+   "worldpop_2020": 70944256,
+   "growth_2011_to_2020": 1.17
+  },
+  {
+   "state": "Odisha",
+   "population_2011": 41974218,
+   "households_2011": 9637820,
+   "persons_per_household": 4.36,
+   "urban_share_pct": 16.7,
+   "work_participation_pct": 41.8,
+   "other_workers_share_pct": 26.0,
+   "shop_office_houses_per_1000": 14.7,
+   "worldpop_2020": 47545967,
+   "growth_2011_to_2020": 1.13
+  },
+  {
+   "state": "Kerala",
+   "population_2011": 33406061,
+   "households_2011": 7853754,
+   "persons_per_household": 4.25,
+   "urban_share_pct": 47.7,
+   "work_participation_pct": 34.8,
+   "other_workers_share_pct": 66.0,
+   "shop_office_houses_per_1000": 28.9,
+   "worldpop_2020": 34788848,
+   "growth_2011_to_2020": 1.04
+  },
+  {
+   "state": "Jharkhand",
+   "population_2011": 32988134,
+   "households_2011": 6254781,
+   "persons_per_household": 5.27,
+   "urban_share_pct": 24.0,
+   "work_participation_pct": 39.7,
+   "other_workers_share_pct": 25.4,
+   "shop_office_houses_per_1000": 9.2,
+   "worldpop_2020": 39915426,
+   "growth_2011_to_2020": 1.21
+  },
+  {
+   "state": "Assam",
+   "population_2011": 31205576,
+   "households_2011": 6406471,
+   "persons_per_household": 4.87,
+   "urban_share_pct": 14.1,
+   "work_participation_pct": 38.4,
+   "other_workers_share_pct": 36.8,
+   "shop_office_houses_per_1000": 16.9,
+   "worldpop_2020": 35782088,
+   "growth_2011_to_2020": 1.15
+  },
+  {
+   "state": "Punjab",
+   "population_2011": 27743338,
+   "households_2011": 5513071,
+   "persons_per_household": 5.03,
+   "urban_share_pct": 37.5,
+   "work_participation_pct": 35.7,
+   "other_workers_share_pct": 52.3,
+   "shop_office_houses_per_1000": 27.2,
+   "worldpop_2020": 31750681,
+   "growth_2011_to_2020": 1.14
+  },
+  {
+   "state": "Chhattisgarh",
+   "population_2011": 25545198,
+   "households_2011": 5650724,
+   "persons_per_household": 4.52,
+   "urban_share_pct": 23.2,
+   "work_participation_pct": 47.7,
+   "other_workers_share_pct": 21.0,
+   "shop_office_houses_per_1000": null,
+   "worldpop_2020": 30080917,
+   "growth_2011_to_2020": 1.18
+  },
+  {
+   "state": "Haryana",
+   "population_2011": 25351462,
+   "households_2011": 4857524,
+   "persons_per_household": 5.22,
+   "urban_share_pct": 34.9,
+   "work_participation_pct": 35.2,
+   "other_workers_share_pct": 44.4,
+   "shop_office_houses_per_1000": 21.5,
+   "worldpop_2020": 29922974,
+   "growth_2011_to_2020": 1.18
+  },
+  {
+   "state": "Delhi",
+   "population_2011": 16787941,
+   "households_2011": 3435999,
+   "persons_per_household": 4.89,
+   "urban_share_pct": 97.5,
+   "work_participation_pct": 33.3,
+   "other_workers_share_pct": 90.9,
+   "shop_office_houses_per_1000": 22.5,
+   "worldpop_2020": 20524043,
+   "growth_2011_to_2020": 1.22
+  },
+  {
+   "state": "Jammu & Kashmir",
+   "population_2011": 12541302,
+   "households_2011": 2119718,
+   "persons_per_household": 5.92,
+   "urban_share_pct": 27.4,
+   "work_participation_pct": 34.5,
+   "other_workers_share_pct": 42.6,
+   "shop_office_houses_per_1000": 27.0,
+   "worldpop_2020": 15135380,
+   "growth_2011_to_2020": 1.21
+  },
+  {
+   "state": "Uttarakhand",
+   "population_2011": 10086292,
+   "households_2011": 2056975,
+   "persons_per_household": 4.9,
+   "urban_share_pct": 30.2,
+   "work_participation_pct": 38.4,
+   "other_workers_share_pct": 38.8,
+   "shop_office_houses_per_1000": 23.1,
+   "worldpop_2020": 12131446,
+   "growth_2011_to_2020": 1.2
+  },
+  {
+   "state": "Himachal Pradesh",
+   "population_2011": 6864602,
+   "households_2011": 1483280,
+   "persons_per_household": 4.63,
+   "urban_share_pct": 10.0,
+   "work_participation_pct": 51.9,
+   "other_workers_share_pct": 29.3,
+   "shop_office_houses_per_1000": 28.2,
+   "worldpop_2020": 7662062,
+   "growth_2011_to_2020": 1.12
+  },
+  {
+   "state": "Tripura",
+   "population_2011": 3673917,
+   "households_2011": 855556,
+   "persons_per_household": 4.29,
+   "urban_share_pct": 26.2,
+   "work_participation_pct": 40.0,
+   "other_workers_share_pct": 41.5,
+   "shop_office_houses_per_1000": 23.4,
+   "worldpop_2020": 4180512,
+   "growth_2011_to_2020": 1.14
+  },
+  {
+   "state": "Meghalaya",
+   "population_2011": 2966889,
+   "households_2011": 548059,
+   "persons_per_household": 5.41,
+   "urban_share_pct": 20.1,
+   "work_participation_pct": 40.0,
+   "other_workers_share_pct": 32.4,
+   "shop_office_houses_per_1000": 14.2,
+   "worldpop_2020": 3783753,
+   "growth_2011_to_2020": 1.28
+  },
+  {
+   "state": "Manipur",
+   "population_2011": 2855794,
+   "households_2011": 557859,
+   "persons_per_household": 5.12,
+   "urban_share_pct": 29.2,
+   "work_participation_pct": 45.7,
+   "other_workers_share_pct": 31.9,
+   "shop_office_houses_per_1000": 6.4,
+   "worldpop_2020": 3588801,
+   "growth_2011_to_2020": 1.26
+  },
+  {
+   "state": "Nagaland",
+   "population_2011": 1978502,
+   "households_2011": 396002,
+   "persons_per_household": 5.0,
+   "urban_share_pct": 28.9,
+   "work_participation_pct": 49.2,
+   "other_workers_share_pct": 29.6,
+   "shop_office_houses_per_1000": 12.6,
+   "worldpop_2020": 2067101,
+   "growth_2011_to_2020": 1.04
+  },
+  {
+   "state": "Goa",
+   "population_2011": 1458545,
+   "households_2011": 343611,
+   "persons_per_household": 4.24,
+   "urban_share_pct": 62.2,
+   "work_participation_pct": 39.6,
+   "other_workers_share_pct": 74.6,
+   "shop_office_houses_per_1000": 30.8,
+   "worldpop_2020": 1553090,
+   "growth_2011_to_2020": 1.06
+  },
+  {
+   "state": "Arunachal Pradesh",
+   "population_2011": 1383727,
+   "households_2011": 270577,
+   "persons_per_household": 5.11,
+   "urban_share_pct": 22.9,
+   "work_participation_pct": 42.5,
+   "other_workers_share_pct": 35.0,
+   "shop_office_houses_per_1000": 14.1,
+   "worldpop_2020": 1756310,
+   "growth_2011_to_2020": 1.27
+  },
+  {
+   "state": "Puducherry",
+   "population_2011": 1247953,
+   "households_2011": 302450,
+   "persons_per_household": 4.13,
+   "urban_share_pct": 68.3,
+   "work_participation_pct": 35.7,
+   "other_workers_share_pct": 74.6,
+   "shop_office_houses_per_1000": 21.4,
+   "worldpop_2020": 1509138,
+   "growth_2011_to_2020": 1.21
+  },
+  {
+   "state": "Mizoram",
+   "population_2011": 1097206,
+   "households_2011": 222853,
+   "persons_per_household": 4.92,
+   "urban_share_pct": 52.1,
+   "work_participation_pct": 44.4,
+   "other_workers_share_pct": 37.1,
+   "shop_office_houses_per_1000": 11.0,
+   "worldpop_2020": 1351599,
+   "growth_2011_to_2020": 1.23
+  },
+  {
+   "state": "Chandigarh",
+   "population_2011": 1055450,
+   "households_2011": 241173,
+   "persons_per_household": 4.38,
+   "urban_share_pct": 97.3,
+   "work_participation_pct": 38.3,
+   "other_workers_share_pct": 93.6,
+   "shop_office_houses_per_1000": 23.0,
+   "worldpop_2020": 733241,
+   "growth_2011_to_2020": 0.69
+  },
+  {
+   "state": "Sikkim",
+   "population_2011": 610577,
+   "households_2011": 129006,
+   "persons_per_household": 4.73,
+   "urban_share_pct": 25.2,
+   "work_participation_pct": 50.5,
+   "other_workers_share_pct": 43.2,
+   "shop_office_houses_per_1000": 13.7,
+   "worldpop_2020": 648111,
+   "growth_2011_to_2020": 1.06
+  },
+  {
+   "state": "Dadra And Nagar Haveli And Daman And Diu",
+   "population_2011": 586956,
+   "households_2011": 137414,
+   "persons_per_household": 4.27,
+   "urban_share_pct": null,
+   "work_participation_pct": null,
+   "other_workers_share_pct": null,
+   "shop_office_houses_per_1000": null,
+   "worldpop_2020": 780729,
+   "growth_2011_to_2020": 1.33
+  },
+  {
+   "state": "Andaman & Nicobar Islands",
+   "population_2011": 380581,
+   "households_2011": 94551,
+   "persons_per_household": 4.03,
+   "urban_share_pct": 37.7,
+   "work_participation_pct": 40.1,
+   "other_workers_share_pct": 71.4,
+   "shop_office_houses_per_1000": 26.2,
+   "worldpop_2020": null,
+   "growth_2011_to_2020": null
+  },
+  {
+   "state": "Lakshadweep",
+   "population_2011": 64473,
+   "households_2011": 11574,
+   "persons_per_household": 5.57,
+   "urban_share_pct": 78.1,
+   "work_participation_pct": 29.1,
+   "other_workers_share_pct": 57.1,
+   "shop_office_houses_per_1000": 22.1,
+   "worldpop_2020": 67112,
+   "growth_2011_to_2020": 1.04
+  }
+ ],
+ "delhi_districts_2011": [
+  {
+   "district": "North West",
+   "population_2011": 3656539,
+   "households_2011": 736253
+  },
+  {
+   "district": "North",
+   "population_2011": 887978,
+   "households_2011": 180044
+  },
+  {
+   "district": "North East",
+   "population_2011": 2241624,
+   "households_2011": 406125
+  },
+  {
+   "district": "East",
+   "population_2011": 1709346,
+   "households_2011": 358937
+  },
+  {
+   "district": "New Delhi",
+   "population_2011": 142004,
+   "households_2011": 33208
+  },
+  {
+   "district": "Central",
+   "population_2011": 582320,
+   "households_2011": 119639
+  },
+  {
+   "district": "West",
+   "population_2011": 2543243,
+   "households_2011": 533221
+  },
+  {
+   "district": "South West",
+   "population_2011": 2292958,
+   "households_2011": 494439
+  },
+  {
+   "district": "South",
+   "population_2011": 2731929,
+   "households_2011": 574133
+  }
+ ],
+ "note": "2011 boundaries: Telangana is inside Andhra Pradesh and Ladakh inside Jammu & Kashmir, so those are merged on the WorldPop side. Census says nothing about vehicles or apartments.",
+ "india_2011": 1210854977
+}

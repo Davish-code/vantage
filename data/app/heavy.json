@@ -1,0 +1,294 @@
+{
+ "assumptions": {
+  "Bus": {
+   "name": "Bus",
+   "kwh_per_day": 200.0,
+   "plug_kw": 60.0,
+   "window_h": 8.0,
+   "assumption_id": "H-BUS-1"
+  },
+  "Goods": {
+   "name": "Goods",
+   "kwh_per_day": 60.0,
+   "plug_kw": 30.0,
+   "window_h": 12.0,
+   "assumption_id": "H-GDS-1"
+  },
+  "charger_efficiency": 0.9,
+  "H-EFF-1": "charger efficiency 0.90",
+  "range": "per-vehicle energy x0.5 / x1.0 / x1.5",
+  "peak": "average power over the window, no staggering credit (conservative)"
+ },
+ "calibration": {
+  "stock_june_2026": {
+   "Bus": 5057.0,
+   "Goods": 2781.0
+  },
+  "model_mwh_per_day": 1178,
+  "cea_mwh_per_day": 1287,
+  "ratio_model_over_cea": 0.92,
+  "bus_only_share_of_cea": 0.79,
+  "note": "Plausibility check, not a calibration: per-vehicle energies are assumptions (H-BUS-1, H-GDS-1). CEA may include utilities that did not report."
+ },
+ "need": {
+  "low": {
+   "2027": {
+    "vehicles": {
+     "Bus": 7709,
+     "Goods": 8192
+    },
+    "low50": {
+     "mwh_per_day": 1017,
+     "peak_mw": 130,
+     "plugs": 2544
+    },
+    "central": {
+     "mwh_per_day": 2033,
+     "peak_mw": 260,
+     "plugs": 5087
+    },
+    "high150": {
+     "mwh_per_day": 3050,
+     "peak_mw": 389,
+     "plugs": 7630
+    }
+   },
+   "2028": {
+    "vehicles": {
+     "Bus": 9660,
+     "Goods": 11468
+    },
+    "low50": {
+     "mwh_per_day": 1310,
+     "peak_mw": 166,
+     "plugs": 3299
+    },
+    "central": {
+     "mwh_per_day": 2620,
+     "peak_mw": 332,
+     "plugs": 6597
+    },
+    "high150": {
+     "mwh_per_day": 3930,
+     "peak_mw": 498,
+     "plugs": 9895
+    }
+   },
+   "2029": {
+    "vehicles": {
+     "Bus": 11664,
+     "Goods": 14744
+    },
+    "low50": {
+     "mwh_per_day": 1609,
+     "peak_mw": 203,
+     "plugs": 4066
+    },
+    "central": {
+     "mwh_per_day": 3217,
+     "peak_mw": 406,
+     "plugs": 8131
+    },
+    "high150": {
+     "mwh_per_day": 4826,
+     "peak_mw": 609,
+     "plugs": 12196
+    }
+   },
+   "2030": {
+    "vehicles": {
+     "Bus": 13712,
+     "Goods": 18020
+    },
+    "low50": {
+     "mwh_per_day": 1912,
+     "peak_mw": 240,
+     "plugs": 4844
+    },
+    "central": {
+     "mwh_per_day": 3824,
+     "peak_mw": 481,
+     "plugs": 9687
+    },
+    "high150": {
+     "mwh_per_day": 5735,
+     "peak_mw": 722,
+     "plugs": 14529
+    }
+   }
+  },
+  "base": {
+   "2027": {
+    "vehicles": {
+     "Bus": 7751,
+     "Goods": 8927
+    },
+    "low50": {
+     "mwh_per_day": 1043,
+     "peak_mw": 132,
+     "plugs": 2622
+    },
+    "central": {
+     "mwh_per_day": 2086,
+     "peak_mw": 265,
+     "plugs": 5243
+    },
+    "high150": {
+     "mwh_per_day": 3129,
+     "peak_mw": 397,
+     "plugs": 7863
+    }
+   },
+   "2028": {
+    "vehicles": {
+     "Bus": 9810,
+     "Goods": 12833
+    },
+    "low50": {
+     "mwh_per_day": 1366,
+     "peak_mw": 172,
+     "plugs": 3460
+    },
+    "central": {
+     "mwh_per_day": 2732,
+     "peak_mw": 344,
+     "plugs": 6919
+    },
+    "high150": {
+     "mwh_per_day": 4098,
+     "peak_mw": 516,
+     "plugs": 10378
+    }
+   },
+   "2029": {
+    "vehicles": {
+     "Bus": 11979,
+     "Goods": 16739
+    },
+    "low50": {
+     "mwh_per_day": 1700,
+     "peak_mw": 213,
+     "plugs": 4323
+    },
+    "central": {
+     "mwh_per_day": 3400,
+     "peak_mw": 426,
+     "plugs": 8646
+    },
+    "high150": {
+     "mwh_per_day": 5100,
+     "peak_mw": 639,
+     "plugs": 12969
+    }
+   },
+   "2030": {
+    "vehicles": {
+     "Bus": 14233,
+     "Goods": 20645
+    },
+    "low50": {
+     "mwh_per_day": 2043,
+     "peak_mw": 255,
+     "plugs": 5207
+    },
+    "central": {
+     "mwh_per_day": 4085,
+     "peak_mw": 510,
+     "plugs": 10414
+    },
+    "high150": {
+     "mwh_per_day": 6128,
+     "peak_mw": 765,
+     "plugs": 15620
+    }
+   }
+  },
+  "high": {
+   "2027": {
+    "vehicles": {
+     "Bus": 8307,
+     "Goods": 10066
+    },
+    "low50": {
+     "mwh_per_day": 1133,
+     "peak_mw": 143,
+     "plugs": 2856
+    },
+    "central": {
+     "mwh_per_day": 2265,
+     "peak_mw": 287,
+     "plugs": 5711
+    },
+    "high150": {
+     "mwh_per_day": 3398,
+     "peak_mw": 430,
+     "plugs": 8566
+    }
+   },
+   "2028": {
+    "vehicles": {
+     "Bus": 10881,
+     "Goods": 14949
+    },
+    "low50": {
+     "mwh_per_day": 1537,
+     "peak_mw": 193,
+     "plugs": 3904
+    },
+    "central": {
+     "mwh_per_day": 3073,
+     "peak_mw": 385,
+     "plugs": 7807
+    },
+    "high150": {
+     "mwh_per_day": 4610,
+     "peak_mw": 578,
+     "plugs": 11710
+    }
+   },
+   "2029": {
+    "vehicles": {
+     "Bus": 13592,
+     "Goods": 19831
+    },
+    "low50": {
+     "mwh_per_day": 1954,
+     "peak_mw": 244,
+     "plugs": 4984
+    },
+    "central": {
+     "mwh_per_day": 3908,
+     "peak_mw": 488,
+     "plugs": 9966
+    },
+    "high150": {
+     "mwh_per_day": 5862,
+     "peak_mw": 732,
+     "plugs": 14948
+    }
+   },
+   "2030": {
+    "vehicles": {
+     "Bus": 16409,
+     "Goods": 24714
+    },
+    "low50": {
+     "mwh_per_day": 2382,
+     "peak_mw": 297,
+     "plugs": 6088
+    },
+    "central": {
+     "mwh_per_day": 4765,
+     "peak_mw": 593,
+     "plugs": 12174
+    },
+    "high150": {
+     "mwh_per_day": 7147,
+     "peak_mw": 890,
+     "plugs": 18261
+    }
+   }
+  }
+ },
+ "data_gap": "Depot locations are not in our data, so heavy-duty is sized for Delhi as a whole, not placed on the map. Needs DTC/DEVI depot list or OSM depot tags."
+}

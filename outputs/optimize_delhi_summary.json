@@ -1,0 +1,91 @@
+{
+  "setup": {
+    "existing_scale": 12.67,
+    "candidate_sites": 646,
+    "candidate_type": "real OSM sites (metro/mall/fuel/parking)",
+    "existing_stations": 170,
+    "transformer_headroom": {
+      "is_synthetic": true,
+      "generator": "truncated_normal",
+      "assumption_id": "A-GRID-1",
+      "seed": 7,
+      "stress": 1.0,
+      "mu": 150.0,
+      "sigma": 50.0,
+      "minimum": 20.0
+    },
+    "note": "INDICATIVE. Load parameters are assumptions (same as run_queue.py)."
+  },
+  "groups": {
+    "light": {
+      "max_plugs_per_new_site": 8,
+      "total_peak_load_erlangs": 852.1,
+      "existing_capacity_erlangs": 2010.3,
+      "served_share_no_new_plugs": 0.376,
+      "budgets": {
+        "100": {
+          "VANTAGE_milp": 0.478,
+          "B2_demand_proportional": 0.439,
+          "B3_uncovered_greedy": 0.461,
+          "sites_used": 14,
+          "plugs_used": 100,
+          "solver": "Optimization terminated successfully. (HiGHS Status 7: Optim",
+          "seconds": 12.3
+        },
+        "300": {
+          "VANTAGE_milp": 0.66,
+          "B2_demand_proportional": 0.475,
+          "B3_uncovered_greedy": 0.544,
+          "sites_used": 57,
+          "plugs_used": 300,
+          "solver": "Optimization terminated successfully. (HiGHS Status 7: Optim",
+          "seconds": 11.2
+        },
+        "600": {
+          "VANTAGE_milp": 0.851,
+          "B2_demand_proportional": 0.512,
+          "B3_uncovered_greedy": 0.569,
+          "sites_used": 138,
+          "plugs_used": 600,
+          "solver": "Optimization terminated successfully. (HiGHS Status 7: Optim",
+          "seconds": 24.5
+        }
+      }
+    },
+    "car": {
+      "max_plugs_per_new_site": 7,
+      "total_peak_load_erlangs": 339.8,
+      "existing_capacity_erlangs": 1444.2,
+      "served_share_no_new_plugs": 0.562,
+      "budgets": {
+        "30": {
+          "VANTAGE_milp": 0.631,
+          "B2_demand_proportional": 0.601,
+          "B3_uncovered_greedy": 0.603,
+          "sites_used": 7,
+          "plugs_used": 30,
+          "solver": "Optimization terminated successfully. (HiGHS Status 7: Optim",
+          "seconds": 5.3
+        },
+        "90": {
+          "VANTAGE_milp": 0.756,
+          "B2_demand_proportional": 0.643,
+          "B3_uncovered_greedy": 0.626,
+          "sites_used": 23,
+          "plugs_used": 90,
+          "solver": "Optimization terminated successfully. (HiGHS Status 7: Optim",
+          "seconds": 11.4
+        },
+        "180": {
+          "VANTAGE_milp": 0.881,
+          "B2_demand_proportional": 0.678,
+          "B3_uncovered_greedy": 0.626,
+          "sites_used": 59,
+          "plugs_used": 180,
+          "solver": "Optimization terminated successfully. (HiGHS Status 7: Optim",
+          "seconds": 16.4
+        }
+      }
+    }
+  }
+}

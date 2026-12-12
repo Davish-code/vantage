@@ -1,0 +1,9 @@
+{
+ "pairs": 997,
+ "median": 1.259,
+ "p10": 1.147,
+ "p90": 1.476,
+ "assumed_before": 1.3,
+ "source": "drivable road graph from OpenStreetMap (ODbL); pairs 1-12 km apart straight-line (>0.8 km)",
+ "use": "set CIRCUITY in src/vantage/params.py to the median; the reach distances change slightly"
+}

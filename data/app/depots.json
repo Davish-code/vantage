@@ -1,0 +1,138 @@
+{
+ "rows": [
+  {
+   "district": "Outer North Delhi",
+   "pop_share_pct": 11.0,
+   "depot_plugs_now": 370,
+   "depot_plugs_2030_base": 1145,
+   "range_2030": [
+    1065,
+    1339
+   ]
+  },
+  {
+   "district": "North Delhi",
+   "pop_share_pct": 7.1,
+   "depot_plugs_now": 241,
+   "depot_plugs_2030_base": 744,
+   "range_2030": [
+    692,
+    869
+   ]
+  },
+  {
+   "district": "North East Delhi",
+   "pop_share_pct": 12.9,
+   "depot_plugs_now": 434,
+   "depot_plugs_2030_base": 1341,
+   "range_2030": [
+    1247,
+    1568
+   ]
+  },
+  {
+   "district": "North West Delhi",
+   "pop_share_pct": 6.0,
+   "depot_plugs_now": 204,
+   "depot_plugs_2030_base": 630,
+   "range_2030": [
+    586,
+    736
+   ]
+  },
+  {
+   "district": "Central North Delhi",
+   "pop_share_pct": 6.2,
+   "depot_plugs_now": 209,
+   "depot_plugs_2030_base": 646,
+   "range_2030": [
+    601,
+    755
+   ]
+  },
+  {
+   "district": "Old Delhi",
+   "pop_share_pct": 3.0,
+   "depot_plugs_now": 100,
+   "depot_plugs_2030_base": 310,
+   "range_2030": [
+    288,
+    362
+   ]
+  },
+  {
+   "district": "South West Delhi",
+   "pop_share_pct": 9.5,
+   "depot_plugs_now": 321,
+   "depot_plugs_2030_base": 993,
+   "range_2030": [
+    924,
+    1161
+   ]
+  },
+  {
+   "district": "West Delhi",
+   "pop_share_pct": 8.6,
+   "depot_plugs_now": 289,
+   "depot_plugs_2030_base": 893,
+   "range_2030": [
+    831,
+    1044
+   ]
+  },
+  {
+   "district": "Central Delhi",
+   "pop_share_pct": 4.3,
+   "depot_plugs_now": 146,
+   "depot_plugs_2030_base": 452,
+   "range_2030": [
+    420,
+    528
+   ]
+  },
+  {
+   "district": "East Delhi",
+   "pop_share_pct": 9.8,
+   "depot_plugs_now": 330,
+   "depot_plugs_2030_base": 1021,
+   "range_2030": [
+    949,
+    1193
+   ]
+  },
+  {
+   "district": "South East Delhi",
+   "pop_share_pct": 8.7,
+   "depot_plugs_now": 293,
+   "depot_plugs_2030_base": 906,
+   "range_2030": [
+    843,
+    1060
+   ]
+  },
+  {
+   "district": "New Delhi",
+   "pop_share_pct": 3.0,
+   "depot_plugs_now": 100,
+   "depot_plugs_2030_base": 308,
+   "range_2030": [
+    286,
+    360
+   ]
+  },
+  {
+   "district": "South Delhi",
+   "pop_share_pct": 9.9,
+   "depot_plugs_now": 332,
+   "depot_plugs_2030_base": 1026,
+   "range_2030": [
+    955,
+    1200
+   ]
+  }
+ ],
+ "total_now": 3369,
+ "total_2030_base": 10414,
+ "kind": "ASSUMED split by population (H-DIST-1); no depot addresses held. Per-vehicle energy is also assumed (H-BUS-1, H-GDS-1, +-50%).",
+ "data_needed": "DTC/DIMTS depot list and logistics hubs would replace the split."
+}

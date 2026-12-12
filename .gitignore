@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+node_modules/
+web/dist/
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+.ipynb_checkpoints/
+*.pbf

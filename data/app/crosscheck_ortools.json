@@ -1,0 +1,17 @@
+{
+ "group": "light",
+ "plugs_budget": 100,
+ "highs": {
+  "served_share": 0.4969,
+  "plugs": 100,
+  "seconds": 15.9
+ },
+ "ortools_scip": {
+  "served_share": 0.4965,
+  "plugs": 100,
+  "seconds": 8.3,
+  "status": 0
+ },
+ "difference_points": 0.04,
+ "reading": "Both are judged by the same evaluator. A difference of about 1 point or less means the choice of solver does not matter."
+}

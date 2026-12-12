@@ -1,0 +1,14 @@
+{
+  "before_all_unknown_50_50": {
+    "light_pct_no_charger_in_reach": 50.8,
+    "car_pct_no_fast_in_reach": 26.2,
+    "light_pts_per_1000EV": 0.36,
+    "fast_pts_per_1000EV": 2.05
+  },
+  "after_classified": {
+    "light_pct_no_charger_in_reach": 50.8,
+    "car_pct_no_fast_in_reach": 26.2,
+    "light_pts_per_1000EV": 0.37,
+    "fast_pts_per_1000EV": 2.02
+  }
+}

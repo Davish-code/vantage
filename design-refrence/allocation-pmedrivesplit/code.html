@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VANTAGE — Allocation | Delhi-NCR EV Charging</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#99e8d5",
+            "on-secondary-fixed": "#001d33",
+            "primary": "#005145",
+            "surface-container": "#e4f1e7",
+            "surface-bright": "#f0fdf3",
+            "on-tertiary-fixed-variant": "#8b1903",
+            "surface": "#f0fdf3",
+            "on-secondary-fixed-variant": "#284968",
+            "inverse-surface": "#28332d",
+            "on-surface": "#131e18",
+            "inverse-primary": "#86d5c3",
+            "on-primary-fixed-variant": "#005144",
+            "surface-variant": "#d9e6dc",
+            "primary-fixed": "#a2f2de",
+            "background": "#f0fdf3",
+            "primary-container": "#0f6b5c",
+            "on-primary-fixed": "#00201a",
+            "surface-dim": "#d0ddd4",
+            "on-tertiary-fixed": "#3e0500",
+            "tertiary-fixed": "#ffdad3",
+            "secondary-fixed-dim": "#a9caee",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#ffcec4",
+            "error": "#ba1a1a",
+            "surface-tint": "#0e6a5b",
+            "inverse-on-surface": "#e7f4ea",
+            "tertiary-container": "#ae321a",
+            "surface-container-low": "#eaf7ed",
+            "secondary": "#416181",
+            "outline-variant": "#bec9c5",
+            "secondary-container": "#badaff",
+            "on-error": "#ffffff",
+            "on-background": "#131e18",
+            "on-secondary-container": "#40607f",
+            "secondary-fixed": "#cfe5ff",
+            "on-primary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#d9e6dc",
+            "primary-fixed-dim": "#86d5c3",
+            "surface-container-high": "#dfebe2",
+            "tertiary-fixed-dim": "#ffb4a4",
+            "on-tertiary": "#ffffff",
+            "tertiary": "#8c1a04",
+            "on-surface-variant": "#3f4946",
+            "outline": "#6f7976",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "margin": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["\"Source Sans 3\""],
+            "headline-lg-mobile": ["Newsreader"],
+            "headline-lg": ["Newsreader"],
+            "body-lg": ["\"Source Sans 3\""],
+            "headline-md": ["Newsreader"],
+            "body-md": ["\"Source Sans 3\""],
+            "label-lg": ["\"Source Sans 3\""],
+            "label-sm": ["\"Source Sans 3\""],
+            "title-md": ["\"Source Sans 3\""],
+            "headline-sm": ["Newsreader"],
+            "label-md": ["\"Source Sans 3\""],
+            "display-lg": ["Newsreader"],
+            "display-lg-mobile": ["Newsreader"]
+          },
+          "fontSize": {
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "body-lg": ["17px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "26px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "display-lg": ["40px", { "lineHeight": "46px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "display-lg-mobile": ["30px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "500" }]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"].vantage-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].vantage-slider::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 2px;
+    }
+    input[type="range"].vantage-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 16px;
+      width: 16px;
+      border-radius: 9999px;
+      background: #005145;
+      border: 2px solid #ffffff;
+      margin-top: -6px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Fixed Left Sidebar -->
+<aside class="fixed left-0 top-0 h-screen w-60 flex flex-col justify-between py-6 z-40 border-r border-outline-variant bg-surface-container-low">
+<div>
+<!-- Brand Header -->
+<div class="px-5 pb-6 border-b border-outline-variant">
+<div class="font-headline-md text-headline-md font-semibold text-on-surface tracking-tight">VANTAGE</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Delhi-NCR EV Charging</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="mt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2.5 pr-4 text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+<span>Map</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+<span>Forecast 2030</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">add_location_alt</span>
+<span>Where to build</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 pr-4 border-l-4 border-primary text-primary font-bold pl-3 bg-surface-container/60 transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">pie_chart</span>
+<span>Allocation</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-4 text-on-surface-variant pl-4 hover:bg-surface-container hover:text-on-surface transition-colors duration-150 font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span>Method &amp; trust</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer Notes -->
+<div class="px-5 pt-4 border-t border-outline-variant flex flex-col gap-2.5">
+<div class="flex items-start gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] mt-0.5 shrink-0">info</span>
+<span>INDICATIVE · built on public data + stated assumptions</span>
+</div>
+<div class="flex items-start gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] mt-0.5 shrink-0">groups</span>
+<span>Team TensorVolt · Techfest 2026-27</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-60 min-h-screen">
+<div class="max-w-[1360px] mx-auto px-8 pt-8 pb-12">
+<!-- Page Header -->
+<header class="pb-5">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Allocation</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+          Where a fixed plug budget does the most good, in Delhi and across India.
+        </p>
+</header>
+<!-- Sticky Underlined Secondary Tab Bar -->
+<div class="sticky top-0 z-30 bg-surface border-b border-outline-variant mb-6">
+<nav aria-label="Allocation Views" class="flex items-center gap-8"><button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" type="button">Delhi planner</button><button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" type="button">India-wide</button><button class="py-3 border-b-2 border-primary text-primary font-label-lg text-label-lg" type="button">PM E-DRIVE state split</button><button class="py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg transition-colors duration-150" type="button">Census check</button></nav>
+</div>
+<!-- Two-Column Layout for "Delhi planner" -->
+<div class="flex flex-col gap-6"><h2 class="font-headline-md text-headline-md text-on-surface">How to share the PM E-DRIVE charger budget across states</h2><div class="grid grid-cols-3 gap-6"><div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6"><div class="font-headline-lg text-headline-lg text-primary tabular-nums">22,100</div><div class="font-label-md text-label-md text-on-surface-variant mt-1 uppercase">e-4W fast</div></div><div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6"><div class="font-headline-lg text-headline-lg text-primary tabular-nums">1,800</div><div class="font-label-md text-label-md text-on-surface-variant mt-1 uppercase">e-bus</div></div><div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6"><div class="font-headline-lg text-headline-lg text-primary tabular-nums">48,400</div><div class="font-label-md text-label-md text-on-surface-variant mt-1 uppercase">e-2W/3W</div></div></div><div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6"><div aria-label="Allocation rule" class="grid grid-cols-2 p-1 bg-surface-container-low border border-outline-variant rounded-lg" role="group"><button class="py-2 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-primary font-label-md text-label-md transition-colors duration-150" type="button">Rule A (need-proportional)</button><button class="py-2 px-3 rounded-lg border border-transparent text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors duration-150" type="button">Rule B (Rule A minus stations already in open data)</button></div><div class="mt-3 flex flex-col gap-1 font-body-sm text-body-sm text-on-surface-variant"><div><span class="font-semibold text-on-surface">Rule A:</span> allocates budget in proportion to each state's estimated EV charging need.</div><div><span class="font-semibold text-on-surface">Rule B:</span> subtracts existing open-data stations from Rule A before allocating remaining plugs.</div></div></div><section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6"><div class="pb-4 border-b border-outline-variant"><h3 class="font-headline-sm text-headline-sm text-on-surface">Share of budget</h3><div class="mt-3 grid grid-cols-2 gap-x-8 gap-y-2 font-body-sm text-body-sm tabular-nums"><div class="flex items-center gap-2.5"><span class="w-20 text-on-surface-variant">State 1</span><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[82%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div><div class="flex items-center gap-2.5"><span class="w-20 text-on-surface-variant">State 2</span><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[74%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div><div class="flex items-center gap-2.5"><span class="w-20 text-on-surface-variant">State 3</span><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[65%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div><div class="flex items-center gap-2.5"><span class="w-20 text-on-surface-variant">State 4</span><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[58%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div><div class="flex items-center gap-2.5"><span class="w-20 text-on-surface-variant">State 5</span><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[52%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div><div class="flex items-center gap-2.5"><span class="w-20 text-on-surface-variant">State 6</span><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[46%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div></div></div><div class="overflow-x-auto mt-4"><table class="w-full text-left border-collapse"><thead><tr class="border-b border-outline-variant text-on-surface-variant font-label-md text-label-md uppercase"><th class="py-2.5 pr-4"><button class="inline-flex items-center gap-1 hover:text-on-surface" type="button"><span>State</span><span class="material-symbols-outlined text-[14px]">unfold_more</span></button></th><th class="py-2.5 px-4 text-right"><button class="inline-flex items-center justify-end gap-1 hover:text-on-surface" type="button"><span>e-2W/3W</span><span class="material-symbols-outlined text-[14px]">unfold_more</span></button></th><th class="py-2.5 px-4 text-right"><button class="inline-flex items-center justify-end gap-1 hover:text-on-surface" type="button"><span>e-4W fast</span><span class="material-symbols-outlined text-[14px]">unfold_more</span></button></th><th class="py-2.5 px-4 text-right"><button class="inline-flex items-center justify-end gap-1 hover:text-on-surface" type="button"><span>e-bus</span><span class="material-symbols-outlined text-[14px]">unfold_more</span></button></th><th class="py-2.5 pl-4 w-48"><button class="inline-flex items-center gap-1 hover:text-on-surface" type="button"><span>Share</span><span class="material-symbols-outlined text-[14px]">arrow_downward</span></button></th></tr></thead><tbody class="divide-y divide-outline-variant font-body-sm text-body-sm tabular-nums"><tr><td class="py-2 pr-4 font-medium text-on-surface">State 1</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 pl-4"><div class="flex items-center gap-2.5"><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[82%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div></td></tr><tr><td class="py-2 pr-4 font-medium text-on-surface">State 2</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 pl-4"><div class="flex items-center gap-2.5"><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[74%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div></td></tr><tr><td class="py-2 pr-4 font-medium text-on-surface">State 3</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 pl-4"><div class="flex items-center gap-2.5"><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[65%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div></td></tr><tr><td class="py-2 pr-4 font-medium text-on-surface">State 4</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 pl-4"><div class="flex items-center gap-2.5"><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[58%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div></td></tr><tr><td class="py-2 pr-4 font-medium text-on-surface">State 5</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 pl-4"><div class="flex items-center gap-2.5"><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[52%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div></td></tr><tr><td class="py-2 pr-4 font-medium text-on-surface">State 6</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 pl-4"><div class="flex items-center gap-2.5"><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[46%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div></td></tr><tr><td class="py-2 pr-4 font-medium text-on-surface">State 7</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 pl-4"><div class="flex items-center gap-2.5"><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[40%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div></td></tr><tr><td class="py-2 pr-4 font-medium text-on-surface">State 8</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 pl-4"><div class="flex items-center gap-2.5"><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[35%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div></td></tr><tr><td class="py-2 pr-4 font-medium text-on-surface">State 9</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 pl-4"><div class="flex items-center gap-2.5"><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[29%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div></td></tr><tr><td class="py-2 pr-4 font-medium text-on-surface">State 10</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 pl-4"><div class="flex items-center gap-2.5"><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[24%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div></td></tr><tr><td class="py-2 pr-4 font-medium text-on-surface">State 11</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 pl-4"><div class="flex items-center gap-2.5"><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[18%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div></td></tr><tr><td class="py-2 pr-4 font-medium text-on-surface">State 12</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 px-4 text-right text-on-surface">xx</td><td class="py-2 pl-4"><div class="flex items-center gap-2.5"><div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden"><div class="h-full bg-primary-container w-[14%]"></div></div><span class="w-8 text-right text-on-surface-variant">xx%</span></div></td></tr></tbody></table></div><div class="mt-4 pt-4 border-t border-outline-variant flex items-center gap-2 text-primary font-label-md text-label-md"><span class="material-symbols-outlined text-[18px]">check_circle</span><span>Totals equal the three budgets</span></div></section></div>
+<!-- Footer Note -->
+<footer class="mt-8 pt-5 border-t border-outline-variant flex items-center gap-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant border border-tertiary-fixed-dim font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+          Assumed
+        </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+          Indicative decision support. Transformer headroom is synthetic (assumption A-GRID-1).
+        </span>
+</footer>
+</div>
+</main>
+<script>
+    const btn2w3w = document.getElementById('btn-2w3w');
+    const btnCars = document.getElementById('btn-cars');
+
+    function setVehicleGroup(activeBtn, inactiveBtn) {
+      activeBtn.classList.add('bg-surface-container-lowest', 'border-outline-variant', 'text-primary');
+      activeBtn.classList.remove('border-transparent', 'text-on-surface-variant');
+      inactiveBtn.classList.remove('bg-surface-container-lowest', 'border-outline-variant', 'text-primary');
+      inactiveBtn.classList.add('border-transparent', 'text-on-surface-variant');
+    }
+
+    btn2w3w.addEventListener('click', () => setVehicleGroup(btn2w3w, btnCars));
+    btnCars.addEventListener('click', () => setVehicleGroup(btnCars, btn2w3w));
+  </script>
+</body></html>

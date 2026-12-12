@@ -1,0 +1,710 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>VANTAGE — Overview: Delhi-NCR EV Charging</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "paper": "#F7F4EE",
+            "sidebar": "#EFEAE0",
+            "card": "#FFFFFF",
+            "border-warm": "#E3DDD0",
+            "ink": "#1C1B18",
+            "ink-muted": "#5E5B52",
+            "accent": "#0F6B5C",
+            "gap-red": "#C8452B",
+            "amber-note": "#B7791F",
+            "slate-blue": "#4A6A8A"
+          },
+          fontFamily: {
+            serif: ["Newsreader", "Georgia", "serif"],
+            sans: ["\"Source Sans 3\"", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      font-size: 18px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"].vantage-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      background: #E3DDD0;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].vantage-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #0F6B5C;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+    }
+    input[type="range"].vantage-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #0F6B5C;
+      cursor: pointer;
+      border: 2px solid #FFFFFF;
+    }
+  </style>
+</head>
+<body class="bg-[#F7F4EE] text-[#1C1B18] font-sans antialiased min-h-screen">
+<!-- Left Sidebar (240px) -->
+<aside class="fixed left-0 top-0 h-screen w-60 flex flex-col justify-between py-6 z-40 border-r border-[#E3DDD0] bg-[#EFEAE0]">
+<div>
+<div class="px-5 pb-6 border-b border-[#E3DDD0]">
+<div class="font-serif text-[24px] leading-[30px] font-semibold text-[#1C1B18]">VANTAGE</div>
+<div class="text-[13px] leading-[18px] text-[#5E5B52] mt-0.5">Delhi-NCR EV Charging</div>
+</div>
+<nav aria-label="Primary Navigation" class="mt-5 flex flex-col gap-1 pr-3">
+<a class="flex items-center gap-3 py-2.5 border-l-4 border-[#0F6B5C] text-[#0F6B5C] font-semibold pl-3 bg-[#F7F4EE]/60 transition-colors" href="#overview">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[14px]">Overview</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-[#5E5B52] pl-4 hover:bg-[#E3DDD0]/50 hover:text-[#1C1B18] transition-colors" href="#map">
+<span class="material-symbols-outlined">map</span>
+<span class="text-[14px]">Map</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-[#5E5B52] pl-4 hover:bg-[#E3DDD0]/50 hover:text-[#1C1B18] transition-colors" href="#forecast-2030">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="text-[14px]">Forecast 2030</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-[#5E5B52] pl-4 hover:bg-[#E3DDD0]/50 hover:text-[#1C1B18] transition-colors" href="#where-to-build">
+<span class="material-symbols-outlined">add_location_alt</span>
+<span class="text-[14px]">Where to build</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-[#5E5B52] pl-4 hover:bg-[#E3DDD0]/50 hover:text-[#1C1B18] transition-colors" href="#allocation">
+<span class="material-symbols-outlined">pie_chart</span>
+<span class="text-[14px]">Allocation</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-[#5E5B52] pl-4 hover:bg-[#E3DDD0]/50 hover:text-[#1C1B18] transition-colors" href="#method-trust">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="text-[14px]">Method &amp; trust</span>
+</a>
+</nav>
+</div>
+<div class="px-5 pt-4 border-t border-[#E3DDD0] flex flex-col gap-3">
+<div class="flex items-start gap-2 bg-[#FFF8EB] border border-[#E3DDD0] rounded-[6px] px-2.5 py-2 text-[#B7791F]">
+<span class="material-symbols-outlined mt-0.5 shrink-0">info</span>
+<span class="text-[11px] leading-[14px] font-semibold">INDICATIVE · built on public data + stated assumptions</span>
+</div>
+<div class="flex items-center gap-2 text-[#5E5B52]">
+<span class="material-symbols-outlined shrink-0">groups</span>
+<span class="text-[13px] leading-[18px]">Team TensorVolt · Techfest 2026-27</span>
+</div>
+</div>
+</aside>
+<!-- Main Workspace + Right Inspection Drawer -->
+<div class="pl-60 flex min-h-screen max-w-[1440px]">
+<main class="flex-1 min-w-0 px-8 py-7">
+<!-- HEADER -->
+<header class="pb-5 border-b border-[#E3DDD0] flex flex-wrap items-start justify-between gap-4">
+<div>
+<h1 class="font-serif text-[32px] leading-[38px] font-medium tracking-[-0.015em] text-[#1C1B18]">Overview</h1>
+<p class="text-[16px] leading-[24px] text-[#5E5B52] mt-1">Where Delhi-NCR's EV drivers are left without a charger, and what building would fix it.</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#5E5B52]">NCR EV scenario</span>
+<div aria-label="NCR EV scenario" class="inline-flex rounded-[6px] border border-[#E3DDD0] bg-[#FFFFFF] p-0.5" role="group">
+<button class="scenario-btn px-3 py-1 text-[13px] font-semibold rounded-[4px] bg-[#0F6B5C] text-white transition-colors" data-scenario="Low" type="button">Low</button>
+<button class="scenario-btn px-3 py-1 text-[13px] font-semibold rounded-[4px] text-[#5E5B52] hover:text-[#1C1B18] transition-colors" data-scenario="Base" type="button">Base</button>
+<button class="scenario-btn px-3 py-1 text-[13px] font-semibold rounded-[4px] text-[#5E5B52] hover:text-[#1C1B18] transition-colors" data-scenario="High" type="button">High</button>
+</div>
+</div>
+</header>
+<!-- SECTION 1: The answer in one glance -->
+<section aria-label="The answer in one glance" class="mt-6 bg-[#FFFFFF] border border-[#E3DDD0] rounded-[6px] p-6">
+<div class="flex flex-wrap items-start justify-between gap-3">
+<div>
+<div class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#0F6B5C]">THE ANSWER IN ONE GLANCE</div>
+<h2 class="font-serif text-[26px] leading-[32px] font-medium text-[#1C1B18] mt-1 max-w-3xl">
+              Today only 38% of 2W/3W and 56% of car peak charging demand can be served with short waits.
+            </h2>
+</div>
+<span class="inline-flex items-center gap-1.5 rounded-[6px] bg-[#F7F4EE] border border-[#E3DDD0] px-2.5 py-1 text-[12px] text-[#5E5B52]">
+            What-if: the full official network is assumed.
+          </span>
+</div>
+<!-- Ring Gauges -->
+<div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 pb-6 border-b border-[#E3DDD0]">
+<!-- 38% Ring Gauge with visible hover tooltip -->
+<div class="relative flex items-center gap-5 bg-[#F7F4EE]/60 border border-[#E3DDD0] rounded-[6px] p-4">
+<div class="relative shrink-0">
+<svg aria-label="38% 2W/3W peak demand served" class="w-24 h-24" viewBox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="40" stroke="#E3DDD0" stroke-width="10"></circle>
+<circle cx="50" cy="50" fill="none" r="40" stroke="#0F6B5C" stroke-dasharray="95.5 251.3" stroke-linecap="round" stroke-width="10" transform="rotate(-90 50 50)"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="font-serif text-[24px] font-semibold text-[#1C1B18] tabular-nums">38%</span>
+</div>
+<!-- Visible Hover Tooltip -->
+<div class="absolute -top-11 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap bg-[#1C1B18] text-[#FFFFFF] text-[12px] leading-[16px] rounded-[6px] px-3 py-1.5 pointer-events-none" role="tooltip"><div class="font-semibold">2W/3W peak demand: 38% served</div><div class="absolute left-1/2 -bottom-1.5 -translate-x-1/2 w-3 h-3 bg-[#1C1B18] rotate-45"></div></div>
+</div>
+<div>
+<div class="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#5E5B52]">2W / 3W Peak Demand</div>
+<div class="font-serif text-[20px] font-medium text-[#1C1B18] mt-0.5">38% served with short waits</div>
+<p class="text-[13px] text-[#5E5B52] mt-1">Chargers within a 10-minute trip</p>
+</div>
+</div>
+<!-- 56% Ring Gauge -->
+<div class="flex items-center gap-5 bg-[#F7F4EE]/60 border border-[#E3DDD0] rounded-[6px] p-4">
+<div class="relative shrink-0">
+<svg aria-label="56% Car peak demand served" class="w-24 h-24" viewBox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="40" stroke="#E3DDD0" stroke-width="10"></circle>
+<circle cx="50" cy="50" fill="none" r="40" stroke="#0F6B5C" stroke-dasharray="140.7 251.3" stroke-linecap="round" stroke-width="10" transform="rotate(-90 50 50)"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="font-serif text-[24px] font-semibold text-[#1C1B18] tabular-nums">56%</span>
+</div>
+</div>
+<div>
+<div class="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#5E5B52]">Car Peak Demand</div>
+<div class="font-serif text-[20px] font-medium text-[#1C1B18] mt-0.5">56% served with short waits</div>
+<p class="text-[13px] text-[#5E5B52] mt-1">Chargers within a 10-minute trip</p>
+</div>
+</div>
+</div>
+<!-- Two Interactive What-If Sliders -->
+<div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Slider (a) -->
+<div class="bg-[#F7F4EE]/50 border border-[#E3DDD0] rounded-[6px] p-4">
+<div class="flex items-center justify-between gap-2">
+<label class="text-[14px] font-semibold text-[#1C1B18]" for="slow-plugs-slider">Add slow plugs at sites chosen by VANTAGE</label>
+<span class="font-serif text-[18px] font-semibold text-[#0F6B5C] tabular-nums" id="slow-plugs-val">300</span>
+</div>
+<div class="mt-2 flex items-center gap-3">
+<span class="text-[12px] text-[#5E5B52] tabular-nums">0</span>
+<input class="vantage-slider flex-1" id="slow-plugs-slider" max="600" min="0" type="range" value="300">
+<span class="text-[12px] text-[#5E5B52] tabular-nums">600</span>
+</div>
+<!-- Result Bar -->
+<div class="mt-4">
+<div class="flex items-center justify-between text-[12px] text-[#5E5B52] mb-1.5 tabular-nums">
+<span>Today: <strong class="text-[#1C1B18]">38%</strong></span>
+<span>Simple rules: <strong class="text-[#4A6A8A]">48–54%</strong></span>
+<span>VANTAGE: <strong class="text-[#0F6B5C]" id="slow-vantage-pct">66%</strong></span>
+</div>
+<div class="relative h-6 w-full bg-[#EFEAE0] rounded-[4px] border border-[#E3DDD0] overflow-hidden">
+<!-- VANTAGE bar (deep green, visibly longer than simple rules band) -->
+<div class="absolute inset-y-0 left-0 bg-[#0F6B5C] transition-all duration-150" id="slow-vantage-bar" style="width: 66%;"></div>
+<!-- Simple rules band (48% to 54%) -->
+<div class="absolute inset-y-0 bg-[#4A6A8A]/45 border-x border-[#4A6A8A]" style="left: 48%; width: 6%;" title="Simple rules: 48–54%"></div>
+<!-- Today marker (38%) -->
+<div class="absolute inset-y-0 bg-[#1C1B18]/20 border-r-2 border-[#1C1B18]" style="left: 0; width: 38%;" title="Today: 38%"></div>
+</div>
+</div>
+</div>
+<!-- Slider (b) -->
+<div class="bg-[#F7F4EE]/50 border border-[#E3DDD0] rounded-[6px] p-4">
+<div class="flex items-center justify-between gap-2">
+<label class="text-[14px] font-semibold text-[#1C1B18]" for="fast-plugs-slider">Add fast plugs</label>
+<span class="font-serif text-[18px] font-semibold text-[#0F6B5C] tabular-nums" id="fast-plugs-val">90</span>
+</div>
+<div class="mt-2 flex items-center gap-3">
+<span class="text-[12px] text-[#5E5B52] tabular-nums">0</span>
+<input class="vantage-slider flex-1" id="fast-plugs-slider" max="180" min="0" type="range" value="90">
+<span class="text-[12px] text-[#5E5B52] tabular-nums">180</span>
+</div>
+<!-- Result Bar -->
+<div class="mt-4">
+<div class="flex items-center justify-between text-[12px] text-[#5E5B52] mb-1.5 tabular-nums">
+<span>Today: <strong class="text-[#1C1B18]">56%</strong></span>
+<span>Simple rules: <strong class="text-[#4A6A8A]">63–64%</strong></span>
+<span>VANTAGE: <strong class="text-[#0F6B5C]" id="fast-vantage-pct">76%</strong></span>
+</div>
+<div class="relative h-6 w-full bg-[#EFEAE0] rounded-[4px] border border-[#E3DDD0] overflow-hidden">
+<!-- VANTAGE bar (deep green, visibly longer than simple rules band) -->
+<div class="absolute inset-y-0 left-0 bg-[#0F6B5C] transition-all duration-150" id="fast-vantage-bar" style="width: 76%;"></div>
+<!-- Simple rules band (63% to 64%) -->
+<div class="absolute inset-y-0 bg-[#4A6A8A]/45 border-x border-[#4A6A8A]" style="left: 63%; width: 1.5%;" title="Simple rules: 63–64%"></div>
+<!-- Today marker (56%) -->
+<div class="absolute inset-y-0 bg-[#1C1B18]/20 border-r-2 border-[#1C1B18]" style="left: 0; width: 56%;" title="Today: 56%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: Who is left out -->
+<section aria-label="Who is left out" class="mt-7">
+<div class="flex items-baseline justify-between mb-3">
+<h2 class="font-serif text-[22px] leading-[28px] font-medium text-[#1C1B18]">Who is left out</h2>
+<span class="text-[12px] text-[#5E5B52]">Click any card to inspect</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- Card 1 (Selected in Drawer by default) -->
+<article class="kpi-card bg-[#FFFFFF] border-2 border-[#0F6B5C] rounded-[6px] p-4 cursor-pointer transition-colors flex flex-col justify-between" data-badge="Observed · Registry sample" data-inspect-card="" data-title="50.8% — 2W/3W without slow charger">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="font-serif text-[32px] leading-[36px] font-medium text-[#1C1B18] tabular-nums">50.8%</span>
+<svg aria-hidden="true" class="w-9 h-9 shrink-0" viewBox="0 0 36 36">
+<circle cx="18" cy="18" fill="none" r="14" stroke="#E3DDD0" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="none" r="14" stroke="#B7791F" stroke-dasharray="44.7 88" stroke-linecap="round" stroke-width="4" transform="rotate(-90 18 18)"></circle>
+</svg>
+</div>
+<p class="text-[14px] leading-[20px] text-[#5E5B52] mt-2">
+                of 2W/3W EVs have no slow charger or swap point in reach (Delhi, registry sample).
+              </p>
+</div>
+<div class="mt-3 pt-2.5 border-t border-[#E3DDD0] flex items-center justify-between text-[12px] font-semibold text-[#0F6B5C]">
+<span>Selected</span>
+<span>Inspect →</span>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="kpi-card bg-[#FFFFFF] border border-[#E3DDD0] hover:border-[#0F6B5C] rounded-[6px] p-4 cursor-pointer transition-colors flex flex-col justify-between" data-badge="Observed · Registry sample" data-inspect-card="" data-title="26.2% — Cars without DC fast charger">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="font-serif text-[32px] leading-[36px] font-medium text-[#1C1B18] tabular-nums">26.2%</span>
+<svg aria-hidden="true" class="w-9 h-9 shrink-0" viewBox="0 0 36 36">
+<circle cx="18" cy="18" fill="none" r="14" stroke="#E3DDD0" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="none" r="14" stroke="#4A6A8A" stroke-dasharray="23.1 88" stroke-linecap="round" stroke-width="4" transform="rotate(-90 18 18)"></circle>
+</svg>
+</div>
+<p class="text-[14px] leading-[20px] text-[#5E5B52] mt-2">
+                of electric cars have no DC fast charger in reach.
+              </p>
+</div>
+<div class="mt-3 pt-2.5 border-t border-[#E3DDD0] flex items-center justify-between text-[12px] font-semibold text-[#5E5B52]">
+<span>Click to inspect</span>
+<span>Inspect →</span>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="kpi-card bg-[#FFFFFF] border border-[#E3DDD0] hover:border-[#0F6B5C] rounded-[6px] p-4 cursor-pointer transition-colors flex flex-col justify-between" data-badge="Scenario · Full official network" data-inspect-card="" data-title="65.5% — Under-served peak demand">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="font-serif text-[32px] leading-[36px] font-medium text-[#1C1B18] tabular-nums">65.5%</span>
+<div aria-hidden="true" class="w-14 h-2.5 bg-[#EFEAE0] rounded-full overflow-hidden border border-[#E3DDD0]">
+<div class="h-full bg-[#C8452B]" style="width: 65.5%;"></div>
+</div>
+</div>
+<p class="text-[14px] leading-[20px] text-[#5E5B52] mt-2">
+                of Delhi 2W/3W peak demand is in under-served cells (CAI &lt; 1) even if the FULL official network is assumed.
+              </p>
+</div>
+<div class="mt-3 pt-2.5 border-t border-[#E3DDD0] flex items-center justify-between text-[12px] font-semibold text-[#5E5B52]">
+<span>Click to inspect</span>
+<span>Inspect →</span>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="kpi-card bg-[#FFFFFF] border border-[#E3DDD0] hover:border-[#0F6B5C] rounded-[6px] p-4 cursor-pointer transition-colors flex flex-col justify-between" data-badge="Observed · Aggregate metric" data-inspect-card="" data-title="1.99 — City-wide average CAI">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="font-serif text-[32px] leading-[36px] font-medium text-[#0F6B5C] tabular-nums">1.99</span>
+<div aria-hidden="true" class="w-14 h-2.5 bg-[#EFEAE0] rounded-full overflow-hidden border border-[#E3DDD0]">
+<div class="h-full bg-[#0F6B5C]" style="width: 80%;"></div>
+</div>
+</div>
+<p class="text-[14px] leading-[20px] text-[#5E5B52] mt-2">
+                city-wide average CAI looks fine, yet the gaps are hidden inside it.
+              </p>
+<p class="text-[12px] leading-[16px] text-[#5E5B52] mt-2 pt-2 border-t border-[#E3DDD0]">
+                An average hides the gaps. Old ratio: 195 EVs per official point.
+              </p>
+</div>
+<div class="mt-3 pt-2.5 border-t border-[#E3DDD0] flex items-center justify-between text-[12px] font-semibold text-[#5E5B52]">
+<span>Click to inspect</span>
+<span>Inspect →</span>
+</div>
+</article>
+</div>
+</section>
+<!-- SECTION 3: The fleet and what's coming -->
+<section aria-label="The fleet and what's coming" class="mt-7">
+<h2 class="font-serif text-[22px] leading-[28px] font-medium text-[#1C1B18] mb-3">The fleet and what's coming</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- Fleet Card 1 -->
+<article class="bg-[#FFFFFF] border border-[#E3DDD0] rounded-[6px] p-4 flex flex-col justify-between">
+<div>
+<div class="font-serif text-[28px] leading-[34px] font-medium text-[#1C1B18] tabular-nums">4,76,964</div>
+<p class="text-[14px] leading-[20px] text-[#5E5B52] mt-1">active EVs in Delhi (VAHAN).</p>
+<div class="mt-4 h-3.5 w-full rounded-[4px] overflow-hidden flex border border-[#E3DDD0]">
+<div class="h-full bg-[#0F6B5C]" style="width: 44.2%;" title="2W: 211k"></div>
+<div class="h-full bg-[#4A6A8A]" style="width: 39.8%;" title="3W: 190k"></div>
+<div class="h-full bg-[#B7791F]" style="width: 14.0%;" title="Cars: 67k"></div>
+<div class="h-full bg-[#E3DDD0]" style="width: 2.0%;" title="Other"></div>
+</div>
+<div class="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-[#5E5B52] tabular-nums">
+<span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-[#0F6B5C]"></span>2W 211k</span>
+<span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-[#4A6A8A]"></span>3W 190k</span>
+<span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-[#B7791F]"></span>cars 67k</span>
+</div>
+</div>
+</article>
+<!-- Fleet Card 2 -->
+<article class="bg-[#FFFFFF] border border-[#E3DDD0] rounded-[6px] p-4 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-2">
+<span class="font-serif text-[28px] leading-[34px] font-medium text-[#1C1B18] tabular-nums">229</span>
+<span class="inline-flex items-center rounded-[4px] bg-[#FFF8EB] border border-[#B7791F]/40 px-2 py-0.5 text-[11px] font-semibold text-[#B7791F] uppercase tracking-[0.04em]">sample</span>
+</div>
+<p class="text-[14px] leading-[20px] text-[#5E5B52] mt-1">stations in our registry vs about <strong class="text-[#1C1B18]">1,919</strong> officially (benchmark).</p>
+<div class="mt-4 space-y-2 text-[12px] text-[#5E5B52] tabular-nums">
+<div>
+<div class="flex justify-between mb-0.5"><span>Our registry</span><span>229</span></div>
+<div class="h-2.5 w-full bg-[#EFEAE0] rounded-[3px] overflow-hidden">
+<div class="h-full bg-[#B7791F]" style="width: 11.9%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-0.5"><span>Official benchmark</span><span>1,919</span></div>
+<div class="h-2.5 w-full bg-[#EFEAE0] rounded-[3px] overflow-hidden">
+<div class="h-full bg-[#4A6A8A]" style="width: 100%;"></div>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Fleet Card 3 -->
+<article class="bg-[#FFFFFF] border border-[#E3DDD0] rounded-[6px] p-4 flex flex-col justify-between">
+<div>
+<div class="font-serif text-[26px] leading-[32px] font-medium text-[#1C1B18] tabular-nums">3,939–5,012</div>
+<p class="text-[14px] leading-[20px] text-[#5E5B52] mt-1">
+                public charge points Delhi needs by end-2030 (base case, monthly forecast), plus about 10,414 depot plugs for buses and goods vehicles.
+              </p>
+<div class="mt-4">
+<div class="flex flex-col gap-0.5 text-[12px] text-[#5E5B52] mb-1.5 tabular-nums"><span>Today: 1,189–1,512</span><span>By end-2030: 3,939–5,012</span></div>
+<div class="relative h-3.5 w-full bg-[#EFEAE0] rounded-[4px] border border-[#E3DDD0] overflow-hidden">
+<!-- Today range (approx 23% to 30% of 5012) -->
+<div class="absolute inset-y-0 bg-[#4A6A8A]" style="left: 23.7%; width: 6.5%;" title="Today: 1,189–1,512"></div>
+<!-- 2030 range (78.6% to 100% of 5012) -->
+<div class="absolute inset-y-0 bg-[#0F6B5C]" style="left: 78.6%; width: 21.4%;" title="2030: 3,939–5,012"></div>
+</div>
+</div>
+</div>
+</article>
+<!-- Fleet Card 4 -->
+<article class="bg-[#FFFFFF] border border-[#E3DDD0] rounded-[6px] p-4 flex flex-col justify-between">
+<div>
+<div class="font-serif text-[28px] leading-[34px] font-medium text-[#1C1B18] tabular-nums">13,97,938</div>
+<p class="text-[14px] leading-[20px] text-[#5E5B52] mt-1">
+                EVs projected in Delhi by Dec 2030 (base, all classes), range 11,76,772–16,25,746.
+              </p>
+<!-- Small Fan Chart (Low, Base, High) -->
+<div class="mt-3">
+<svg aria-label="2030 EV projection fan chart" class="w-full h-32" viewBox="0 0 220 110"><polygon fill="#0F6B5C" fill-opacity="0.14" points="10,85 135,14 135,66"></polygon><line stroke="#4A6A8A" stroke-dasharray="3,2" stroke-width="1.5" x1="10" x2="135" y1="85" y2="14"></line><line stroke="#0F6B5C" stroke-width="2.5" x1="10" x2="135" y1="85" y2="40"></line><line stroke="#B7791F" stroke-dasharray="3,2" stroke-width="1.5" x1="10" x2="135" y1="85" y2="66"></line><circle cx="135" cy="14" fill="#4A6A8A" r="2.5"></circle><circle cx="135" cy="40" fill="#0F6B5C" r="3"></circle><circle cx="135" cy="66" fill="#B7791F" r="2.5"></circle><text fill="#4A6A8A" font-size="9" font-weight="600" x="140" y="17">High 16,25,746</text><text fill="#0F6B5C" font-size="9" font-weight="600" x="140" y="43">Base 13,97,938</text><text fill="#B7791F" font-size="9" font-weight="600" x="140" y="69">Low 11,76,772</text><text fill="#5E5B52" font-size="9" x="10" y="104">Today</text><text fill="#5E5B52" font-size="9" x="115" y="104">Dec 2030</text></svg>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- SECTION 4: NCR zones: EVs with no charger in reach -->
+<section aria-label="NCR zones: EVs with no charger in reach" class="mt-7 bg-[#FFFFFF] border border-[#E3DDD0] rounded-[6px] p-5">
+<div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#E3DDD0]">
+<h2 class="font-serif text-[22px] leading-[28px] font-medium text-[#1C1B18]">NCR zones: EVs with no charger in reach</h2>
+<span class="text-[12px] text-[#5E5B52]">Click column headers to sort</span>
+</div>
+<div class="overflow-x-auto mt-2">
+<table class="w-full text-left border-collapse tabular-nums" id="ncr-zones-table">
+<thead>
+<tr class="border-b border-[#E3DDD0] text-[12px] font-semibold uppercase tracking-[0.04em] text-[#5E5B52]">
+<th class="py-2.5 pr-4 cursor-pointer hover:text-[#1C1B18] select-none" data-sort="zone">Zone ↕</th>
+<th class="py-2.5 px-4 text-right cursor-pointer hover:text-[#1C1B18] select-none" data-sort="evs">EVs ↕</th>
+<th class="py-2.5 px-4 cursor-pointer hover:text-[#1C1B18] select-none" data-sort="twoW">2W/3W no access ↕</th>
+<th class="py-2.5 px-4 cursor-pointer hover:text-[#1C1B18] select-none" data-sort="car">Car no DC fast ↕</th>
+<th class="py-2.5 pl-4 cursor-pointer hover:text-[#1C1B18] select-none" data-sort="basis">Basis ↕</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#E3DDD0] text-[14px]">
+<tr class="hover:bg-[#F7F4EE] transition-colors" data-basis="Observed" data-car="26.1" data-evs="476964" data-twow="50.6" data-zone="Delhi">
+<td class="py-3 pr-4 font-semibold text-[#1C1B18]">Delhi</td>
+<td class="py-3 px-4 text-right text-[#1C1B18]">4,76,964</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2.5">
+<span class="w-12 font-medium text-[#1C1B18]">50.6%</span>
+<div class="flex-1 max-w-[120px] h-2 bg-[#EFEAE0] rounded-full overflow-hidden">
+<div class="h-full bg-[#B7791F]" style="width: 50.6%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2.5">
+<span class="w-12 font-medium text-[#1C1B18]">26.1%</span>
+<div class="flex-1 max-w-[120px] h-2 bg-[#EFEAE0] rounded-full overflow-hidden">
+<div class="h-full bg-[#4A6A8A]" style="width: 26.1%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 pl-4">
+<span class="inline-flex items-center rounded-[4px] bg-[#E6F2EF] px-2 py-0.5 text-[12px] font-semibold text-[#0F6B5C]">Observed</span>
+</td>
+</tr>
+<tr class="hover:bg-[#F7F4EE] transition-colors" data-basis="Scenario" data-car="3.9" data-evs="2364" data-twow="57.7" data-zone="Noida">
+<td class="py-3 pr-4 font-semibold text-[#1C1B18]">Noida</td>
+<td class="py-3 px-4 text-right text-[#1C1B18]">2,364</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2.5">
+<span class="w-12 font-medium text-[#1C1B18]">57.7%</span>
+<div class="flex-1 max-w-[120px] h-2 bg-[#EFEAE0] rounded-full overflow-hidden">
+<div class="h-full bg-[#B7791F]" style="width: 57.7%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2.5">
+<span class="w-12 font-medium text-[#1C1B18]">3.9%</span>
+<div class="flex-1 max-w-[120px] h-2 bg-[#EFEAE0] rounded-full overflow-hidden">
+<div class="h-full bg-[#4A6A8A]" style="width: 3.9%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 pl-4">
+<span class="inline-flex items-center rounded-[4px] bg-[#EDF2F7] px-2 py-0.5 text-[12px] font-semibold text-[#4A6A8A]">Scenario</span>
+</td>
+</tr>
+<tr class="hover:bg-[#F7F4EE] transition-colors" data-basis="Scenario" data-car="47.2" data-evs="4217" data-twow="72.7" data-zone="Gurugram">
+<td class="py-3 pr-4 font-semibold text-[#1C1B18]">Gurugram</td>
+<td class="py-3 px-4 text-right text-[#1C1B18]">4,217</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2.5">
+<span class="w-12 font-semibold text-[#C8452B]">72.7%</span>
+<div class="flex-1 max-w-[120px] h-2 bg-[#EFEAE0] rounded-full overflow-hidden">
+<div class="h-full bg-[#C8452B]" style="width: 72.7%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2.5">
+<span class="w-12 font-medium text-[#1C1B18]">47.2%</span>
+<div class="flex-1 max-w-[120px] h-2 bg-[#EFEAE0] rounded-full overflow-hidden">
+<div class="h-full bg-[#4A6A8A]" style="width: 47.2%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 pl-4">
+<span class="inline-flex items-center rounded-[4px] bg-[#EDF2F7] px-2 py-0.5 text-[12px] font-semibold text-[#4A6A8A]">Scenario</span>
+</td>
+</tr>
+<tr class="hover:bg-[#F7F4EE] transition-colors" data-basis="Observed" data-car="28.9" data-evs="4013" data-twow="100" data-zone="Faridabad">
+<td class="py-3 pr-4 font-semibold text-[#1C1B18]">Faridabad</td>
+<td class="py-3 px-4 text-right text-[#1C1B18]">4,013</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2.5">
+<span class="w-12 font-semibold text-[#C8452B]">100%</span>
+<div class="flex-1 max-w-[120px] h-2 bg-[#EFEAE0] rounded-full overflow-hidden">
+<div class="h-full bg-[#C8452B]" style="width: 100%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2.5">
+<span class="w-12 font-medium text-[#1C1B18]">28.9%</span>
+<div class="flex-1 max-w-[120px] h-2 bg-[#EFEAE0] rounded-full overflow-hidden">
+<div class="h-full bg-[#4A6A8A]" style="width: 28.9%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 pl-4">
+<span class="inline-flex items-center rounded-[4px] bg-[#E6F2EF] px-2 py-0.5 text-[12px] font-semibold text-[#0F6B5C]">Observed</span>
+</td>
+</tr>
+<tr class="hover:bg-[#F7F4EE] transition-colors" data-basis="Scenario" data-car="66.4" data-evs="7807" data-twow="79.1" data-zone="Ghaziabad">
+<td class="py-3 pr-4 font-semibold text-[#1C1B18]">Ghaziabad</td>
+<td class="py-3 px-4 text-right text-[#1C1B18]">7,807</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2.5">
+<span class="w-12 font-semibold text-[#C8452B]">79.1%</span>
+<div class="flex-1 max-w-[120px] h-2 bg-[#EFEAE0] rounded-full overflow-hidden">
+<div class="h-full bg-[#C8452B]" style="width: 79.1%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-4">
+<div class="flex items-center gap-2.5">
+<span class="w-12 font-medium text-[#1C1B18]">66.4%</span>
+<div class="flex-1 max-w-[120px] h-2 bg-[#EFEAE0] rounded-full overflow-hidden">
+<div class="h-full bg-[#4A6A8A]" style="width: 66.4%;"></div>
+</div>
+</div>
+</td>
+<td class="py-3 pl-4">
+<span class="inline-flex items-center rounded-[4px] bg-[#EDF2F7] px-2 py-0.5 text-[12px] font-semibold text-[#4A6A8A]">Scenario</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="mt-3 pt-3 border-t border-[#E3DDD0] text-[13px] text-[#5E5B52]">
+          Delhi = observed VAHAN. Faridabad = observed VAHAN HR-51. Others = SCENARIO, low confidence.
+        </p>
+</section>
+<!-- SECTION 5: Footer -->
+<footer class="mt-7 pt-5 border-t border-[#E3DDD0] flex flex-wrap items-center gap-3">
+<a class="inline-flex items-center gap-2 bg-[#0F6B5C] text-[#FFFFFF] rounded-[6px] px-4 py-2.5 text-[14px] font-semibold hover:bg-[#0c574b] transition-colors" href="#map">
+<span>See where on the Map</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-2 bg-[#FFFFFF] border border-[#E3DDD0] text-[#1C1B18] rounded-[6px] px-4 py-2.5 text-[14px] font-semibold hover:border-[#0F6B5C] transition-colors" href="#method-trust">
+<span>Read the limits in Method &amp; trust</span>
+</a>
+</footer>
+</main>
+<!-- Right-hand Inspection Drawer (Opened/Selected KPI Card) -->
+<aside aria-label="Inspection Drawer" class="hidden fixed right-0 top-0 h-screen z-40 w-80 shrink-0 bg-[#FFFFFF] border-l border-[#E3DDD0] p-6 flex flex-col justify-between" id="inspection-drawer">
+<div>
+<div class="flex items-center justify-between pb-4 border-b border-[#E3DDD0]">
+<span class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#5E5B52]">INSPECTION DRAWER</span>
+<button aria-label="Close inspection drawer" class="inline-flex items-center justify-center w-7 h-7 rounded-[6px] border border-[#E3DDD0] text-[#5E5B52] hover:border-[#0F6B5C] hover:text-[#1C1B18] transition-colors" id="close-drawer-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="mt-5">
+<span class="inline-flex items-center rounded-[4px] bg-[#E6F2EF] px-2 py-0.5 text-[12px] font-semibold text-[#0F6B5C]" id="drawer-badge">
+            Observed · Registry sample
+          </span>
+<h3 class="font-serif text-[22px] leading-[28px] font-medium text-[#1C1B18] mt-2.5" id="drawer-title">
+            50.8% — 2W/3W without slow charger
+          </h3>
+<div class="mt-6 space-y-5">
+<div class="pt-4 border-t border-[#E3DDD0]">
+<h4 class="text-[13px] font-semibold uppercase tracking-[0.04em] text-[#1C1B18]">What this means</h4>
+</div>
+<div class="pt-4 border-t border-[#E3DDD0]">
+<h4 class="text-[13px] font-semibold uppercase tracking-[0.04em] text-[#1C1B18]">Where the number comes from</h4>
+</div>
+<div class="pt-4 border-t border-[#E3DDD0]">
+<h4 class="text-[13px] font-semibold uppercase tracking-[0.04em] text-[#1C1B18]">How sure we are</h4>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-[#E3DDD0]">
+<a class="w-full inline-flex items-center justify-center gap-2 bg-[#F7F4EE] border border-[#E3DDD0] text-[#1C1B18] rounded-[6px] px-4 py-2 text-[13px] font-semibold hover:border-[#0F6B5C] transition-colors" href="#method-trust">
+<span>Open Method &amp; trust</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</aside>
+</div>
+<script>
+    (function () {
+      // Segmented control: NCR EV scenario
+      const scenarioBtns = document.querySelectorAll('.scenario-btn');
+      scenarioBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          scenarioBtns.forEach((b) => {
+            b.classList.remove('bg-[#0F6B5C]', 'text-white');
+            b.classList.add('text-[#5E5B52]');
+          });
+          btn.classList.add('bg-[#0F6B5C]', 'text-white');
+          btn.classList.remove('text-[#5E5B52]');
+        });
+      });
+
+      // What-if sliders
+      const slowSlider = document.getElementById('slow-plugs-slider');
+      const slowVal = document.getElementById('slow-plugs-val');
+      const slowPct = document.getElementById('slow-vantage-pct');
+      const slowBar = document.getElementById('slow-vantage-bar');
+
+      if (slowSlider) {
+        slowSlider.addEventListener('input', () => {
+          const v = Number(slowSlider.value);
+          slowVal.textContent = v;
+          const pct = Math.round(38 + (v / 600) * 56); // 300 -> 66%
+          slowPct.textContent = pct + '%';
+          slowBar.style.width = Math.min(100, pct) + '%';
+        });
+      }
+
+      const fastSlider = document.getElementById('fast-plugs-slider');
+      const fastVal = document.getElementById('fast-plugs-val');
+      const fastPct = document.getElementById('fast-vantage-pct');
+      const fastBar = document.getElementById('fast-vantage-bar');
+
+      if (fastSlider) {
+        fastSlider.addEventListener('input', () => {
+          const v = Number(fastSlider.value);
+          fastVal.textContent = v;
+          const pct = Math.round(56 + (v / 180) * 40); // 90 -> 76%
+          fastPct.textContent = pct + '%';
+          fastBar.style.width = Math.min(100, pct) + '%';
+        });
+      }
+
+      // Inspection Drawer
+      const drawer = document.getElementById('inspection-drawer');
+      const closeBtn = document.getElementById('close-drawer-btn');
+      const drawerTitle = document.getElementById('drawer-title');
+      const drawerBadge = document.getElementById('drawer-badge');
+      const cards = document.querySelectorAll('[data-inspect-card]');
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          cards.forEach((c) => {
+            c.classList.remove('border-2', 'border-[#0F6B5C]');
+            c.classList.add('border', 'border-[#E3DDD0]');
+          });
+          card.classList.remove('border', 'border-[#E3DDD0]');
+          card.classList.add('border-2', 'border-[#0F6B5C]');
+
+          drawerTitle.textContent = card.getAttribute('data-title') || '';
+          drawerBadge.textContent = card.getAttribute('data-badge') || '';
+          drawer.classList.remove('hidden');
+        });
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+          drawer.classList.add('hidden');
+        });
+      }
+
+      // Sortable table
+      const table = document.getElementById('ncr-zones-table');
+      if (table) {
+        const headers = table.querySelectorAll('th[data-sort]');
+        const tbody = table.querySelector('tbody');
+        let sortDir = {};
+
+        headers.forEach((th) => {
+          th.addEventListener('click', () => {
+            const key = th.getAttribute('data-sort');
+            sortDir[key] = !sortDir[key];
+            const asc = sortDir[key];
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+
+            rows.sort((a, b) => {
+              const attr = key === 'twoW' ? 'twow' : key;
+              const va = a.getAttribute('data-' + attr);
+              const vb = b.getAttribute('data-' + attr);
+              const na = parseFloat(va);
+              const nb = parseFloat(vb);
+              if (!isNaN(na) && !isNaN(nb)) {
+                return asc ? na - nb : nb - na;
+              }
+              return asc ? va.localeCompare(vb) : vb.localeCompare(va);
+            });
+
+            rows.forEach((r) => tbody.appendChild(r));
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

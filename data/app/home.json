@@ -1,0 +1,91 @@
+{
+ "assumptions": {
+  "A-HOME": {
+   "light": 0.5,
+   "car": 0.667
+  },
+  "A-NEED": {
+   "light": 0.5,
+   "car": 0.3
+  },
+  "kind": "ASSUMED; chosen so need x (1-home) equals the existing phi",
+  "check_phi": {
+   "light": 0.25,
+   "car": 0.1
+  }
+ },
+ "groups": {
+  "light": {
+   "label": "2W/3W slow AC + swap",
+   "baseline_home_access": 0.5,
+   "rows": [
+    {
+     "home_access": 0.2,
+     "public_load_vs_baseline": 1.6,
+     "peak_demand_served_today": 0.349
+    },
+    {
+     "home_access": 0.35,
+     "public_load_vs_baseline": 1.3,
+     "peak_demand_served_today": 0.362
+    },
+    {
+     "home_access": 0.5,
+     "public_load_vs_baseline": 1.0,
+     "peak_demand_served_today": 0.376
+    },
+    {
+     "home_access": 0.65,
+     "public_load_vs_baseline": 0.7,
+     "peak_demand_served_today": 0.395
+    },
+    {
+     "home_access": 0.8,
+     "public_load_vs_baseline": 0.4,
+     "peak_demand_served_today": 0.416
+    },
+    {
+     "home_access": 0.9,
+     "public_load_vs_baseline": 0.2,
+     "peak_demand_served_today": 0.423
+    }
+   ]
+  },
+  "car": {
+   "label": "Cars fast DC",
+   "baseline_home_access": 0.667,
+   "rows": [
+    {
+     "home_access": 0.2,
+     "public_load_vs_baseline": 2.4,
+     "peak_demand_served_today": 0.505
+    },
+    {
+     "home_access": 0.35,
+     "public_load_vs_baseline": 1.95,
+     "peak_demand_served_today": 0.518
+    },
+    {
+     "home_access": 0.5,
+     "public_load_vs_baseline": 1.5,
+     "peak_demand_served_today": 0.534
+    },
+    {
+     "home_access": 0.65,
+     "public_load_vs_baseline": 1.05,
+     "peak_demand_served_today": 0.559
+    },
+    {
+     "home_access": 0.8,
+     "public_load_vs_baseline": 0.6,
+     "peak_demand_served_today": 0.589
+    },
+    {
+     "home_access": 0.9,
+     "public_load_vs_baseline": 0.3,
+     "peak_demand_served_today": 0.609
+    }
+   ]
+  }
+ }
+}

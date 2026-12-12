@@ -1,0 +1,170 @@
+{
+  "data": {
+    "fy": [
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25",
+      "2025-26"
+    ],
+    "registrations_as_downloaded": [
+      37977.0,
+      87018.0,
+      134791.0,
+      153538.0,
+      193846.0,
+      224095.0
+    ],
+    "scale_k": 0.5738,
+    "note": "yearly files sum to 831,265 but active stock is 476,964; flows scaled by k. FY2025-26 is a COMPLETE year."
+  },
+  "backtest_one_step_ahead_MAPE_pct": {
+    "naive": {
+      "mape_pct": 15.5,
+      "per_fold_pct": [
+        12.2,
+        20.8,
+        13.5
+      ]
+    },
+    "linear": {
+      "mape_pct": 9.5,
+      "per_fold_pct": [
+        19.5,
+        4.2,
+        4.8
+      ]
+    },
+    "damped": {
+      "mape_pct": 12.3,
+      "per_fold_pct": [
+        21.5,
+        13.1,
+        2.4
+      ]
+    },
+    "persist": {
+      "mape_pct": 18.3,
+      "per_fold_pct": [
+        36.0,
+        9.8,
+        9.2
+      ]
+    },
+    "exponential": {
+      "mape_pct": 58.2,
+      "per_fold_pct": [
+        76.5,
+        49.2,
+        48.9
+      ]
+    }
+  },
+  "forecast_registrations_per_year_as_downloaded": {
+    "low (damped growth)": [
+      248573,
+      267580,
+      281902,
+      292464
+    ],
+    "central (linear trend)": [
+      265526,
+      301807,
+      338087,
+      374368
+    ],
+    "high (last year's growth persists)": [
+      259064,
+      299490,
+      346225,
+      400252
+    ]
+  },
+  "stock_end_FY2029_30": {
+    "low (damped growth)": 1102683,
+    "central (linear trend)": 1211282,
+    "high (last year's growth persists)": 1225766
+  },
+  "charge_points_needed": {
+    "today": {
+      "sessions_x0.5": {
+        "pooled": 600,
+        "stations": 764
+      },
+      "sessions_x1.0": {
+        "pooled": 1196,
+        "stations": 1524
+      },
+      "sessions_x2.0": {
+        "pooled": 2387,
+        "stations": 3040
+      }
+    },
+    "2030": {
+      "sessions_x0.5": {
+        "low (damped growth)": {
+          "pooled": 1382,
+          "stations": 1756
+        },
+        "central (linear trend)": {
+          "pooled": 1517,
+          "stations": 1932
+        },
+        "high (last year's growth persists)": {
+          "pooled": 1536,
+          "stations": 1952
+        }
+      },
+      "sessions_x1.0": {
+        "low (damped growth)": {
+          "pooled": 2759,
+          "stations": 3508
+        },
+        "central (linear trend)": {
+          "pooled": 3031,
+          "stations": 3856
+        },
+        "high (last year's growth persists)": {
+          "pooled": 3067,
+          "stations": 3900
+        }
+      },
+      "sessions_x2.0": {
+        "low (damped growth)": {
+          "pooled": 5515,
+          "stations": 7016
+        },
+        "central (linear trend)": {
+          "pooled": 6058,
+          "stations": 7708
+        },
+        "high (last year's growth persists)": {
+          "pooled": 6130,
+          "stations": 7800
+        }
+      }
+    }
+  },
+  "official_delhi_points_today": 2452,
+  "assumptions": {
+    "sessions_per_ev_per_day": {
+      "light": 0.041666666666666664,
+      "car": 0.1
+    },
+    "session_min": {
+      "light": 30,
+      "car": 30
+    },
+    "peak_hour_share": 0.1,
+    "max_avg_wait_min": 15.0,
+    "plugs_per_station_design": 4,
+    "type_split_held_at_today": {
+      "2W": 211189,
+      "3W": 190397,
+      "4W": 66726
+    },
+    "scrappage_ignored": true
+  },
+  "reading_guide": "pooled = lower bound (all plugs shared city-wide); stations = every 4-plug station sized alone (no sharing). Truth lies between."
+}

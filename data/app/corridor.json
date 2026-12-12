@@ -1,0 +1,167 @@
+{
+ "corridor": "NH-48 Delhi-Jaipur",
+ "length_km": 278.8,
+ "waypoints": [
+  {
+   "name": "Delhi (Dhaula Kuan)",
+   "lat": 28.5917,
+   "lon": 77.1618,
+   "km": 0.0
+  },
+  {
+   "name": "Gurugram (Kherki Daula)",
+   "lat": 28.3946,
+   "lon": 76.983,
+   "km": 32.2
+  },
+  {
+   "name": "Manesar",
+   "lat": 28.3551,
+   "lon": 76.937,
+   "km": 39.5
+  },
+  {
+   "name": "Dharuhera",
+   "lat": 28.21,
+   "lon": 76.79,
+   "km": 64.3
+  },
+  {
+   "name": "Bawal",
+   "lat": 28.08,
+   "lon": 76.58,
+   "km": 93.3
+  },
+  {
+   "name": "Behror",
+   "lat": 27.89,
+   "lon": 76.28,
+   "km": 135.0
+  },
+  {
+   "name": "Shahjahanpur",
+   "lat": 27.79,
+   "lon": 76.15,
+   "km": 154.4
+  },
+  {
+   "name": "Kotputli",
+   "lat": 27.7,
+   "lon": 76.2,
+   "km": 167.3
+  },
+  {
+   "name": "Shahpura",
+   "lat": 27.38,
+   "lon": 75.96,
+   "km": 216.4
+  },
+  {
+   "name": "Chandwaji",
+   "lat": 27.14,
+   "lon": 75.88,
+   "km": 248.4
+  },
+  {
+   "name": "Jaipur (Ajmer Rd)",
+   "lat": 26.92,
+   "lon": 75.78,
+   "km": 278.8
+  }
+ ],
+ "known_fast_km": [
+  16.5,
+  18.0,
+  19.0,
+  20.5,
+  25.5,
+  45.0,
+  58.5,
+  84.5
+ ],
+ "new_site_km": [
+  71.5,
+  108.8,
+  133.1,
+  157.3,
+  181.6,
+  205.9,
+  230.2,
+  254.5
+ ],
+ "new_sites": [
+  {
+   "km": 71.5,
+   "lat": 28.1778,
+   "lon": 76.738
+  },
+  {
+   "km": 108.8,
+   "lat": 28.0092,
+   "lon": 76.4682
+  },
+  {
+   "km": 133.1,
+   "lat": 27.8984,
+   "lon": 76.2933
+  },
+  {
+   "km": 157.3,
+   "lat": 27.7699,
+   "lon": 76.1612
+  },
+  {
+   "km": 181.6,
+   "lat": 27.6066,
+   "lon": 76.13
+  },
+  {
+   "km": 205.9,
+   "lat": 27.4484,
+   "lon": 76.0113
+  },
+  {
+   "km": 230.2,
+   "lat": 27.2765,
+   "lon": 75.9255
+  },
+  {
+   "km": 254.5,
+   "lat": 27.0958,
+   "lon": 75.8599
+  }
+ ],
+ "max_gap_before_km": 194.3,
+ "max_gap_after_km": 24.3,
+ "rule_km": 25.0,
+ "queue_per_stop": {
+  "low": {
+   "ev_per_day": 500,
+   "erlangs_per_stop": 0.94,
+   "plugs_per_stop": 2
+  },
+  "base": {
+   "ev_per_day": 2000,
+   "erlangs_per_stop": 3.75,
+   "plugs_per_stop": 5
+  },
+  "high": {
+   "ev_per_day": 6000,
+   "erlangs_per_stop": 11.25,
+   "plugs_per_stop": 13
+  }
+ },
+ "assumptions": {
+  "C-TRAF-1": {
+   "low": 500,
+   "base": 2000,
+   "high": 6000
+  },
+  "C-STOP-1": 0.15,
+  "C-CIRC-1": 1.15,
+  "peak_share": 0.1,
+  "session_min": 30.0,
+  "wmax_min": 15.0
+ },
+ "limits": "Waypoints approximate; registry covers NCR only (Rajasthan/Haryana stretches = no data, not no chargers); traffic ASSUMED. Pattern is ready for any other corridor."
+}

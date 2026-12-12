@@ -1,0 +1,53 @@
+{
+ "engine": "xgboost",
+ "backtest_ml": {
+  "2W": {
+   "wape": 0.462,
+   "stock_err_12m": -0.358
+  },
+  "3W": {
+   "wape": 1.673,
+   "stock_err_12m": 1.673
+  },
+  "Car": {
+   "wape": 0.66,
+   "stock_err_12m": -0.66
+  },
+  "Bus": {
+   "wape": 0.506,
+   "stock_err_12m": -0.134
+  },
+  "Goods": {
+   "wape": 0.496,
+   "stock_err_12m": -0.448
+  }
+ },
+ "compare": {
+  "2W": {
+   "damped_holt_wape": 0.329,
+   "logistic_wape": 0.878,
+   "ml_wape": 0.462
+  },
+  "3W": {
+   "damped_holt_wape": 1.305,
+   "logistic_wape": 2.499,
+   "ml_wape": 1.673
+  },
+  "Car": {
+   "damped_holt_wape": 0.404,
+   "logistic_wape": 0.852,
+   "ml_wape": 0.66
+  },
+  "Bus": {
+   "damped_holt_wape": 0.395,
+   "logistic_wape": 0.743,
+   "ml_wape": 0.506
+  },
+  "Goods": {
+   "damped_holt_wape": 0.448,
+   "logistic_wape": 0.848,
+   "ml_wape": 0.496
+  }
+ },
+ "note": "Baseline only. Tree models cannot extrapolate beyond the range seen in training, and Delhi has under 4 years of monthly history; damped Holt remains the headline model unless this table shows otherwise."
+}

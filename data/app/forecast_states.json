@@ -1,0 +1,1829 @@
+{
+ "multiples_from_delhi": {
+  "low": {
+   "2W": 2.85,
+   "3W": 1.35,
+   "Car": 4.32,
+   "Bus": 2.48,
+   "Goods": 4.12
+  },
+  "base": {
+   "2W": 3.44,
+   "3W": 1.37,
+   "Car": 5.73,
+   "Bus": 2.58,
+   "Goods": 4.72
+  },
+  "high": {
+   "2W": 4.05,
+   "3W": 1.46,
+   "Car": 6.91,
+   "Bus": 2.97,
+   "Goods": 5.66
+  }
+ },
+ "states": [
+  {
+   "state": "Uttar Pradesh",
+   "path": "A: state's own monthly history (damped Holt)",
+   "stock_now": {
+    "2W": 454044,
+    "3W": 1310602,
+    "Car": 47101,
+    "Bus": 1062,
+    "Goods": 3327
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 1688576,
+      "3W": 2648433,
+      "Car": 167993,
+      "Bus": 1670,
+      "Goods": 14235
+     },
+     "total_2030": 4520907,
+     "public_plugs_2030": 9879,
+     "depot_plugs_2030": 3410
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 2188850,
+      "3W": 2804110,
+      "Car": 195127,
+      "Bus": 1793,
+      "Goods": 17202
+     },
+     "total_2030": 5207082,
+     "public_plugs_2030": 11382,
+     "depot_plugs_2030": 4017
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 2622552,
+      "3W": 3177487,
+      "Car": 232133,
+      "Bus": 1976,
+      "Goods": 20670
+     },
+     "total_2030": 6054819,
+     "public_plugs_2030": 13248,
+     "depot_plugs_2030": 4743
+    }
+   },
+   "public_plugs_now": 3915
+  },
+  {
+   "state": "Maharashtra",
+   "path": "A: state's own monthly history (damped Holt)",
+   "stock_now": {
+    "2W": 1043402,
+    "3W": 66619,
+    "Car": 122522,
+    "Bus": 5657,
+    "Goods": 11579
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 3094226,
+      "3W": 148448,
+      "Car": 433495,
+      "Bus": 16759,
+      "Goods": 77062
+     },
+     "total_2030": 3769990,
+     "public_plugs_2030": 8927,
+     "depot_plugs_2030": 22030
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 3832966,
+      "3W": 163457,
+      "Car": 537405,
+      "Bus": 20053,
+      "Goods": 110111
+     },
+     "total_2030": 4663992,
+     "public_plugs_2030": 11017,
+     "depot_plugs_2030": 29675
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 4530357,
+      "3W": 187666,
+      "Car": 641126,
+      "Bus": 23652,
+      "Goods": 134744
+     },
+     "total_2030": 5517545,
+     "public_plugs_2030": 13039,
+     "depot_plugs_2030": 35903
+    }
+   },
+   "public_plugs_now": 2929
+  },
+  {
+   "state": "Karnataka",
+   "path": "A: state's own monthly history (damped Holt)",
+   "stock_now": {
+    "2W": 833879,
+    "3W": 41582,
+    "Car": 82326,
+    "Bus": 2016,
+    "Goods": 2949
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 2356485,
+      "3W": 95668,
+      "Car": 235049,
+      "Bus": 2091,
+      "Goods": 11635
+     },
+     "total_2030": 2700930,
+     "public_plugs_2030": 6288,
+     "depot_plugs_2030": 3124
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 2801275,
+      "3W": 100559,
+      "Car": 260893,
+      "Bus": 2159,
+      "Goods": 14397
+     },
+     "total_2030": 3179284,
+     "public_plugs_2030": 7353,
+     "depot_plugs_2030": 3667
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 3293124,
+      "3W": 115303,
+      "Car": 305535,
+      "Bus": 2195,
+      "Goods": 17259
+     },
+     "total_2030": 3733416,
+     "public_plugs_2030": 8633,
+     "depot_plugs_2030": 4214
+    }
+   },
+   "public_plugs_now": 2240
+  },
+  {
+   "state": "Rajasthan",
+   "path": "A: state's own monthly history (damped Holt)",
+   "stock_now": {
+    "2W": 406510,
+    "3W": 146815,
+    "Car": 47483,
+    "Bus": 354,
+    "Goods": 5070
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 1439611,
+      "3W": 296551,
+      "Car": 225269,
+      "Bus": 5560,
+      "Goods": 47978
+     },
+     "total_2030": 2014969,
+     "public_plugs_2030": 4747,
+     "depot_plugs_2030": 11460
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 1951957,
+      "3W": 315437,
+      "Car": 301255,
+      "Bus": 9371,
+      "Goods": 74240
+     },
+     "total_2030": 2652260,
+     "public_plugs_2030": 6234,
+     "depot_plugs_2030": 18088
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 2338319,
+      "3W": 357593,
+      "Car": 364698,
+      "Bus": 11625,
+      "Goods": 91533
+     },
+     "total_2030": 3163767,
+     "public_plugs_2030": 7443,
+     "depot_plugs_2030": 22333
+    }
+   },
+   "public_plugs_now": 1394
+  },
+  {
+   "state": "Tamil Nadu",
+   "path": "A: state's own monthly history (damped Holt)",
+   "stock_now": {
+    "2W": 645595,
+    "3W": 43692,
+    "Car": 59421,
+    "Bus": 961,
+    "Goods": 6706
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 1833411,
+      "3W": 91545,
+      "Car": 252434,
+      "Bus": 2390,
+      "Goods": 23347
+     },
+     "total_2030": 2203127,
+     "public_plugs_2030": 5276,
+     "depot_plugs_2030": 5431
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 2028661,
+      "3W": 92742,
+      "Car": 325231,
+      "Bus": 2638,
+      "Goods": 27489
+     },
+     "total_2030": 2476762,
+     "public_plugs_2030": 6050,
+     "depot_plugs_2030": 6313
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 2374427,
+      "3W": 105005,
+      "Car": 391684,
+      "Bus": 3058,
+      "Goods": 32684
+     },
+     "total_2030": 2906858,
+     "public_plugs_2030": 7127,
+     "depot_plugs_2030": 7469
+    }
+   },
+   "public_plugs_now": 1737
+  },
+  {
+   "state": "Bihar",
+   "path": "A: state's own monthly history (damped Holt)",
+   "stock_now": {
+    "2W": 119879,
+    "3W": 458522,
+    "Car": 5095,
+    "Bus": 105,
+    "Goods": 669
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 481432,
+      "3W": 1078182,
+      "Car": 18581,
+      "Bus": 804,
+      "Goods": 3404
+     },
+     "total_2030": 1582405,
+     "public_plugs_2030": 3346,
+     "depot_plugs_2030": 1004
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 652060,
+      "3W": 1195893,
+      "Car": 22330,
+      "Bus": 1179,
+      "Goods": 4511
+     },
+     "total_2030": 1875972,
+     "public_plugs_2030": 3965,
+     "depot_plugs_2030": 1382
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 785105,
+      "3W": 1380236,
+      "Car": 26638,
+      "Bus": 1447,
+      "Goods": 5471
+     },
+     "total_2030": 2198898,
+     "public_plugs_2030": 4648,
+     "depot_plugs_2030": 1685
+    }
+   },
+   "public_plugs_now": 1234
+  },
+  {
+   "state": "Kerala",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 354872,
+    "3W": 31444,
+    "Car": 74052,
+    "Bus": 189,
+    "Goods": 1778
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 1010245,
+      "3W": 42388,
+      "Car": 319570,
+      "Bus": 469,
+      "Goods": 7332
+     },
+     "total_2030": 1380004,
+     "public_plugs_2030": 3795,
+     "depot_plugs_2030": 1576
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 1220372,
+      "3W": 43002,
+      "Car": 423958,
+      "Bus": 487,
+      "Goods": 8400
+     },
+     "total_2030": 1696218,
+     "public_plugs_2030": 4756,
+     "depot_plugs_2030": 1782
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 1436746,
+      "3W": 45891,
+      "Car": 511435,
+      "Bus": 561,
+      "Goods": 10055
+     },
+     "total_2030": 2004688,
+     "public_plugs_2030": 5650,
+     "depot_plugs_2030": 2123
+    }
+   },
+   "public_plugs_now": 1179
+  },
+  {
+   "state": "Madhya Pradesh",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 377322,
+    "3W": 158340,
+    "Car": 18012,
+    "Bus": 406,
+    "Goods": 1516
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 1074155,
+      "3W": 213449,
+      "Car": 77731,
+      "Bus": 1007,
+      "Goods": 6251
+     },
+     "total_2030": 1372594,
+     "public_plugs_2030": 3075,
+     "depot_plugs_2030": 1625
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 1297575,
+      "3W": 216539,
+      "Car": 103121,
+      "Bus": 1046,
+      "Goods": 7162
+     },
+     "total_2030": 1625444,
+     "public_plugs_2030": 3673,
+     "depot_plugs_2030": 1812
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 1527638,
+      "3W": 231089,
+      "Car": 124399,
+      "Bus": 1206,
+      "Goods": 8574
+     },
+     "total_2030": 1892905,
+     "public_plugs_2030": 4290,
+     "depot_plugs_2030": 2147
+    }
+   },
+   "public_plugs_now": 1210
+  },
+  {
+   "state": "Gujarat",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 367549,
+    "3W": 19595,
+    "Car": 51179,
+    "Bus": 1728,
+    "Goods": 1312
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 1046333,
+      "3W": 26415,
+      "Car": 220862,
+      "Bus": 4288,
+      "Goods": 5410
+     },
+     "total_2030": 1303308,
+     "public_plugs_2030": 3343,
+     "depot_plugs_2030": 2988
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 1263967,
+      "3W": 26797,
+      "Car": 293007,
+      "Bus": 4451,
+      "Goods": 6198
+     },
+     "total_2030": 1594420,
+     "public_plugs_2030": 4158,
+     "depot_plugs_2030": 3209
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 1488070,
+      "3W": 28598,
+      "Car": 353464,
+      "Bus": 5131,
+      "Goods": 7420
+     },
+     "total_2030": 1882683,
+     "public_plugs_2030": 4931,
+     "depot_plugs_2030": 3751
+    }
+   },
+   "public_plugs_now": 1066
+  },
+  {
+   "state": "Telangana",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 299572,
+    "3W": 21219,
+    "Car": 69490,
+    "Bus": 1109,
+    "Goods": 1449
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 852817,
+      "3W": 28604,
+      "Car": 299883,
+      "Bus": 2752,
+      "Goods": 5975
+     },
+     "total_2030": 1190032,
+     "public_plugs_2030": 3339,
+     "depot_plugs_2030": 2381
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 1030200,
+      "3W": 29018,
+      "Car": 397840,
+      "Bus": 2856,
+      "Goods": 6845
+     },
+     "total_2030": 1466760,
+     "public_plugs_2030": 4200,
+     "depot_plugs_2030": 2591
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 1212856,
+      "3W": 30968,
+      "Car": 479928,
+      "Bus": 3293,
+      "Goods": 8195
+     },
+     "total_2030": 1735240,
+     "public_plugs_2030": 4995,
+     "depot_plugs_2030": 3043
+    }
+   },
+   "public_plugs_now": 1019
+  },
+  {
+   "state": "Delhi",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 211739,
+    "3W": 207774,
+    "Car": 67254,
+    "Bus": 5630,
+    "Goods": 4652
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 602776,
+      "3W": 280088,
+      "Car": 290234,
+      "Bus": 13970,
+      "Goods": 19183
+     },
+     "total_2030": 1206251,
+     "public_plugs_2030": 3294,
+     "depot_plugs_2030": 10021
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 728151,
+      "3W": 284143,
+      "Car": 385039,
+      "Bus": 14501,
+      "Goods": 21977
+     },
+     "total_2030": 1433811,
+     "public_plugs_2030": 4038,
+     "depot_plugs_2030": 10784
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 857253,
+      "3W": 303236,
+      "Car": 464485,
+      "Bus": 16718,
+      "Goods": 26309
+     },
+     "total_2030": 1668000,
+     "public_plugs_2030": 4744,
+     "depot_plugs_2030": 12613
+    }
+   },
+   "public_plugs_now": 1214
+  },
+  {
+   "state": "Odisha",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 323427,
+    "3W": 29994,
+    "Car": 18150,
+    "Bus": 556,
+    "Goods": 2068
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 920727,
+      "3W": 40433,
+      "Car": 78326,
+      "Bus": 1380,
+      "Goods": 8528
+     },
+     "total_2030": 1049394,
+     "public_plugs_2030": 2398,
+     "depot_plugs_2030": 2219
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 1112235,
+      "3W": 41019,
+      "Car": 103911,
+      "Bus": 1432,
+      "Goods": 9770
+     },
+     "total_2030": 1268367,
+     "public_plugs_2030": 2926,
+     "depot_plugs_2030": 2473
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 1309437,
+      "3W": 43775,
+      "Car": 125352,
+      "Bus": 1651,
+      "Goods": 11695
+     },
+     "total_2030": 1491909,
+     "public_plugs_2030": 3450,
+     "depot_plugs_2030": 2931
+    }
+   },
+   "public_plugs_now": 831
+  },
+  {
+   "state": "Andhra Pradesh",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 253434,
+    "3W": 24709,
+    "Car": 22866,
+    "Bus": 303,
+    "Goods": 1459
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 721472,
+      "3W": 33309,
+      "Car": 98678,
+      "Bus": 752,
+      "Goods": 6016
+     },
+     "total_2030": 860227,
+     "public_plugs_2030": 2069,
+     "depot_plugs_2030": 1464
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 871536,
+      "3W": 33791,
+      "Car": 130911,
+      "Bus": 780,
+      "Goods": 6893
+     },
+     "total_2030": 1043911,
+     "public_plugs_2030": 2544,
+     "depot_plugs_2030": 1639
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 1026061,
+      "3W": 36062,
+      "Car": 157922,
+      "Bus": 900,
+      "Goods": 8251
+     },
+     "total_2030": 1229196,
+     "public_plugs_2030": 3007,
+     "depot_plugs_2030": 1945
+    }
+   },
+   "public_plugs_now": 697
+  },
+  {
+   "state": "West Bengal",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 109768,
+    "3W": 224670,
+    "Car": 21532,
+    "Bus": 162,
+    "Goods": 1148
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 312486,
+      "3W": 302865,
+      "Car": 92921,
+      "Bus": 402,
+      "Goods": 4734
+     },
+     "total_2030": 713408,
+     "public_plugs_2030": 1750,
+     "depot_plugs_2030": 1064
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 377482,
+      "3W": 307250,
+      "Car": 123274,
+      "Bus": 417,
+      "Goods": 5423
+     },
+     "total_2030": 813846,
+     "public_plugs_2030": 2046,
+     "depot_plugs_2030": 1199
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 444410,
+      "3W": 327895,
+      "Car": 148709,
+      "Bus": 481,
+      "Goods": 6492
+     },
+     "total_2030": 927987,
+     "public_plugs_2030": 2356,
+     "depot_plugs_2030": 1426
+    }
+   },
+   "public_plugs_now": 808
+  },
+  {
+   "state": "Chhattisgarh",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 152388,
+    "3W": 64477,
+    "Car": 10920,
+    "Bus": 0,
+    "Goods": 646
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 433816,
+      "3W": 86918,
+      "Car": 47125,
+      "Bus": 0,
+      "Goods": 2664
+     },
+     "total_2030": 570523,
+     "public_plugs_2030": 1324,
+     "depot_plugs_2030": 494
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 524048,
+      "3W": 88176,
+      "Car": 62519,
+      "Bus": 0,
+      "Goods": 3052
+     },
+     "total_2030": 677795,
+     "public_plugs_2030": 1591,
+     "depot_plugs_2030": 566
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 616963,
+      "3W": 94101,
+      "Car": 75418,
+      "Bus": 0,
+      "Goods": 3653
+     },
+     "total_2030": 790135,
+     "public_plugs_2030": 1862,
+     "depot_plugs_2030": 677
+    }
+   },
+   "public_plugs_now": 510
+  },
+  {
+   "state": "Assam",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 18638,
+    "3W": 365295,
+    "Car": 2056,
+    "Bus": 376,
+    "Goods": 386
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 53058,
+      "3W": 492434,
+      "Car": 8873,
+      "Bus": 933,
+      "Goods": 1592
+     },
+     "total_2030": 556889,
+     "public_plugs_2030": 1184,
+     "depot_plugs_2030": 727
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 64094,
+      "3W": 499563,
+      "Car": 11771,
+      "Bus": 968,
+      "Goods": 1824
+     },
+     "total_2030": 578220,
+     "public_plugs_2030": 1237,
+     "depot_plugs_2030": 787
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 75458,
+      "3W": 533130,
+      "Car": 14200,
+      "Bus": 1117,
+      "Goods": 2183
+     },
+     "total_2030": 626087,
+     "public_plugs_2030": 1343,
+     "depot_plugs_2030": 922
+    }
+   },
+   "public_plugs_now": 814
+  },
+  {
+   "state": "Punjab",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 102281,
+    "3W": 77955,
+    "Car": 13632,
+    "Bus": 12,
+    "Goods": 737
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 291172,
+      "3W": 105087,
+      "Car": 58829,
+      "Bus": 30,
+      "Goods": 3039
+     },
+     "total_2030": 458156,
+     "public_plugs_2030": 1123,
+     "depot_plugs_2030": 577
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 351735,
+      "3W": 106608,
+      "Car": 78045,
+      "Bus": 31,
+      "Goods": 3482
+     },
+     "total_2030": 539901,
+     "public_plugs_2030": 1349,
+     "depot_plugs_2030": 660
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 414098,
+      "3W": 113771,
+      "Car": 94148,
+      "Bus": 36,
+      "Goods": 4168
+     },
+     "total_2030": 626222,
+     "public_plugs_2030": 1575,
+     "depot_plugs_2030": 789
+    }
+   },
+   "public_plugs_now": 447
+  },
+  {
+   "state": "Haryana",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 74241,
+    "3W": 100605,
+    "Car": 18457,
+    "Bus": 335,
+    "Goods": 2307
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 211348,
+      "3W": 135620,
+      "Car": 79651,
+      "Bus": 831,
+      "Goods": 9513
+     },
+     "total_2030": 436963,
+     "public_plugs_2030": 1125,
+     "depot_plugs_2030": 2147
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 255308,
+      "3W": 137583,
+      "Car": 105669,
+      "Bus": 863,
+      "Goods": 10899
+     },
+     "total_2030": 510322,
+     "public_plugs_2030": 1350,
+     "depot_plugs_2030": 2419
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 300574,
+      "3W": 146828,
+      "Car": 127472,
+      "Bus": 995,
+      "Goods": 13047
+     },
+     "total_2030": 588916,
+     "public_plugs_2030": 1573,
+     "depot_plugs_2030": 2878
+    }
+   },
+   "public_plugs_now": 460
+  },
+  {
+   "state": "Jharkhand",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 55714,
+    "3W": 88022,
+    "Car": 3405,
+    "Bus": 17,
+    "Goods": 367
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 158606,
+      "3W": 118658,
+      "Car": 14694,
+      "Bus": 42,
+      "Goods": 1513
+     },
+     "total_2030": 293513,
+     "public_plugs_2030": 655,
+     "depot_plugs_2030": 301
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 191595,
+      "3W": 120375,
+      "Car": 19494,
+      "Bus": 44,
+      "Goods": 1734
+     },
+     "total_2030": 333242,
+     "public_plugs_2030": 751,
+     "depot_plugs_2030": 343
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 225565,
+      "3W": 128464,
+      "Car": 23516,
+      "Bus": 50,
+      "Goods": 2076
+     },
+     "total_2030": 379672,
+     "public_plugs_2030": 858,
+     "depot_plugs_2030": 409
+    }
+   },
+   "public_plugs_now": 320
+  },
+  {
+   "state": "Uttarakhand",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 41883,
+    "3W": 63348,
+    "Car": 5158,
+    "Bus": 58,
+    "Goods": 107
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 119232,
+      "3W": 85396,
+      "Car": 22259,
+      "Bus": 144,
+      "Goods": 441
+     },
+     "total_2030": 227472,
+     "public_plugs_2030": 541,
+     "depot_plugs_2030": 149
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 144032,
+      "3W": 86632,
+      "Car": 29530,
+      "Bus": 149,
+      "Goods": 505
+     },
+     "total_2030": 260849,
+     "public_plugs_2030": 631,
+     "depot_plugs_2030": 164
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 169569,
+      "3W": 92453,
+      "Car": 35623,
+      "Bus": 172,
+      "Goods": 605
+     },
+     "total_2030": 298423,
+     "public_plugs_2030": 728,
+     "depot_plugs_2030": 193
+    }
+   },
+   "public_plugs_now": 248
+  },
+  {
+   "state": "Goa",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 41872,
+    "3W": 227,
+    "Car": 7047,
+    "Bus": 211,
+    "Goods": 167
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 119201,
+      "3W": 306,
+      "Car": 30411,
+      "Bus": 524,
+      "Goods": 689
+     },
+     "total_2030": 151130,
+     "public_plugs_2030": 405,
+     "depot_plugs_2030": 371
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 143994,
+      "3W": 310,
+      "Car": 40345,
+      "Bus": 543,
+      "Goods": 789
+     },
+     "total_2030": 185982,
+     "public_plugs_2030": 506,
+     "depot_plugs_2030": 399
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 169524,
+      "3W": 331,
+      "Car": 48670,
+      "Bus": 627,
+      "Goods": 944
+     },
+     "total_2030": 220096,
+     "public_plugs_2030": 601,
+     "depot_plugs_2030": 466
+    }
+   },
+   "public_plugs_now": 126
+  },
+  {
+   "state": "Jammu and Kashmir",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 14929,
+    "3W": 40200,
+    "Car": 1971,
+    "Bus": 240,
+    "Goods": 111
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 42500,
+      "3W": 54191,
+      "Car": 8506,
+      "Bus": 596,
+      "Goods": 458
+     },
+     "total_2030": 106250,
+     "public_plugs_2030": 247,
+     "depot_plugs_2030": 361
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 51339,
+      "3W": 54976,
+      "Car": 11284,
+      "Bus": 618,
+      "Goods": 524
+     },
+     "total_2030": 118742,
+     "public_plugs_2030": 281,
+     "depot_plugs_2030": 385
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 60442,
+      "3W": 58670,
+      "Car": 13613,
+      "Bus": 713,
+      "Goods": 628
+     },
+     "total_2030": 134065,
+     "public_plugs_2030": 320,
+     "depot_plugs_2030": 447
+    }
+   },
+   "public_plugs_now": 128
+  },
+  {
+   "state": "Chandigarh",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 7852,
+    "3W": 12239,
+    "Car": 7327,
+    "Bus": 186,
+    "Goods": 156
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 22353,
+      "3W": 16499,
+      "Car": 31620,
+      "Bus": 462,
+      "Goods": 643
+     },
+     "total_2030": 71576,
+     "public_plugs_2030": 243,
+     "depot_plugs_2030": 334
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 27002,
+      "3W": 16738,
+      "Car": 41948,
+      "Bus": 479,
+      "Goods": 737
+     },
+     "total_2030": 86904,
+     "public_plugs_2030": 305,
+     "depot_plugs_2030": 359
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 31790,
+      "3W": 17862,
+      "Car": 50603,
+      "Bus": 552,
+      "Goods": 882
+     },
+     "total_2030": 101690,
+     "public_plugs_2030": 360,
+     "depot_plugs_2030": 420
+    }
+   },
+   "public_plugs_now": 82
+  },
+  {
+   "state": "Puducherry",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 18599,
+    "3W": 1504,
+    "Car": 676,
+    "Bus": 51,
+    "Goods": 35
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 52947,
+      "3W": 2027,
+      "Car": 2917,
+      "Bus": 127,
+      "Goods": 144
+     },
+     "total_2030": 58163,
+     "public_plugs_2030": 132,
+     "depot_plugs_2030": 86
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 63960,
+      "3W": 2057,
+      "Car": 3870,
+      "Bus": 131,
+      "Goods": 165
+     },
+     "total_2030": 70184,
+     "public_plugs_2030": 160,
+     "depot_plugs_2030": 92
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 75300,
+      "3W": 2195,
+      "Car": 4669,
+      "Bus": 151,
+      "Goods": 198
+     },
+     "total_2030": 82514,
+     "public_plugs_2030": 188,
+     "depot_plugs_2030": 108
+    }
+   },
+   "public_plugs_now": 49
+  },
+  {
+   "state": "Tripura",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 2010,
+    "3W": 44582,
+    "Car": 165,
+    "Bus": 0,
+    "Goods": 176
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 5722,
+      "3W": 60098,
+      "Car": 712,
+      "Bus": 0,
+      "Goods": 726
+     },
+     "total_2030": 67258,
+     "public_plugs_2030": 144,
+     "depot_plugs_2030": 135
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 6912,
+      "3W": 60969,
+      "Car": 945,
+      "Bus": 0,
+      "Goods": 831
+     },
+     "total_2030": 69657,
+     "public_plugs_2030": 149,
+     "depot_plugs_2030": 154
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 8138,
+      "3W": 65065,
+      "Car": 1140,
+      "Bus": 0,
+      "Goods": 995
+     },
+     "total_2030": 75338,
+     "public_plugs_2030": 161,
+     "depot_plugs_2030": 185
+    }
+   },
+   "public_plugs_now": 101
+  },
+  {
+   "state": "Himachal Pradesh",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 5736,
+    "3W": 636,
+    "Car": 2263,
+    "Bus": 383,
+    "Goods": 163
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 16329,
+      "3W": 857,
+      "Car": 9766,
+      "Bus": 950,
+      "Goods": 672
+     },
+     "total_2030": 28575,
+     "public_plugs_2030": 88,
+     "depot_plugs_2030": 565
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 19726,
+      "3W": 870,
+      "Car": 12956,
+      "Bus": 986,
+      "Goods": 770
+     },
+     "total_2030": 35308,
+     "public_plugs_2030": 112,
+     "depot_plugs_2030": 600
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 23223,
+      "3W": 928,
+      "Car": 15629,
+      "Bus": 1137,
+      "Goods": 922
+     },
+     "total_2030": 41840,
+     "public_plugs_2030": 132,
+     "depot_plugs_2030": 698
+    }
+   },
+   "public_plugs_now": 28
+  },
+  {
+   "state": "Manipur",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 1395,
+    "3W": 2836,
+    "Car": 373,
+    "Bus": 0,
+    "Goods": 3
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 3971,
+      "3W": 3823,
+      "Car": 1610,
+      "Bus": 0,
+      "Goods": 12
+     },
+     "total_2030": 9416,
+     "public_plugs_2030": 28,
+     "depot_plugs_2030": 3
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 4797,
+      "3W": 3878,
+      "Car": 2135,
+      "Bus": 0,
+      "Goods": 14
+     },
+     "total_2030": 10825,
+     "public_plugs_2030": 32,
+     "depot_plugs_2030": 3
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 5648,
+      "3W": 4139,
+      "Car": 2576,
+      "Bus": 0,
+      "Goods": 17
+     },
+     "total_2030": 12380,
+     "public_plugs_2030": 36,
+     "depot_plugs_2030": 4
+    }
+   },
+   "public_plugs_now": 13
+  },
+  {
+   "state": "Mizoram",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 2979,
+    "3W": 1,
+    "Car": 25,
+    "Bus": 0,
+    "Goods": 0
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 8481,
+      "3W": 1,
+      "Car": 108,
+      "Bus": 0,
+      "Goods": 0
+     },
+     "total_2030": 8590,
+     "public_plugs_2030": 21,
+     "depot_plugs_2030": 0
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 10245,
+      "3W": 1,
+      "Car": 143,
+      "Bus": 0,
+      "Goods": 0
+     },
+     "total_2030": 10389,
+     "public_plugs_2030": 25,
+     "depot_plugs_2030": 0
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 12061,
+      "3W": 1,
+      "Car": 173,
+      "Bus": 0,
+      "Goods": 0
+     },
+     "total_2030": 12235,
+     "public_plugs_2030": 29,
+     "depot_plugs_2030": 0
+    }
+   },
+   "public_plugs_now": 9
+  },
+  {
+   "state": "Meghalaya",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 643,
+    "3W": 1695,
+    "Car": 292,
+    "Bus": 17,
+    "Goods": 243
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 1830,
+      "3W": 2285,
+      "Car": 1260,
+      "Bus": 42,
+      "Goods": 1002
+     },
+     "total_2030": 6420,
+     "public_plugs_2030": 18,
+     "depot_plugs_2030": 206
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 2211,
+      "3W": 2318,
+      "Car": 1672,
+      "Bus": 44,
+      "Goods": 1148
+     },
+     "total_2030": 7393,
+     "public_plugs_2030": 21,
+     "depot_plugs_2030": 234
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 2603,
+      "3W": 2474,
+      "Car": 2017,
+      "Bus": 50,
+      "Goods": 1374
+     },
+     "total_2030": 8518,
+     "public_plugs_2030": 24,
+     "depot_plugs_2030": 279
+    }
+   },
+   "public_plugs_now": 9
+  },
+  {
+   "state": "UT of DNH and DD",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 897,
+    "3W": 121,
+    "Car": 317,
+    "Bus": 25,
+    "Goods": 23
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 2554,
+      "3W": 163,
+      "Car": 1368,
+      "Bus": 62,
+      "Goods": 95
+     },
+     "total_2030": 4242,
+     "public_plugs_2030": 15,
+     "depot_plugs_2030": 47
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 3085,
+      "3W": 165,
+      "Car": 1815,
+      "Bus": 64,
+      "Goods": 109
+     },
+     "total_2030": 5238,
+     "public_plugs_2030": 19,
+     "depot_plugs_2030": 51
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 3632,
+      "3W": 177,
+      "Car": 2189,
+      "Bus": 74,
+      "Goods": 130
+     },
+     "total_2030": 6202,
+     "public_plugs_2030": 21,
+     "depot_plugs_2030": 60
+    }
+   },
+   "public_plugs_now": 6
+  },
+  {
+   "state": "Andaman & Nicobar Island",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 279,
+    "3W": 30,
+    "Car": 238,
+    "Bus": 42,
+    "Goods": 5
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 794,
+      "3W": 40,
+      "Car": 1027,
+      "Bus": 104,
+      "Goods": 21
+     },
+     "total_2030": 1987,
+     "public_plugs_2030": 10,
+     "depot_plugs_2030": 53
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 959,
+      "3W": 41,
+      "Car": 1363,
+      "Bus": 108,
+      "Goods": 24
+     },
+     "total_2030": 2495,
+     "public_plugs_2030": 11,
+     "depot_plugs_2030": 56
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 1130,
+      "3W": 44,
+      "Car": 1644,
+      "Bus": 125,
+      "Goods": 28
+     },
+     "total_2030": 2970,
+     "public_plugs_2030": 14,
+     "depot_plugs_2030": 64
+    }
+   },
+   "public_plugs_now": 4
+  },
+  {
+   "state": "Arunachal Pradesh",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 118,
+    "3W": 15,
+    "Car": 186,
+    "Bus": 12,
+    "Goods": 5
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 336,
+      "3W": 20,
+      "Car": 803,
+      "Bus": 30,
+      "Goods": 21
+     },
+     "total_2030": 1209,
+     "public_plugs_2030": 7,
+     "depot_plugs_2030": 18
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 406,
+      "3W": 21,
+      "Car": 1065,
+      "Bus": 31,
+      "Goods": 24
+     },
+     "total_2030": 1546,
+     "public_plugs_2030": 9,
+     "depot_plugs_2030": 20
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 478,
+      "3W": 22,
+      "Car": 1285,
+      "Bus": 36,
+      "Goods": 28
+     },
+     "total_2030": 1848,
+     "public_plugs_2030": 10,
+     "depot_plugs_2030": 23
+    }
+   },
+   "public_plugs_now": 3
+  },
+  {
+   "state": "Lakshadweep",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 143,
+    "3W": 13,
+    "Car": 7,
+    "Bus": 0,
+    "Goods": 0
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 407,
+      "3W": 18,
+      "Car": 30,
+      "Bus": 0,
+      "Goods": 0
+     },
+     "total_2030": 455,
+     "public_plugs_2030": 3,
+     "depot_plugs_2030": 0
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 492,
+      "3W": 18,
+      "Car": 40,
+      "Bus": 0,
+      "Goods": 0
+     },
+     "total_2030": 550,
+     "public_plugs_2030": 3,
+     "depot_plugs_2030": 0
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 579,
+      "3W": 19,
+      "Car": 48,
+      "Bus": 0,
+      "Goods": 0
+     },
+     "total_2030": 646,
+     "public_plugs_2030": 3,
+     "depot_plugs_2030": 0
+    }
+   },
+   "public_plugs_now": 2
+  },
+  {
+   "state": "Nagaland",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 78,
+    "3W": 2,
+    "Car": 34,
+    "Bus": 0,
+    "Goods": 6
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 222,
+      "3W": 3,
+      "Car": 147,
+      "Bus": 0,
+      "Goods": 25
+     },
+     "total_2030": 396,
+     "public_plugs_2030": 4,
+     "depot_plugs_2030": 5
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 268,
+      "3W": 3,
+      "Car": 195,
+      "Bus": 0,
+      "Goods": 28
+     },
+     "total_2030": 494,
+     "public_plugs_2030": 4,
+     "depot_plugs_2030": 6
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 316,
+      "3W": 3,
+      "Car": 235,
+      "Bus": 0,
+      "Goods": 34
+     },
+     "total_2030": 587,
+     "public_plugs_2030": 4,
+     "depot_plugs_2030": 7
+    }
+   },
+   "public_plugs_now": 2
+  },
+  {
+   "state": "Ladakh",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 63,
+    "3W": 1,
+    "Car": 22,
+    "Bus": 20,
+    "Goods": 1
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 179,
+      "3W": 1,
+      "Car": 95,
+      "Bus": 50,
+      "Goods": 4
+     },
+     "total_2030": 329,
+     "public_plugs_2030": 3,
+     "depot_plugs_2030": 24
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 217,
+      "3W": 1,
+      "Car": 126,
+      "Bus": 52,
+      "Goods": 5
+     },
+     "total_2030": 400,
+     "public_plugs_2030": 4,
+     "depot_plugs_2030": 25
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 255,
+      "3W": 1,
+      "Car": 152,
+      "Bus": 59,
+      "Goods": 6
+     },
+     "total_2030": 474,
+     "public_plugs_2030": 4,
+     "depot_plugs_2030": 30
+    }
+   },
+   "public_plugs_now": 2
+  },
+  {
+   "state": "Sikkim",
+   "path": "B: Delhi growth multiple (ASSUMED A-STATE-1)",
+   "stock_now": {
+    "2W": 14,
+    "3W": 0,
+    "Car": 22,
+    "Bus": 0,
+    "Goods": 0
+   },
+   "scenarios": {
+    "low": {
+     "stock_2030": {
+      "2W": 40,
+      "3W": 0,
+      "Car": 95,
+      "Bus": 0,
+      "Goods": 0
+     },
+     "total_2030": 135,
+     "public_plugs_2030": 3,
+     "depot_plugs_2030": 0
+    },
+    "base": {
+     "stock_2030": {
+      "2W": 48,
+      "3W": 0,
+      "Car": 126,
+      "Bus": 0,
+      "Goods": 0
+     },
+     "total_2030": 174,
+     "public_plugs_2030": 3,
+     "depot_plugs_2030": 0
+    },
+    "high": {
+     "stock_2030": {
+      "2W": 57,
+      "3W": 0,
+      "Car": 152,
+      "Bus": 0,
+      "Goods": 0
+     },
+     "total_2030": 209,
+     "public_plugs_2030": 3,
+     "depot_plugs_2030": 0
+    }
+   },
+   "public_plugs_now": 2
+  }
+ ],
+ "n_states_with_own_history": 6,
+ "note": "States on path B use Delhi's growth multiple per class (A-STATE-1): INDICATIVE only; Delhi car multiple includes Delhi-specific EV policy, so other states are probably OVERSTATED. Download state-wise monthly VAHAN reports into data/raw/vahan/states/<State>.csv to switch a state to path A."
+}
