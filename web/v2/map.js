@@ -264,7 +264,72 @@ export async function renderMap(container, { openDrawer, closeDrawer } = {}) {
   let curIntIdx = 1;
   let curBudIdx = 1;
   let selectedCellIdx = -1;
+  let selectedSiteIdx = -1;
   let rafDraw = 0;
+
+  const KIND_LABEL = {
+    metro: "metro station",
+    mall: "mall",
+    fuel: "fuel station",
+    parking: "parking lot",
+    grid: "grid cell centre",
+  };
+
+  function nearestRecSite(px, py) {
+    if (!showRec) return null;
+    const list = currentSites();
+    let best = null;
+    let bd = 12;
+    for (let i = 0; i < list.length; i++) {
+      const s = list[i];
+      const [p, q] = toPx(s.lat, s.lon);
+      const d = Math.hypot(p - px, q - py);
+      if (d < bd) {
+        bd = d;
+        best = { site: s, idx: i };
+      }
+    }
+    return best;
+  }
+
+  function siteDrawerHtml(x) {
+    const k = KIND_LABEL[x.kind] || x.kind;
+    return `
+      <span class="basis-chip assumed">${k}</span>
+      <h3 class="drawer-title">Why here?</h3>
+      <div class="cell-kv-list tabular-nums">
+        <div class="cell-kv-row">
+          <span class="cell-kv-key">Plugs added</span>
+          <span class="cell-kv-val">${x.plugs} plugs</span>
+        </div>
+        <div class="cell-kv-row">
+          <span class="cell-kv-key">Design note</span>
+          <span class="cell-kv-val" style="font-weight:500;">${x.design_note}</span>
+        </div>
+        <div class="cell-kv-row">
+          <span class="cell-kv-key">Erlangs carried</span>
+          <span class="cell-kv-val">${x.demand_erlang} Erlangs</span>
+        </div>
+        <div class="cell-kv-row">
+          <span class="cell-kv-key">Share of demand served</span>
+          <span class="cell-kv-val">${x.share_of_group_demand_pct}% of Delhi's group demand</span>
+        </div>
+        <div class="cell-kv-row">
+          <span class="cell-kv-key">No known station today</span>
+          <span class="cell-kv-val">${x.pct_demand_without_any_station}%</span>
+        </div>
+        <div class="cell-kv-row">
+          <span class="cell-kv-key">Nearest known station</span>
+          <span class="cell-kv-val">${x.nearest_known_station_km} km</span>
+        </div>
+        <div class="cell-kv-row">
+          <span class="cell-kv-key">Grid check</span>
+          <span class="cell-kv-val">${x.grid_load_kw} kW ≤ ${x.grid_limit_kw} kW transformer limit</span>
+        </div>
+      </div>
+      <p class="fc-caption" style="margin-top:14px;">Candidate location, to be verified with landowner and DISCOM. INDICATIVE.</p>
+    `;
+  }
 
   const tooltip = document.getElementById("map-tooltip");
   const ttCell = document.getElementById("tt-cell");
@@ -522,7 +587,7 @@ export async function renderMap(container, { openDrawer, closeDrawer } = {}) {
     }
 
     if (showRec) {
-      currentSites().forEach((x) => {
+      currentSites().forEach((x, idx) => {
         const [p, q] = toPx(x.lat, x.lon);
         if (p < -12 || q < -12 || p > W + 12 || q > H + 12) return;
         const r = 3.5 + Math.min(6, (x.plugs || 1) * 0.8);
@@ -530,8 +595,8 @@ export async function renderMap(container, { openDrawer, closeDrawer } = {}) {
         ctx.arc(p, q, r, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(59, 130, 246, 0.88)";
         ctx.fill();
-        ctx.strokeStyle = "#FFFFFF";
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = idx === selectedSiteIdx ? "#0F6B5C" : "#FFFFFF";
+        ctx.lineWidth = idx === selectedSiteIdx ? 2.5 : 1.5;
         ctx.stroke();
       });
     }
@@ -774,7 +839,25 @@ export async function renderMap(container, { openDrawer, closeDrawer } = {}) {
       scheduleDraw();
       return;
     }
-    if (e.target !== cv || curLay === "none") {
+    if (e.target !== cv) {
+      tooltip.classList.add("hidden");
+      return;
+    }
+    const hs = nearestRecSite(px, py);
+    if (hs) {
+      const k = KIND_LABEL[hs.site.kind] || hs.site.kind;
+      tooltip.innerHTML = `
+        <div><strong>Recommended new site</strong></div>
+        <div>Add <strong>${hs.site.plugs}</strong> charge points here</div>
+        <div>Location type: <strong>${k}</strong></div>
+        <div style="font-size:11px;margin-top:2px;">Click the dot for the “why here” card</div>
+      `;
+      tooltip.classList.remove("hidden");
+      tooltip.style.left = `${Math.min(px + 14, W - 260)}px`;
+      tooltip.style.top = `${Math.max(py - 88, 16)}px`;
+      return;
+    }
+    if (curLay === "none") {
       tooltip.classList.add("hidden");
       return;
     }
@@ -784,19 +867,36 @@ export async function renderMap(container, { openDrawer, closeDrawer } = {}) {
       return;
     }
     const { zone, accessVal, caiVal } = cellMetrics(bi);
-    ttCell.textContent = `${zone} · #${bi}`;
-    ttAccess.textContent = accessVal > 0 ? `${fmt(accessVal, 2)} pts/1,000 EVs` : "0";
-    ttCai.textContent = caiVal !== null ? fmt(caiVal, 2) : "–";
+    tooltip.innerHTML = `
+      <div>Cell: <strong class="tabular-nums">${zone} · #${bi}</strong></div>
+      <div>Access: <strong class="tabular-nums">${accessVal > 0 ? `${fmt(accessVal, 2)} pts/1,000 EVs` : "0"}</strong></div>
+      <div>CAI: <strong class="tabular-nums">${caiVal !== null ? fmt(caiVal, 2) : "–"}</strong></div>
+    `;
     tooltip.classList.remove("hidden");
     tooltip.style.left = `${Math.min(px + 14, W - 220)}px`;
     tooltip.style.top = `${Math.max(py - 72, 16)}px`;
   };
   cv.addEventListener("mouseleave", () => tooltip.classList.add("hidden"));
   cv.addEventListener("click", (e) => {
-    if (moved || curLay === "none" || !openDrawer) return;
+    if (moved || !openDrawer) return;
     const r = cv.getBoundingClientRect();
-    const bi = nearestCell(e.clientX - r.left, e.clientY - r.top);
+    const px = e.clientX - r.left;
+    const py = e.clientY - r.top;
+    const hs = nearestRecSite(px, py);
+    if (hs) {
+      selectedCellIdx = -1;
+      selectedSiteIdx = hs.idx;
+      draw();
+      openDrawer(siteDrawerHtml(hs.site), () => {
+        selectedSiteIdx = -1;
+        draw();
+      });
+      return;
+    }
+    if (curLay === "none") return;
+    const bi = nearestCell(px, py);
     if (bi < 0) return;
+    selectedSiteIdx = -1;
     selectedCellIdx = bi;
     draw();
     const { zone, accessVal, caiVal, basis } = cellMetrics(bi);

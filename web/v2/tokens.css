@@ -2187,7 +2187,7 @@ body {
   line-height: 16px;
   font-weight: 600;
   color: var(--ink-muted);
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .fc-table th.num,

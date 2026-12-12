@@ -91,16 +91,18 @@ async function renderHowItWorks(panel) {
           </div>
           <span class="fc-assumed-chip"><span class="fc-assumed-dot"></span>Assumed</span>
         </div>
-        <table class="fc-table ncr-table tabular-nums">
-          <thead>
-            <tr>
-              <th>Group &amp; places weight</th>
-              <th class="num">Peak demand served today</th>
-              <th class="num">Demand in busiest 5% of cells</th>
-            </tr>
-          </thead>
-          <tbody>${poiRows}</tbody>
-        </table>
+        <div class="table-wrap" style="margin-top:0;">
+          <table class="fc-table ncr-table tabular-nums">
+            <thead>
+              <tr>
+                <th>Group &amp; places weight</th>
+                <th class="num">Peak demand served today</th>
+                <th class="num">Demand in busiest 5% of cells</th>
+              </tr>
+            </thead>
+            <tbody>${poiRows}</tbody>
+          </table>
+        </div>
       </section>
 
       <section class="wb-card wb-col-5">
@@ -110,27 +112,29 @@ async function renderHowItWorks(panel) {
             <p class="wb-card-sub">Superseded: the monthly forecast on Forecast 2030 is the one used.</p>
           </div>
         </div>
-        <table class="fc-table ncr-table tabular-nums">
-          <thead>
-            <tr>
-              <th>Model</th>
-              <th class="num">Error % (MAPE)</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${Object.entries(bt)
-              .sort((a, b) => a[1].mape_pct - b[1].mape_pct)
-              .map(
-                ([k, v]) => `
+        <div class="table-wrap" style="margin-top:0;">
+          <table class="fc-table ncr-table tabular-nums">
+            <thead>
               <tr>
-                <td style="font-weight:600;">${k}${k === "linear" ? " (chosen)" : ""}</td>
-                <td class="num">${v.mape_pct}%</td>
+                <th>Model</th>
+                <th class="num">Error % (MAPE)</th>
               </tr>
-            `
-              )
-              .join("")}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              ${Object.entries(bt)
+                .sort((a, b) => a[1].mape_pct - b[1].mape_pct)
+                .map(
+                  ([k, v]) => `
+                <tr>
+                  <td style="font-weight:600;">${k}${k === "linear" ? " (chosen)" : ""}</td>
+                  <td class="num">${v.mape_pct}%</td>
+                </tr>
+              `
+                )
+                .join("")}
+            </tbody>
+          </table>
+        </div>
       </section>
     </div>
   `;
