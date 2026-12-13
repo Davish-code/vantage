@@ -5,15 +5,14 @@ import json, os, pathlib
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from vantage.config import db_url
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 DATA, WEB = ROOT / "data" / "app", ROOT / "web"
 app = FastAPI(title="VANTAGE", description="EV charging adequacy, forecast and siting for Delhi-NCR. INDICATIVE.")
-LAYERS = {"cells", "stations", "sites", "scenarios", "summary", "cai", "allocation", "baselines", "forecast_monthly", "heavy", "districts", "assumptions", "sensitivity", "registry_quality", "matcher_eval", "changelog", "kw_ledger", "requirement", "holdout", "trust", "plan", "costaware", "national", "viirs_check", "landcover_check", "census", "national_pop", "forecast_ml", "forecast_states", "crosscheck_ortools", "hex_national", "network_mode", "corridor_nh16", "corridor", "curve", "states", "home", "fleet", "depots", "hex", "poi", "circuity"}
+LAYERS = {"cells", "stations", "sites", "scenarios", "summary", "cai", "allocation", "baselines", "forecast_monthly", "heavy", "districts", "assumptions", "sensitivity", "registry_quality", "matcher_eval", "changelog", "kw_ledger", "requirement", "holdout", "trust", "plan", "costaware", "national", "viirs_check", "landcover_check", "census", "national_pop", "forecast_ml", "forecast_states", "crosscheck_ortools", "hex_national", "network_mode", "corridor_nh16", "corridor", "curve", "states", "home", "fleet", "depots", "hex", "poi", "circuity", "state_shapes", "hex_national_geo"}
 
 # Optional PostGIS backend: set VANTAGE_USE_DB=1 after scripts/load_postgis.py. ANY database problem falls back to the JSON files.
-DB_URL = db_url()
+DB_URL = os.environ.get("VANTAGE_DB_URL", "postgresql://vantage:vantage123@localhost:5432/vantage")
 def db_query(sql, args=()):
     if os.environ.get("VANTAGE_USE_DB") != "1": return None
     try:
@@ -69,9 +68,6 @@ def optimize_live(group: str = "light", plugs: int = 300, crore: float = 0.0, ne
         raise HTTPException(503, f"data file missing: {e.filename}")
 
 @app.get("/")
-def home(): return FileResponse(WEB / "v2" / "index.html")
-
-@app.get("/legacy")
-def legacy(): return FileResponse(WEB / "index.html")
+def home(): return FileResponse(WEB / "index.html")
 
 app.mount("/static", StaticFiles(directory=WEB), name="static")

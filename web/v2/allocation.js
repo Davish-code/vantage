@@ -249,28 +249,55 @@ async function renderPlanner(panel) {
 }
 
 async function renderIndiaWide(panel) {
-  const [na, npData] = await Promise.all([
+  const [na, npData, shapesData, hexGeo] = await Promise.all([
     get("national"),
     get("national_pop").catch(() => ({ states: [] })),
+    get("state_shapes").catch(() => ({ states: [] })),
+    get("hex_national_geo").catch(() => ({ res6: [], res7: [] })),
   ]);
   const np = {};
   (npData.states || []).forEach((x) => (np[x.state] = x));
   const L = na.completeness_ledger;
   const T = na.totals;
 
-  const rows = (na.states || []).slice(0, 14).map((r) => ({
-    state: r.state,
-    pop: np[r.state] ? np[r.state].population : null,
-    per100k: np[r.state] ? np[r.state].evs_per_100k : null,
-    evs: r.evs,
-    plugs: r.plugs_needed_today,
-    stations: r.stations,
-    points: r.points,
-    fast: r.fast_points,
-  }));
+  // Compute each state's PM E-DRIVE share (%) from allocation.rows (Rule A total)
+  const allocRows = (na.allocation && na.allocation.rows) || [];
+  const rowTotalA = (r) =>
+    (r["A e-2W/3W"] || 0) + (r["A e-4W fast"] || 0) + (r["A e-bus"] || 0);
+  const grandTotalA = allocRows.reduce((s, r) => s + rowTotalA(r), 0) || 1;
+  const allocByState = {};
+  allocRows.forEach((r) => {
+    const plugs = rowTotalA(r);
+    allocByState[r.state] = {
+      plugs,
+      sharePct: (plugs / grandTotalA) * 100,
+    };
+  });
+
+  const rows = (na.states || []).map((r) => {
+    const p = np[r.state];
+    const al = allocByState[r.state];
+    return {
+      state: r.state,
+      pop: p ? p.population : null,
+      per100k: p ? p.evs_per_100k : null,
+      evs: r.evs,
+      plugs: r.plugs_needed_today,
+      stations: r.stations,
+      points: r.points,
+      fast: r.fast_points,
+      pmShare: al ? al.sharePct : null,
+      pmPlugs: al ? al.plugs : 0,
+    };
+  });
+  const byState = {};
+  rows.forEach((r) => (byState[r.state] = r));
 
   let sortKey = "evs";
   let sortAsc = false;
+  let layerMode = "all"; // "all" | "fast" | "res6" | "res7"
+  let fillMode = "per100k"; // "per100k" | "evs" | "none"
+  let hoveredState = null;
 
   panel.innerHTML = `
     <div class="wb-bento">
@@ -284,28 +311,42 @@ async function renderIndiaWide(panel) {
         </div>
         <p class="fc-caption" style="margin:0 0 18px;">${L.reading}</p>
 
-        <div style="display:grid;grid-template-columns:5fr 7fr;gap:24px;align-items:start;">
+        <div style="display:grid;grid-template-columns:minmax(0,4.5fr) minmax(0,7.5fr);gap:18px;align-items:start;">
           <div style="background:var(--bg-page);border:1px solid var(--border-warm);border-radius:var(--radius-md);padding:12px;">
-            <canvas id="in-dots-cv" width="440" height="440" style="width:100%;height:auto;display:block;"></canvas>
-            <div style="display:flex;gap:14px;margin-top:8px;font-size:12px;color:var(--ink-muted);">
-              <span><span class="swatch" style="background:#0F6B5C;border-radius:50%;margin-right:6px;"></span>Slow / other</span>
-              <span><span class="swatch" style="background:#C8452B;border-radius:50%;margin-right:6px;"></span>Fast DC</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center;justify-content:space-between;">
+              <div class="seg-2" style="width:auto;display:inline-flex;" role="group" aria-label="Map overlay">
+                <button class="seg-btn active" type="button" data-in-layer="all" style="padding:4px 8px;font-size:11px;">All stations</button>
+                <button class="seg-btn" type="button" data-in-layer="fast" style="padding:4px 8px;font-size:11px;">Fast only</button>
+                <button class="seg-btn" type="button" data-in-layer="res6" style="padding:4px 8px;font-size:11px;">Hex res 6</button>
+                <button class="seg-btn" type="button" data-in-layer="res7" style="padding:4px 8px;font-size:11px;">Hex res 7</button>
+              </div>
+              <select id="in-fill-sel" aria-label="State shading" style="font-size:11px;padding:4px 6px;border:1px solid var(--border-warm);border-radius:6px;background:var(--bg-card);color:var(--ink);">
+                <option value="per100k">Shade: EVs / 100k</option>
+                <option value="evs">Shade: Total EVs</option>
+                <option value="none">Shade: Outlines only</option>
+              </select>
             </div>
-            <p class="fc-caption" style="margin-top:6px;">Real OpenChargeMap station dots. Sparse in most states because the open data is incomplete — not in the open data.</p>
+            <div style="position:relative;">
+              <canvas id="in-dots-cv" width="460" height="490" style="width:100%;height:auto;display:block;border-radius:8px;cursor:crosshair;"></canvas>
+              <div id="in-map-tip" style="display:none;position:absolute;pointer-events:none;background:#1A1F1D;color:#FFFFFF;font-size:12px;line-height:17px;padding:7px 10px;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,0.18);max-width:230px;z-index:5;"></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px;color:var(--ink-muted);" id="in-legend"></div>
+            <p class="fc-caption" style="margin-top:6px;">Real state outlines (DataMeet Census 2011), OpenChargeMap station dots, and H3 hexagons. Sparse in most states because the open data is incomplete — not in the open data.</p>
           </div>
 
-          <div class="table-wrap" style="margin-top:0;">
-            <table class="fc-table ncr-table tabular-nums" id="in-st-table">
+          <div class="table-wrap" style="margin-top:0;max-height:580px;overflow-y:auto;">
+            <table class="fc-table ncr-table tabular-nums" id="in-st-table" style="font-size:12px;">
               <thead>
                 <tr>
-                  <th data-in-sort="state">State <span class="sort-ind">↕</span></th>
-                  <th class="num" data-in-sort="pop">Pop (WorldPop) <span class="sort-ind">↕</span></th>
-                  <th class="num" data-in-sort="per100k">EVs / 100k <span class="sort-ind">↕</span></th>
-                  <th class="num" data-in-sort="evs">EVs (VAHAN) <span class="sort-ind">↕</span></th>
-                  <th class="num" data-in-sort="plugs">Plugs needed <span class="sort-ind">↕</span></th>
-                  <th class="num" data-in-sort="stations">Stations <span class="sort-ind">↕</span></th>
-                  <th class="num" data-in-sort="points">Points <span class="sort-ind">↕</span></th>
-                  <th class="num" data-in-sort="fast">Fast <span class="sort-ind">↕</span></th>
+                  <th data-in-sort="state" style="padding:8px 6px 8px 0;font-size:10.5px;">State <span class="sort-ind">↕</span></th>
+                  <th class="num" data-in-sort="pop" style="padding:8px 6px;font-size:10.5px;">Pop <span class="sort-ind">↕</span></th>
+                  <th class="num" data-in-sort="per100k" style="padding:8px 6px;font-size:10.5px;">EVs/100k <span class="sort-ind">↕</span></th>
+                  <th class="num" data-in-sort="evs" style="padding:8px 6px;font-size:10.5px;">EVs <span class="sort-ind">↕</span></th>
+                  <th class="num" data-in-sort="plugs" style="padding:8px 6px;font-size:10.5px;">Plugs<br>needed <span class="sort-ind">↕</span></th>
+                  <th class="num" data-in-sort="stations" style="padding:8px 6px;font-size:10.5px;">Stns <span class="sort-ind">↕</span></th>
+                  <th class="num" data-in-sort="points" style="padding:8px 6px;font-size:10.5px;">Pts <span class="sort-ind">↕</span></th>
+                  <th class="num" data-in-sort="fast" style="padding:8px 6px;font-size:10.5px;">Fast <span class="sort-ind">↕</span></th>
+                  <th class="num" data-in-sort="pmShare" style="padding:8px 0 8px 6px;font-size:10.5px;">PM E-DRIVE <span class="sort-ind">↕</span><br><span style="font-size:9.5px;font-weight:400;text-transform:none;">(computed)</span></th>
                 </tr>
               </thead>
               <tbody id="in-st-tbody"></tbody>
@@ -318,14 +359,172 @@ async function renderIndiaWide(panel) {
 
   const cv = document.getElementById("in-dots-cv");
   const ctx = cv.getContext("2d");
-  ctx.fillStyle = "#F7F4EE";
-  ctx.fillRect(0, 0, 440, 440);
-  (na.dots || []).forEach(([la, lo, isFast]) => {
-    const x = ((lo - 68) / (98 - 68)) * 440;
-    const y = ((37.5 - la) / (37.5 - 6)) * 440;
-    ctx.fillStyle = isFast ? "#C8452B" : "#0F6B5C";
-    ctx.fillRect(x - 1.2, y - 1.2, 2.5, 2.5);
+  const tip = document.getElementById("in-map-tip");
+  const legend = document.getElementById("in-legend");
+  const W = cv.width;
+  const H = cv.height;
+  const MIN_LON = 67.5;
+  const MAX_LON = 98.2;
+  const MIN_LAT = 6.2;
+  const MAX_LAT = 37.8;
+  const proj = (lat, lon) => [
+    ((lon - MIN_LON) / (MAX_LON - MIN_LON)) * W,
+    ((MAX_LAT - lat) / (MAX_LAT - MIN_LAT)) * H,
+  ];
+  const shapes = shapesData.states || [];
+  const maxEvs = Math.max(...rows.map((r) => r.evs || 0), 1);
+  const maxPer100k = Math.max(...rows.map((r) => r.per100k || 0), 1);
+
+  function shadeColor(name) {
+    if (fillMode === "none") return "#FFFFFF";
+    const r = byState[name];
+    if (!r) return "#EFEAE0";
+    const raw = fillMode === "evs" ? (r.evs || 0) / maxEvs : (r.per100k || 0) / maxPer100k;
+    const t = Math.pow(Math.max(0, Math.min(1, raw)), 0.55);
+    const lerp = (a, b) => Math.round(a + (b - a) * t);
+    return `rgb(${lerp(240, 15)}, ${lerp(247, 107)}, ${lerp(244, 92)})`;
+  }
+
+  function pointInRing(lon, lat, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const xi = ring[i][0];
+      const yi = ring[i][1];
+      const xj = ring[j][0];
+      const yj = ring[j][1];
+      const intersect =
+        yi > lat !== yj > lat && lon < ((xj - xi) * (lat - yi)) / (yj - yi || 1e-12) + xi;
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function hitState(lon, lat) {
+    for (const s of shapes) {
+      for (const ring of s.rings || []) {
+        if (pointInRing(lon, lat, ring)) return s.state;
+      }
+    }
+    return null;
+  }
+
+  function drawLegend() {
+    if (layerMode === "res6" || layerMode === "res7") {
+      legend.innerHTML = `
+        <span><span class="swatch" style="background:#9ED0C1;margin-right:5px;"></span>1 station</span>
+        <span><span class="swatch" style="background:#0F6B5C;margin-right:5px;"></span>Many stations (H3 ${layerMode})</span>
+      `;
+    } else if (layerMode === "fast") {
+      legend.innerHTML = `
+        <span><span class="swatch" style="background:#C8452B;border-radius:50%;margin-right:5px;"></span>Fast DC station (open data)</span>
+      `;
+    } else {
+      legend.innerHTML = `
+        <span><span class="swatch" style="background:#0F6B5C;border-radius:50%;margin-right:5px;"></span>Slow / other</span>
+        <span><span class="swatch" style="background:#C8452B;border-radius:50%;margin-right:5px;"></span>Fast DC</span>
+      `;
+    }
+  }
+
+  function drawMap() {
+    ctx.fillStyle = "#F0F5F2";
+    ctx.fillRect(0, 0, W, H);
+
+    // State boundary polygons ([lon, lat])
+    shapes.forEach((s) => {
+      ctx.beginPath();
+      (s.rings || []).forEach((ring) => {
+        ring.forEach(([lon, lat], i) => {
+          const [x, y] = proj(lat, lon);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+      });
+      ctx.fillStyle = shadeColor(s.state);
+      ctx.fill();
+      ctx.strokeStyle = s.state === hoveredState ? "#0F6B5C" : "#C9C2B5";
+      ctx.lineWidth = s.state === hoveredState ? 1.8 : 0.7;
+      ctx.stroke();
+    });
+
+    // Optional H3 hex layer ([lat, lon] x 6)
+    if (layerMode === "res6" || layerMode === "res7") {
+      const cells = hexGeo[layerMode] || [];
+      const maxStn = Math.max(...cells.map((c) => c.stations || 0), 1);
+      cells.forEach((c) => {
+        if (!c.b || !c.b.length) return;
+        const t = Math.pow(Math.min(1, (c.stations || 0) / maxStn), 0.45);
+        const lerp = (a, b) => Math.round(a + (b - a) * t);
+        ctx.beginPath();
+        c.b.forEach(([lat, lon], i) => {
+          const [x, y] = proj(lat, lon);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        ctx.fillStyle = `rgba(${lerp(140, 15)}, ${lerp(205, 107)}, ${lerp(185, 92)}, 0.85)`;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(15, 107, 92, 0.35)";
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      });
+    } else {
+      // OpenChargeMap station dots ([lat, lon, is_fast])
+      (na.dots || []).forEach(([la, lo, isFast]) => {
+        if (layerMode === "fast" && !isFast) return;
+        const [x, y] = proj(la, lo);
+        ctx.fillStyle = isFast ? "#C8452B" : "#0F6B5C";
+        ctx.beginPath();
+        ctx.arc(x, y, isFast ? 2.4 : 1.7, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+    drawLegend();
+  }
+
+  cv.addEventListener("mousemove", (e) => {
+    const rect = cv.getBoundingClientRect();
+    const px = ((e.clientX - rect.left) / rect.width) * W;
+    const py = ((e.clientY - rect.top) / rect.height) * H;
+    const lon = MIN_LON + (px / W) * (MAX_LON - MIN_LON);
+    const lat = MAX_LAT - (py / H) * (MAX_LAT - MIN_LAT);
+    const st = hitState(lon, lat);
+    if (st !== hoveredState) {
+      hoveredState = st;
+      drawMap();
+    }
+    if (!st) {
+      tip.style.display = "none";
+      return;
+    }
+    const r = byState[st];
+    tip.innerHTML = r
+      ? `<b>${r.state}</b><br>EVs: ${fmt(r.evs)} (${r.per100k != null ? fmt(r.per100k) : "–"}/100k)<br>Open data: ${fmt(r.stations)} stations · ${fmt(r.points)} pts (${fmt(r.fast)} fast)<br>PM E-DRIVE share: ${r.pmShare != null ? r.pmShare.toFixed(1) + "%" : "–"} (computed)`
+      : `<b>${st}</b><br>No matched row`;
+    tip.style.display = "block";
+    tip.style.left = Math.min(e.clientX - rect.left + 12, rect.width - 230) + "px";
+    tip.style.top = Math.max(e.clientY - rect.top - 10, 8) + "px";
   });
+  cv.addEventListener("mouseleave", () => {
+    hoveredState = null;
+    tip.style.display = "none";
+    drawMap();
+  });
+
+  panel.querySelectorAll("[data-in-layer]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      layerMode = btn.dataset.inLayer;
+      panel.querySelectorAll("[data-in-layer]").forEach((b) => b.classList.toggle("active", b === btn));
+      drawMap();
+    })
+  );
+  const fillSel = document.getElementById("in-fill-sel");
+  fillSel.addEventListener("change", () => {
+    fillMode = fillSel.value;
+    drawMap();
+  });
+  drawMap();
 
   const tbody = document.getElementById("in-st-tbody");
   const headers = panel.querySelectorAll("#in-st-table th[data-in-sort]");
@@ -345,14 +544,15 @@ async function renderIndiaWide(panel) {
       .map(
         (r) => `
       <tr>
-        <td style="font-weight:600;">${r.state}</td>
-        <td class="num">${r.pop != null ? fmt(r.pop) : "–"}</td>
-        <td class="num">${r.per100k != null ? fmt(r.per100k) : "–"}</td>
-        <td class="num">${fmt(r.evs)}</td>
-        <td class="num" style="font-weight:600;color:var(--accent);">${fmt(r.plugs)}</td>
-        <td class="num">${fmt(r.stations)}</td>
-        <td class="num">${fmt(r.points)}</td>
-        <td class="num">${fmt(r.fast)}</td>
+        <td style="font-weight:600;padding:8px 6px 8px 0;font-size:12px;">${r.state}</td>
+        <td class="num" style="padding:8px 6px;font-size:12px;">${r.pop != null ? fmt(r.pop) : "–"}</td>
+        <td class="num" style="padding:8px 6px;font-size:12px;">${r.per100k != null ? fmt(r.per100k) : "–"}</td>
+        <td class="num" style="padding:8px 6px;font-size:12px;">${fmt(r.evs)}</td>
+        <td class="num" style="padding:8px 6px;font-size:12px;font-weight:600;color:var(--accent);">${fmt(r.plugs)}</td>
+        <td class="num" style="padding:8px 6px;font-size:12px;">${fmt(r.stations)}</td>
+        <td class="num" style="padding:8px 6px;font-size:12px;">${fmt(r.points)}</td>
+        <td class="num" style="padding:8px 6px;font-size:12px;">${fmt(r.fast)}</td>
+        <td class="num" style="padding:8px 0 8px 6px;font-size:12px;">${r.pmShare != null ? r.pmShare.toFixed(1) + "%" : "–"}</td>
       </tr>
     `
       )

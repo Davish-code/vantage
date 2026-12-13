@@ -11,7 +11,7 @@ def note(level, msg): res.append(level); print(f"{level:5s} {msg}")
 # 1. every layer the API can serve
 src = (ROOT / "src/vantage/api/main.py").read_text(encoding="utf-8")
 layers = sorted(set(re.findall(r'"([a-z_0-9]+)"', re.search(r"LAYERS = \{(.*?)\}", src, re.S).group(1))))
-OPTIONAL = {"hex", "hex_national", "poi", "crosscheck_ortools", "forecast_ml", "viirs_check", "landcover_check", "national_pop", "census", "network_mode", "circuity"}
+OPTIONAL = {"hex", "hex_national", "poi", "crosscheck_ortools", "forecast_ml", "viirs_check", "landcover_check", "national_pop", "census", "network_mode", "circuity", "state_shapes", "hex_national_geo"}
 data = {}
 for name in layers:
     f = APP / f"{name}.json"
