@@ -248,7 +248,7 @@ async function renderPlanner(panel) {
   update();
 }
 
-async function renderIndiaWide(panel) {
+async function renderIndiaWide(panel, { openDrawer, closeDrawer } = {}) {
   const [na, npData, shapesData, hexGeo] = await Promise.all([
     get("national"),
     get("national_pop").catch(() => ({ states: [] })),
@@ -490,7 +490,8 @@ async function renderIndiaWide(panel) {
     const r = byState[name];
     if (!r) return "#EFEAE0";
     const t = Math.pow(Math.max(0, Math.min(1, METRIC_META[metricMode].val(r) / maxV)), 0.55);
-    const lerp = (a, b) => Math.round(a + (b - a) * t);
+    const fade = hexMode !== "off" ? 0.45 : 1;
+    const lerp = (a, b) => Math.round(a + (b - a) * t * fade);
     return `rgb(${lerp(240, 15)}, ${lerp(247, 107)}, ${lerp(244, 92)})`;
   }
 
@@ -532,6 +533,10 @@ async function renderIndiaWide(panel) {
         : stationMode === "fast"
         ? `<span><span class="swatch" style="background:#C8452B;border-radius:50%;margin-right:4px;"></span>Fast DC</span>`
         : `<span><span class="swatch" style="background:#0F6B5C;border-radius:50%;margin-right:4px;"></span>Slow / other</span><span><span class="swatch" style="background:#C8452B;border-radius:50%;margin-right:4px;"></span>Fast DC</span>`;
+    const hexHtml =
+      hexMode !== "off"
+        ? `<div style="display:flex;align-items:center;gap:6px;margin-top:6px;"><span style="display:inline-block;width:28px;height:8px;border-radius:3px;background:linear-gradient(90deg, #F59E0B 0%, #B91C1C 100%);"></span><span>Hexagon colour = stations in open data</span></div>`
+        : "";
     legend.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
         <span><b>${m.label}</b>${m.note ? ` <span class="fc-assumed-chip" style="padding:1px 6px;font-size:10px;">${m.note}</span>` : ""}</span>
@@ -541,6 +546,7 @@ async function renderIndiaWide(panel) {
         <span style="flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg, #F0F7F4 0%, #0F6B5C 100%);border:1px solid var(--border-warm);"></span>
         <span>${maxLbl}</span>
       </div>
+      ${hexHtml}
       ${stnHtml ? `<div style="display:flex;gap:12px;margin-top:6px;">${stnHtml}</div>` : ""}
     `;
   }
@@ -574,19 +580,44 @@ async function renderIndiaWide(panel) {
       const maxStn = Math.max(...cells.map((c) => c.stations || 0), 1);
       cells.forEach((c) => {
         if (!c.b || !c.b.length) return;
+        const pts = c.b.map(([lat, lon]) => proj(lat, lon));
+        let minX = Infinity;
+        let maxX = -Infinity;
+        let cx = 0;
+        let cy = 0;
+        pts.forEach(([x, y]) => {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          cx += x;
+          cy += y;
+        });
+        cx /= pts.length;
+        cy /= pts.length;
+
+        ctx.beginPath();
+        if (maxX - minX < 4) {
+          const r = 2; // 4 px wide hexagon marker at national zoom
+          for (let i = 0; i < 6; i++) {
+            const a = (Math.PI / 3) * i;
+            const hx = cx + r * Math.cos(a);
+            const hy = cy + r * Math.sin(a);
+            if (i === 0) ctx.moveTo(hx, hy);
+            else ctx.lineTo(hx, hy);
+          }
+        } else {
+          pts.forEach(([x, y], i) => {
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+        }
+        ctx.closePath();
+
         const t = Math.pow(Math.min(1, (c.stations || 0) / maxStn), 0.45);
         const lerp = (a, b) => Math.round(a + (b - a) * t);
-        ctx.beginPath();
-        c.b.forEach(([lat, lon], i) => {
-          const [x, y] = proj(lat, lon);
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        });
-        ctx.closePath();
-        ctx.fillStyle = `rgba(${lerp(245, 200)}, ${lerp(185, 69)}, ${lerp(66, 43)}, 0.88)`;
+        ctx.fillStyle = `rgba(${lerp(245, 185)}, ${lerp(158, 28)}, ${lerp(11, 28)}, 0.9)`;
         ctx.fill();
         ctx.strokeStyle = "rgba(26, 31, 29, 0.45)";
-        ctx.lineWidth = 0.7;
+        ctx.lineWidth = 0.6;
         ctx.stroke();
       });
     }
@@ -988,7 +1019,7 @@ async function renderCensus(panel) {
   renderTable();
 }
 
-export async function renderAllocation(container, subTab = "planner") {
+export async function renderAllocation(container, subTab = "planner", drawerApi = {}) {
   const active = TABS.some(([k]) => k === subTab) ? subTab : "planner";
 
   container.innerHTML = `
@@ -1013,7 +1044,7 @@ export async function renderAllocation(container, subTab = "planner") {
   if (active === "planner") {
     await renderPlanner(panel);
   } else if (active === "india") {
-    await renderIndiaWide(panel);
+    await renderIndiaWide(panel, drawerApi);
   } else if (active === "split") {
     await renderSplit(panel);
   } else if (active === "census") {

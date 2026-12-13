@@ -565,7 +565,7 @@ async function renderRoute() {
     }
   } else if (route === "allocation") {
     try {
-      await renderAllocation(contentEl, sub || "planner");
+      await renderAllocation(contentEl, sub || "planner", { openDrawer, closeDrawer });
     } catch (err) {
       contentEl.innerHTML = `<div class="glance-card">Unable to load allocation: ${err.message}</div>`;
     }

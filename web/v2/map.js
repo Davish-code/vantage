@@ -219,7 +219,7 @@ export async function renderMap(container, { openDrawer, closeDrawer } = {}) {
         <button class="map-zoom-btn" id="map-reset-view" type="button">reset view</button>
       </div>
 
-      <div class="map-legend" aria-label="Map legend">
+      <div class="map-legend" aria-label="Map legend" style="flex-wrap:wrap;max-width:560px;gap:8px 14px;">
         <div>
           <div class="map-ramp-bar"></div>
           <div class="map-ramp-labels">
@@ -231,6 +231,15 @@ export async function renderMap(container, { openDrawer, closeDrawer } = {}) {
         <div class="map-hatch-wrap">
           <div class="map-hatch-swatch"></div>
           <span>Indicative only</span>
+        </div>
+        <div class="map-legend-sep"></div>
+        <div style="display:flex;align-items:center;gap:6px;white-space:nowrap;">
+          <span style="width:7px;height:7px;border-radius:50%;background:#005145;display:inline-block;flex-shrink:0;"></span>
+          <span>Known charging station</span>
+        </div>
+        <div id="legend-rec-item" style="display:none;align-items:center;gap:6px;white-space:nowrap;">
+          <span style="width:11px;height:11px;border-radius:50%;background:#2B6CB0;border:1.5px solid #FFFFFF;display:inline-block;flex-shrink:0;"></span>
+          <span>Recommended new site (size = plugs)</span>
         </div>
       </div>
 
@@ -792,6 +801,8 @@ export async function renderMap(container, { openDrawer, closeDrawer } = {}) {
   });
   document.getElementById("toggle-rec").addEventListener("change", (e) => {
     showRec = e.target.checked;
+    const legRec = document.getElementById("legend-rec-item");
+    if (legRec) legRec.style.display = showRec ? "flex" : "none";
     updatePlanUI();
     draw();
   });
@@ -870,7 +881,9 @@ export async function renderMap(container, { openDrawer, closeDrawer } = {}) {
     tooltip.innerHTML = `
       <div>Cell: <strong class="tabular-nums">${zone} · #${bi}</strong></div>
       <div>Access: <strong class="tabular-nums">${accessVal > 0 ? `${fmt(accessVal, 2)} pts/1,000 EVs` : "0"}</strong></div>
-      <div>CAI: <strong class="tabular-nums">${caiVal !== null ? fmt(caiVal, 2) : "–"}</strong></div>
+      <div>CAI today (before plan): <strong class="tabular-nums">${caiVal !== null ? fmt(caiVal, 2) : "–"}</strong></div>
+      ${accessVal <= 0 ? `<div style="font-size:11px;margin-top:2px;">No suitable charger in our registry within reach (registry is a sample)</div>` : ""}
+      ${showRec ? `<div style="font-size:11px;margin-top:2px;">Recommended sites are not counted here.</div>` : ""}
     `;
     tooltip.classList.remove("hidden");
     tooltip.style.left = `${Math.min(px + 14, W - 220)}px`;
@@ -915,7 +928,7 @@ export async function renderMap(container, { openDrawer, closeDrawer } = {}) {
             <span class="cell-kv-val">${accessVal > 0 ? `${fmt(accessVal, 2)} pts/1,000 EVs` : "0"}</span>
           </div>
           <div class="cell-kv-row">
-            <span class="cell-kv-key">CAI</span>
+            <span class="cell-kv-key">CAI today (before plan)</span>
             <span class="cell-kv-val">${caiVal !== null ? fmt(caiVal, 2) : "–"}</span>
           </div>
           <div class="cell-kv-row">
@@ -927,6 +940,8 @@ export async function renderMap(container, { openDrawer, closeDrawer } = {}) {
             <span class="basis-chip ${chipCls}">${basis}</span>
           </div>
         </div>
+        ${accessVal <= 0 ? `<p class="fc-caption" style="margin-top:10px;">No suitable charger in our registry within reach (registry is a sample)</p>` : ""}
+        ${showRec ? `<p class="fc-caption" style="margin-top:6px;">Recommended sites are not counted here.</p>` : ""}
       `,
       () => {
         selectedCellIdx = -1;
