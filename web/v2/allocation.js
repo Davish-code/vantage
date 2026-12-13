@@ -260,44 +260,82 @@ async function renderIndiaWide(panel) {
   const L = na.completeness_ledger;
   const T = na.totals;
 
-  // Compute each state's PM E-DRIVE share (%) from allocation.rows (Rule A total)
+  // Compute each state's PM E-DRIVE share (%) from allocation.rows for active class & rule
   const allocRows = (na.allocation && na.allocation.rows) || [];
-  const rowTotalA = (r) =>
-    (r["A e-2W/3W"] || 0) + (r["A e-4W fast"] || 0) + (r["A e-bus"] || 0);
-  const grandTotalA = allocRows.reduce((s, r) => s + rowTotalA(r), 0) || 1;
   const allocByState = {};
   allocRows.forEach((r) => {
-    const plugs = rowTotalA(r);
-    allocByState[r.state] = {
-      plugs,
-      sharePct: (plugs / grandTotalA) * 100,
-    };
+    allocByState[r.state] = r;
   });
+
+  let pmRule = "A"; // "A" | "B"
+  let pmClass = "e-2W/3W"; // "e-2W/3W" | "e-4W fast" | "e-bus"
 
   const rows = (na.states || []).map((r) => {
     const p = np[r.state];
-    const al = allocByState[r.state];
     return {
       state: r.state,
       pop: p ? p.population : null,
       per100k: p ? p.evs_per_100k : null,
+      plugsPer100k: p ? p.public_plugs_needed_per_100k : null,
       evs: r.evs,
       plugs: r.plugs_needed_today,
+      gap: Math.max(0, (r.plugs_needed_today || 0) - (r.points || 0)),
       stations: r.stations,
       points: r.points,
       fast: r.fast_points,
-      pmShare: al ? al.sharePct : null,
-      pmPlugs: al ? al.plugs : 0,
+      pmShare: null,
     };
   });
   const byState = {};
   rows.forEach((r) => (byState[r.state] = r));
 
+  function updatePmShares() {
+    const colKey = `${pmRule} ${pmClass}`;
+    const colTotal = allocRows.reduce((s, r) => s + (r[colKey] || 0), 0) || 1;
+    rows.forEach((r) => {
+      const ar = allocByState[r.state];
+      r.pmShare = ar ? ((ar[colKey] || 0) / colTotal) * 100 : null;
+    });
+  }
+  updatePmShares();
+
   let sortKey = "evs";
   let sortAsc = false;
-  let layerMode = "all"; // "all" | "fast" | "res6" | "res7"
-  let fillMode = "per100k"; // "per100k" | "evs" | "none"
+  let metricMode = "per100k"; // "per100k" | "plugsPer100k" | "gap"
+  let stationMode = "all"; // "off" | "all" | "fast"
+  let hexMode = "off"; // "off" | "res6" | "res7"
   let hoveredState = null;
+  let selectedState = null;
+
+  // Pan & zoom state (normalized 0..1 view space, zoom >= 1)
+  let zoom = 1;
+  let panX = 0;
+  let panY = 0;
+  let drag = null;
+
+  const METRIC_META = {
+    per100k: {
+      label: "EVs per 100,000 people",
+      short: "EVs / 100k",
+      format: (r) => (r.per100k != null ? fmt(Math.round(r.per100k)) : "–"),
+      val: (r) => r.per100k || 0,
+      note: "",
+    },
+    plugsPer100k: {
+      label: "Public plugs needed per 100,000 people",
+      short: "Plugs needed / 100k",
+      format: (r) => (r.plugsPer100k != null ? r.plugsPer100k.toFixed(2) : "–"),
+      val: (r) => r.plugsPer100k || 0,
+      note: "",
+    },
+    gap: {
+      label: "Gap: plugs needed minus points found in open data",
+      short: "Gap (plugs)",
+      format: (r) => fmt(r.gap),
+      val: (r) => r.gap || 0,
+      note: "derived, lower bound",
+    },
+  };
 
   panel.innerHTML = `
     <div class="wb-bento">
@@ -305,52 +343,88 @@ async function renderIndiaWide(panel) {
         <div class="wb-card-head">
           <div>
             <h2 class="wb-card-title">India-wide layer: stations, states and the PM E-DRIVE budget</h2>
-            <p class="wb-card-sub"><b>${fmt(T.stations)}</b> stations from OpenChargeMap placed in <b>${T.districts_with_a_station}</b> of ${T.districts_total} districts and ${T.states_total} states/UTs. Completeness check: in Delhi this open dataset holds ${L.ocm_delhi_stations} stations vs about 1,919 official (${L.ocm_share_of_official_delhi_pct}%).</p>
+            <p class="wb-card-sub"><b>${fmt(T.stations)}</b> stations placed in <b>${fmt(T.districts_with_a_station)}</b> of ${fmt(T.districts_total)} districts.</p>
           </div>
           <span class="fc-assumed-chip"><span class="fc-assumed-dot"></span>Lower bound</span>
         </div>
-        <p class="fc-caption" style="margin:0 0 18px;">${L.reading}</p>
+        <p class="fc-caption" style="margin:0 0 16px;">Open data is thin in most states, not because chargers are absent. Delhi: ${fmt(L.ocm_delhi_stations)} stations in this open data vs about 1,919 official (${L.ocm_share_of_official_delhi_pct}%).</p>
 
-        <div style="display:grid;grid-template-columns:minmax(0,4.5fr) minmax(0,7.5fr);gap:18px;align-items:start;">
+        <div style="display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start;">
           <div style="background:var(--bg-page);border:1px solid var(--border-warm);border-radius:var(--radius-md);padding:12px;">
-            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center;justify-content:space-between;">
-              <div class="seg-2" style="width:auto;display:inline-flex;" role="group" aria-label="Map overlay">
-                <button class="seg-btn active" type="button" data-in-layer="all" style="padding:4px 8px;font-size:11px;">All stations</button>
-                <button class="seg-btn" type="button" data-in-layer="fast" style="padding:4px 8px;font-size:11px;">Fast only</button>
-                <button class="seg-btn" type="button" data-in-layer="res6" style="padding:4px 8px;font-size:11px;">Hex res 6</button>
-                <button class="seg-btn" type="button" data-in-layer="res7" style="padding:4px 8px;font-size:11px;">Hex res 7</button>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:8px;">
+              <div class="seg-2" style="width:100%;display:grid;grid-template-columns:repeat(3,1fr);" role="group" aria-label="State colour metric">
+                <button class="seg-btn active" type="button" data-in-metric="per100k" style="padding:5px 6px;font-size:11px;">EVs / 100k</button>
+                <button class="seg-btn" type="button" data-in-metric="plugsPer100k" style="padding:5px 6px;font-size:11px;">Plugs needed / 100k</button>
+                <button class="seg-btn" type="button" data-in-metric="gap" style="padding:5px 6px;font-size:11px;">Gap (derived)</button>
               </div>
-              <select id="in-fill-sel" aria-label="State shading" style="font-size:11px;padding:4px 6px;border:1px solid var(--border-warm);border-radius:6px;background:var(--bg-card);color:var(--ink);">
-                <option value="per100k">Shade: EVs / 100k</option>
-                <option value="evs">Shade: Total EVs</option>
-                <option value="none">Shade: Outlines only</option>
-              </select>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;">
+                <div class="seg-2" style="width:auto;display:inline-flex;" role="group" aria-label="Stations overlay">
+                  <button class="seg-btn" type="button" data-in-stn="off" style="padding:4px 7px;font-size:11px;">Stns: Off</button>
+                  <button class="seg-btn active" type="button" data-in-stn="all" style="padding:4px 7px;font-size:11px;">All</button>
+                  <button class="seg-btn" type="button" data-in-stn="fast" style="padding:4px 7px;font-size:11px;">Fast only</button>
+                </div>
+                <div class="seg-2" style="width:auto;display:inline-flex;" role="group" aria-label="Hexagons overlay">
+                  <button class="seg-btn active" type="button" data-in-hex="off" style="padding:4px 7px;font-size:11px;">Hex: Off</button>
+                  <button class="seg-btn" type="button" data-in-hex="res6" style="padding:4px 7px;font-size:11px;">Res 6</button>
+                  <button class="seg-btn" type="button" data-in-hex="res7" style="padding:4px 7px;font-size:11px;">Res 7</button>
+                </div>
+              </div>
             </div>
+
             <div style="position:relative;">
-              <canvas id="in-dots-cv" width="460" height="490" style="width:100%;height:auto;display:block;border-radius:8px;cursor:crosshair;"></canvas>
-              <div id="in-map-tip" style="display:none;position:absolute;pointer-events:none;background:#1A1F1D;color:#FFFFFF;font-size:12px;line-height:17px;padding:7px 10px;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,0.18);max-width:230px;z-index:5;"></div>
+              <canvas id="in-dots-cv" width="460" height="490" style="width:100%;height:auto;display:block;border-radius:8px;cursor:grab;"></canvas>
+              <div style="position:absolute;top:8px;right:8px;display:flex;gap:4px;z-index:4;">
+                <button class="map-ctrl-btn" type="button" id="in-zoom-in" title="Zoom in" style="width:28px;height:28px;font-size:14px;">+</button>
+                <button class="map-ctrl-btn" type="button" id="in-zoom-out" title="Zoom out" style="width:28px;height:28px;font-size:14px;">−</button>
+                <button class="map-ctrl-btn" type="button" id="in-zoom-reset" title="Reset view" style="height:28px;padding:0 8px;font-size:11px;">reset</button>
+              </div>
+              <div id="in-map-tip" style="display:none;position:absolute;pointer-events:none;background:#1A1F1D;color:#FFFFFF;font-size:12px;line-height:17px;padding:6px 10px;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,0.18);max-width:230px;z-index:5;"></div>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px;color:var(--ink-muted);" id="in-legend"></div>
-            <p class="fc-caption" style="margin-top:6px;">Real state outlines (DataMeet Census 2011), OpenChargeMap station dots, and H3 hexagons. Sparse in most states because the open data is incomplete — not in the open data.</p>
+
+            <div id="in-legend" style="margin-top:8px;font-size:11.5px;color:var(--ink-muted);"></div>
+            <p class="fc-caption" style="margin-top:6px;">Drag to pan, scroll to zoom, click a state for details. Low figures mean not in the open data.</p>
           </div>
 
-          <div class="table-wrap" style="margin-top:0;max-height:580px;overflow-y:auto;">
-            <table class="fc-table ncr-table tabular-nums" id="in-st-table" style="font-size:12px;">
-              <thead>
-                <tr>
-                  <th data-in-sort="state" style="padding:8px 6px 8px 0;font-size:10.5px;">State <span class="sort-ind">↕</span></th>
-                  <th class="num" data-in-sort="pop" style="padding:8px 6px;font-size:10.5px;">Pop <span class="sort-ind">↕</span></th>
-                  <th class="num" data-in-sort="per100k" style="padding:8px 6px;font-size:10.5px;">EVs/100k <span class="sort-ind">↕</span></th>
-                  <th class="num" data-in-sort="evs" style="padding:8px 6px;font-size:10.5px;">EVs <span class="sort-ind">↕</span></th>
-                  <th class="num" data-in-sort="plugs" style="padding:8px 6px;font-size:10.5px;">Plugs<br>needed <span class="sort-ind">↕</span></th>
-                  <th class="num" data-in-sort="stations" style="padding:8px 6px;font-size:10.5px;">Stns <span class="sort-ind">↕</span></th>
-                  <th class="num" data-in-sort="points" style="padding:8px 6px;font-size:10.5px;">Pts <span class="sort-ind">↕</span></th>
-                  <th class="num" data-in-sort="fast" style="padding:8px 6px;font-size:10.5px;">Fast <span class="sort-ind">↕</span></th>
-                  <th class="num" data-in-sort="pmShare" style="padding:8px 0 8px 6px;font-size:10.5px;">PM E-DRIVE <span class="sort-ind">↕</span><br><span style="font-size:9.5px;font-weight:400;text-transform:none;">(computed)</span></th>
-                </tr>
-              </thead>
-              <tbody id="in-st-tbody"></tbody>
-            </table>
+          <div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:12px;font-weight:600;color:var(--ink-muted);">Rank by:</span>
+                <div class="seg-2" style="width:auto;display:inline-flex;" role="group" aria-label="Rank states by">
+                  <button class="seg-btn active" type="button" data-in-rank="evs" style="padding:4px 8px;font-size:11.5px;">total EVs</button>
+                  <button class="seg-btn" type="button" data-in-rank="per100k" style="padding:4px 8px;font-size:11.5px;">per 100,000 people</button>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <select id="in-pm-class" aria-label="PM E-DRIVE budget class" style="font-size:11.5px;padding:4px 6px;border:1px solid var(--border-warm);border-radius:6px;background:var(--bg-card);color:var(--ink);">
+                  <option value="e-2W/3W">e-2W/3W</option>
+                  <option value="e-4W fast">e-4W fast</option>
+                  <option value="e-bus">e-bus</option>
+                </select>
+                <div class="seg-2" style="width:auto;display:inline-flex;" role="group" aria-label="PM E-DRIVE rule">
+                  <button class="seg-btn active" type="button" data-in-pm-rule="A" style="padding:4px 8px;font-size:11.5px;">Rule A</button>
+                  <button class="seg-btn" type="button" data-in-pm-rule="B" style="padding:4px 8px;font-size:11.5px;">Rule B</button>
+                </div>
+              </div>
+            </div>
+            <div class="table-wrap" style="margin-top:0;max-height:540px;overflow-y:auto;">
+              <table class="fc-table ncr-table tabular-nums" id="in-st-table" style="font-size:12px;">
+                <thead>
+                  <tr>
+                    <th data-in-sort="state" style="padding:8px 6px 8px 0;font-size:10.5px;">State <span class="sort-ind">↕</span></th>
+                    <th class="num" data-in-sort="pop" style="padding:8px 6px;font-size:10.5px;">Pop <span class="sort-ind">↕</span></th>
+                    <th class="num" data-in-sort="per100k" style="padding:8px 6px;font-size:10.5px;">EVs/100k <span class="sort-ind">↕</span></th>
+                    <th class="num" data-in-sort="evs" style="padding:8px 6px;font-size:10.5px;">EVs <span class="sort-ind">↕</span></th>
+                    <th class="num" data-in-sort="plugs" style="padding:8px 6px;font-size:10.5px;">Plugs<br>needed <span class="sort-ind">↕</span></th>
+                    <th class="num" data-in-sort="stations" style="padding:8px 6px;font-size:10.5px;">Stations <span class="sort-ind">↕</span></th>
+                    <th class="num" data-in-sort="points" style="padding:8px 6px;font-size:10.5px;">Pts <span class="sort-ind">↕</span></th>
+                    <th class="num" data-in-sort="fast" style="padding:8px 6px;font-size:10.5px;">Fast <span class="sort-ind">↕</span></th>
+                    <th class="num" data-in-sort="pmShare" style="padding:8px 0 8px 6px;font-size:10.5px;">PM E-DRIVE <span class="sort-ind">↕</span><br><span id="in-pm-sub" style="font-size:9.5px;font-weight:400;text-transform:none;">share of e-2W/3W, Rule A (computed)</span></th>
+                  </tr>
+                </thead>
+                <tbody id="in-st-tbody"></tbody>
+              </table>
+            </div>
+            <p class="fc-caption" style="margin-top:8px;">State rows use the all-states VAHAN download; Delhi's model uses the Delhi active-vehicle count (4,76,964).</p>
           </div>
         </div>
       </section>
@@ -367,20 +441,55 @@ async function renderIndiaWide(panel) {
   const MAX_LON = 98.2;
   const MIN_LAT = 6.2;
   const MAX_LAT = 37.8;
-  const proj = (lat, lon) => [
-    ((lon - MIN_LON) / (MAX_LON - MIN_LON)) * W,
-    ((MAX_LAT - lat) / (MAX_LAT - MIN_LAT)) * H,
-  ];
-  const shapes = shapesData.states || [];
-  const maxEvs = Math.max(...rows.map((r) => r.evs || 0), 1);
-  const maxPer100k = Math.max(...rows.map((r) => r.per100k || 0), 1);
 
-  function shadeColor(name) {
-    if (fillMode === "none") return "#FFFFFF";
+  const proj = (lat, lon) => {
+    const nx = (lon - MIN_LON) / (MAX_LON - MIN_LON);
+    const ny = (MAX_LAT - lat) / (MAX_LAT - MIN_LAT);
+    return [((nx - 0.5) * zoom + 0.5) * W + panX, ((ny - 0.5) * zoom + 0.5) * H + panY];
+  };
+  const invProj = (px, py) => {
+    const nx = (px - panX) / W - 0.5;
+    const ny = (py - panY) / H - 0.5;
+    const lon = MIN_LON + (nx / zoom + 0.5) * (MAX_LON - MIN_LON);
+    const lat = MAX_LAT - (ny / zoom + 0.5) * (MAX_LAT - MIN_LAT);
+    return [lon, lat];
+  };
+
+  const shapes = shapesData.states || [];
+  const SMALL_STATES = new Set([
+    "Delhi",
+    "Chandigarh",
+    "Goa",
+    "Puducherry",
+    "Sikkim",
+    "Lakshadweep",
+    "Andaman & Nicobar Islands",
+    "Dadra & Nagar Haveli and Daman & Diu",
+    "Daman & Diu",
+    "Dadra & Nagar Haveli",
+  ]);
+  const smallCentroids = [];
+  shapes.forEach((s) => {
+    if (!SMALL_STATES.has(s.state) || !s.rings || !s.rings[0] || !s.rings[0].length) return;
+    let slon = 0;
+    let slat = 0;
+    const ring = s.rings[0];
+    ring.forEach(([lo, la]) => {
+      slon += lo;
+      slat += la;
+    });
+    smallCentroids.push({ state: s.state, lon: slon / ring.length, lat: slat / ring.length });
+  });
+
+  function metricMax() {
+    const m = METRIC_META[metricMode];
+    return Math.max(...rows.map((r) => m.val(r)), 1);
+  }
+
+  function shadeColor(name, maxV) {
     const r = byState[name];
     if (!r) return "#EFEAE0";
-    const raw = fillMode === "evs" ? (r.evs || 0) / maxEvs : (r.per100k || 0) / maxPer100k;
-    const t = Math.pow(Math.max(0, Math.min(1, raw)), 0.55);
+    const t = Math.pow(Math.max(0, Math.min(1, METRIC_META[metricMode].val(r) / maxV)), 0.55);
     const lerp = (a, b) => Math.round(a + (b - a) * t);
     return `rgb(${lerp(240, 15)}, ${lerp(247, 107)}, ${lerp(244, 92)})`;
   }
@@ -399,7 +508,13 @@ async function renderIndiaWide(panel) {
     return inside;
   }
 
-  function hitState(lon, lat) {
+  function hitState(lon, lat, px, py) {
+    if (px != null && py != null) {
+      for (const c of smallCentroids) {
+        const [cx, cy] = proj(c.lat, c.lon);
+        if (Math.hypot(px - cx, py - cy) <= 9) return c.state;
+      }
+    }
     for (const s of shapes) {
       for (const ring of s.rings || []) {
         if (pointInRing(lon, lat, ring)) return s.state;
@@ -408,29 +523,33 @@ async function renderIndiaWide(panel) {
     return null;
   }
 
-  function drawLegend() {
-    if (layerMode === "res6" || layerMode === "res7") {
-      legend.innerHTML = `
-        <span><span class="swatch" style="background:#9ED0C1;margin-right:5px;"></span>1 station</span>
-        <span><span class="swatch" style="background:#0F6B5C;margin-right:5px;"></span>Many stations (H3 ${layerMode})</span>
-      `;
-    } else if (layerMode === "fast") {
-      legend.innerHTML = `
-        <span><span class="swatch" style="background:#C8452B;border-radius:50%;margin-right:5px;"></span>Fast DC station (open data)</span>
-      `;
-    } else {
-      legend.innerHTML = `
-        <span><span class="swatch" style="background:#0F6B5C;border-radius:50%;margin-right:5px;"></span>Slow / other</span>
-        <span><span class="swatch" style="background:#C8452B;border-radius:50%;margin-right:5px;"></span>Fast DC</span>
-      `;
-    }
+  function drawLegend(maxV) {
+    const m = METRIC_META[metricMode];
+    const maxLbl = metricMode === "plugsPer100k" ? maxV.toFixed(1) : fmt(Math.round(maxV));
+    const stnHtml =
+      stationMode === "off"
+        ? ""
+        : stationMode === "fast"
+        ? `<span><span class="swatch" style="background:#C8452B;border-radius:50%;margin-right:4px;"></span>Fast DC</span>`
+        : `<span><span class="swatch" style="background:#0F6B5C;border-radius:50%;margin-right:4px;"></span>Slow / other</span><span><span class="swatch" style="background:#C8452B;border-radius:50%;margin-right:4px;"></span>Fast DC</span>`;
+    legend.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span><b>${m.label}</b>${m.note ? ` <span class="fc-assumed-chip" style="padding:1px 6px;font-size:10px;">${m.note}</span>` : ""}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
+        <span>0</span>
+        <span style="flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg, #F0F7F4 0%, #0F6B5C 100%);border:1px solid var(--border-warm);"></span>
+        <span>${maxLbl}</span>
+      </div>
+      ${stnHtml ? `<div style="display:flex;gap:12px;margin-top:6px;">${stnHtml}</div>` : ""}
+    `;
   }
 
   function drawMap() {
+    const maxV = metricMax();
     ctx.fillStyle = "#F0F5F2";
     ctx.fillRect(0, 0, W, H);
 
-    // State boundary polygons ([lon, lat])
     shapes.forEach((s) => {
       ctx.beginPath();
       (s.rings || []).forEach((ring) => {
@@ -441,16 +560,17 @@ async function renderIndiaWide(panel) {
         });
         ctx.closePath();
       });
-      ctx.fillStyle = shadeColor(s.state);
+      ctx.fillStyle = shadeColor(s.state, maxV);
       ctx.fill();
-      ctx.strokeStyle = s.state === hoveredState ? "#0F6B5C" : "#C9C2B5";
-      ctx.lineWidth = s.state === hoveredState ? 1.8 : 0.7;
+      const isSel = s.state === selectedState;
+      const isHov = s.state === hoveredState;
+      ctx.strokeStyle = isSel ? "#C8452B" : isHov ? "#0F6B5C" : "#C9C2B5";
+      ctx.lineWidth = isSel ? 2.2 : isHov ? 1.6 : 0.7;
       ctx.stroke();
     });
 
-    // Optional H3 hex layer ([lat, lon] x 6)
-    if (layerMode === "res6" || layerMode === "res7") {
-      const cells = hexGeo[layerMode] || [];
+    if (hexMode === "res6" || hexMode === "res7") {
+      const cells = hexGeo[hexMode] || [];
       const maxStn = Math.max(...cells.map((c) => c.stations || 0), 1);
       cells.forEach((c) => {
         if (!c.b || !c.b.length) return;
@@ -463,33 +583,93 @@ async function renderIndiaWide(panel) {
           else ctx.lineTo(x, y);
         });
         ctx.closePath();
-        ctx.fillStyle = `rgba(${lerp(140, 15)}, ${lerp(205, 107)}, ${lerp(185, 92)}, 0.85)`;
+        ctx.fillStyle = `rgba(${lerp(245, 200)}, ${lerp(185, 69)}, ${lerp(66, 43)}, 0.88)`;
         ctx.fill();
-        ctx.strokeStyle = "rgba(15, 107, 92, 0.35)";
-        ctx.lineWidth = 0.5;
+        ctx.strokeStyle = "rgba(26, 31, 29, 0.45)";
+        ctx.lineWidth = 0.7;
         ctx.stroke();
       });
-    } else {
-      // OpenChargeMap station dots ([lat, lon, is_fast])
+    }
+
+    if (stationMode !== "off") {
       (na.dots || []).forEach(([la, lo, isFast]) => {
-        if (layerMode === "fast" && !isFast) return;
+        if (stationMode === "fast" && !isFast) return;
         const [x, y] = proj(la, lo);
         ctx.fillStyle = isFast ? "#C8452B" : "#0F6B5C";
         ctx.beginPath();
-        ctx.arc(x, y, isFast ? 2.4 : 1.7, 0, Math.PI * 2);
+        ctx.arc(x, y, isFast ? 2.2 : 1.5, 0, Math.PI * 2);
         ctx.fill();
       });
     }
-    drawLegend();
+
+    // Small-state / UT ring markers so they are easy to see & click
+    smallCentroids.forEach((c) => {
+      const [cx, cy] = proj(c.lat, c.lon);
+      const isSel = c.state === selectedState;
+      const isHov = c.state === hoveredState;
+      ctx.beginPath();
+      ctx.arc(cx, cy, isSel ? 6 : 4.5, 0, Math.PI * 2);
+      ctx.strokeStyle = isSel ? "#C8452B" : isHov ? "#0F6B5C" : "#1A1F1D";
+      ctx.lineWidth = isSel ? 2 : 1.3;
+      ctx.stroke();
+    });
+
+    drawLegend(maxV);
   }
 
+  function openStateDrawer(stName) {
+    const r = byState[stName];
+    if (!r || typeof openDrawer !== "function") return;
+    selectedState = stName;
+    drawMap();
+    renderTable();
+    openDrawer(
+      `
+      <span class="basis-chip assumed">Lower bound</span>
+      <h3 class="drawer-title">${r.state}</h3>
+      <div class="cell-kv-list tabular-nums">
+        <div class="cell-kv-row"><span class="cell-kv-key">Population</span><span class="cell-kv-val">${r.pop != null ? fmt(r.pop) : "–"}</span></div>
+        <div class="cell-kv-row"><span class="cell-kv-key">EVs (VAHAN)</span><span class="cell-kv-val">${fmt(r.evs)}</span></div>
+        <div class="cell-kv-row"><span class="cell-kv-key">EVs per 100,000</span><span class="cell-kv-val">${r.per100k != null ? fmt(Math.round(r.per100k)) : "–"}</span></div>
+        <div class="cell-kv-row"><span class="cell-kv-key">Plugs needed</span><span class="cell-kv-val">${fmt(r.plugs)}</span></div>
+        <div class="cell-kv-row"><span class="cell-kv-key">Stations found (open data)</span><span class="cell-kv-val">${fmt(r.stations)}</span></div>
+        <div class="cell-kv-row"><span class="cell-kv-key">Points</span><span class="cell-kv-val">${fmt(r.points)}</span></div>
+        <div class="cell-kv-row"><span class="cell-kv-key">Fast points</span><span class="cell-kv-val">${fmt(r.fast)}</span></div>
+        <div class="cell-kv-row"><span class="cell-kv-key">PM E-DRIVE share (computed)</span><span class="cell-kv-val">${r.pmShare != null ? r.pmShare.toFixed(1) + "%" : "–"}</span></div>
+      </div>
+      <p class="fc-caption" style="margin-top:14px;">Low open-data counts mean not in the open data. Open data is thin in most states, not because chargers are absent.</p>
+      `,
+      () => {
+        selectedState = null;
+        drawMap();
+        renderTable();
+      }
+    );
+  }
+
+  cv.addEventListener("mousedown", (e) => {
+    drag = { x: e.clientX, y: e.clientY, px: panX, py: panY, moved: false };
+    cv.style.cursor = "grabbing";
+  });
+  window.addEventListener("mouseup", () => {
+    drag = null;
+    cv.style.cursor = "grab";
+  });
   cv.addEventListener("mousemove", (e) => {
+    if (drag) {
+      const dx = e.clientX - drag.x;
+      const dy = e.clientY - drag.y;
+      if (Math.hypot(dx, dy) > 3) drag.moved = true;
+      panX = drag.px + dx;
+      panY = drag.py + dy;
+      drawMap();
+      return;
+    }
     const rect = cv.getBoundingClientRect();
     const px = ((e.clientX - rect.left) / rect.width) * W;
     const py = ((e.clientY - rect.top) / rect.height) * H;
-    const lon = MIN_LON + (px / W) * (MAX_LON - MIN_LON);
-    const lat = MAX_LAT - (py / H) * (MAX_LAT - MIN_LAT);
-    const st = hitState(lon, lat);
+    const [lon, lat] = invProj(px, py);
+    const st = hitState(lon, lat, px, py);
     if (st !== hoveredState) {
       hoveredState = st;
       drawMap();
@@ -499,11 +679,12 @@ async function renderIndiaWide(panel) {
       return;
     }
     const r = byState[st];
+    const m = METRIC_META[metricMode];
     tip.innerHTML = r
-      ? `<b>${r.state}</b><br>EVs: ${fmt(r.evs)} (${r.per100k != null ? fmt(r.per100k) : "–"}/100k)<br>Open data: ${fmt(r.stations)} stations · ${fmt(r.points)} pts (${fmt(r.fast)} fast)<br>PM E-DRIVE share: ${r.pmShare != null ? r.pmShare.toFixed(1) + "%" : "–"} (computed)`
-      : `<b>${st}</b><br>No matched row`;
+      ? `<b>${r.state}</b><br>${m.short}: <b>${m.format(r)}</b>`
+      : `<b>${st}</b>`;
     tip.style.display = "block";
-    tip.style.left = Math.min(e.clientX - rect.left + 12, rect.width - 230) + "px";
+    tip.style.left = Math.min(e.clientX - rect.left + 12, rect.width - 200) + "px";
     tip.style.top = Math.max(e.clientY - rect.top - 10, 8) + "px";
   });
   cv.addEventListener("mouseleave", () => {
@@ -511,20 +692,97 @@ async function renderIndiaWide(panel) {
     tip.style.display = "none";
     drawMap();
   });
+  cv.addEventListener("click", (e) => {
+    if (drag && drag.moved) return;
+    const rect = cv.getBoundingClientRect();
+    const px = ((e.clientX - rect.left) / rect.width) * W;
+    const py = ((e.clientY - rect.top) / rect.height) * H;
+    const [lon, lat] = invProj(px, py);
+    const st = hitState(lon, lat, px, py);
+    if (st) openStateDrawer(st);
+  });
+  cv.addEventListener(
+    "wheel",
+    (e) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+      zoom = Math.max(1, Math.min(8, zoom * factor));
+      if (zoom === 1) {
+        panX = 0;
+        panY = 0;
+      }
+      drawMap();
+    },
+    { passive: false }
+  );
 
-  panel.querySelectorAll("[data-in-layer]").forEach((btn) =>
+  document.getElementById("in-zoom-in").addEventListener("click", () => {
+    zoom = Math.min(8, zoom * 1.35);
+    drawMap();
+  });
+  document.getElementById("in-zoom-out").addEventListener("click", () => {
+    zoom = Math.max(1, zoom / 1.35);
+    if (zoom === 1) {
+      panX = 0;
+      panY = 0;
+    }
+    drawMap();
+  });
+  document.getElementById("in-zoom-reset").addEventListener("click", () => {
+    zoom = 1;
+    panX = 0;
+    panY = 0;
+    drawMap();
+  });
+
+  panel.querySelectorAll("[data-in-metric]").forEach((btn) =>
     btn.addEventListener("click", () => {
-      layerMode = btn.dataset.inLayer;
-      panel.querySelectorAll("[data-in-layer]").forEach((b) => b.classList.toggle("active", b === btn));
+      metricMode = btn.dataset.inMetric;
+      panel.querySelectorAll("[data-in-metric]").forEach((b) => b.classList.toggle("active", b === btn));
       drawMap();
     })
   );
-  const fillSel = document.getElementById("in-fill-sel");
-  fillSel.addEventListener("change", () => {
-    fillMode = fillSel.value;
-    drawMap();
+  panel.querySelectorAll("[data-in-stn]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      stationMode = btn.dataset.inStn;
+      panel.querySelectorAll("[data-in-stn]").forEach((b) => b.classList.toggle("active", b === btn));
+      drawMap();
+    })
+  );
+  panel.querySelectorAll("[data-in-hex]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      hexMode = btn.dataset.inHex;
+      panel.querySelectorAll("[data-in-hex]").forEach((b) => b.classList.toggle("active", b === btn));
+      drawMap();
+    })
+  );
+  panel.querySelectorAll("[data-in-rank]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      sortKey = btn.dataset.inRank;
+      sortAsc = false;
+      panel.querySelectorAll("[data-in-rank]").forEach((b) => b.classList.toggle("active", b === btn));
+      renderTable();
+    })
+  );
+
+  panel.querySelectorAll("[data-in-pm-rule]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      pmRule = btn.dataset.inPmRule;
+      panel.querySelectorAll("[data-in-pm-rule]").forEach((b) => b.classList.toggle("active", b === btn));
+      updatePmShares();
+      const sub = document.getElementById("in-pm-sub");
+      if (sub) sub.textContent = `share of ${pmClass}, Rule ${pmRule} (computed)`;
+      renderTable();
+    })
+  );
+  const pmClassSel = document.getElementById("in-pm-class");
+  pmClassSel.addEventListener("change", () => {
+    pmClass = pmClassSel.value;
+    updatePmShares();
+    const sub = document.getElementById("in-pm-sub");
+    if (sub) sub.textContent = `share of ${pmClass}, Rule ${pmRule} (computed)`;
+    renderTable();
   });
-  drawMap();
 
   const tbody = document.getElementById("in-st-tbody");
   const headers = panel.querySelectorAll("#in-st-table th[data-in-sort]");
@@ -543,7 +801,7 @@ async function renderIndiaWide(panel) {
     tbody.innerHTML = sorted
       .map(
         (r) => `
-      <tr>
+      <tr data-in-row="${r.state}" style="cursor:pointer;${r.state === selectedState ? "background-color:var(--bg-accent-soft);" : ""}">
         <td style="font-weight:600;padding:8px 6px 8px 0;font-size:12px;">${r.state}</td>
         <td class="num" style="padding:8px 6px;font-size:12px;">${r.pop != null ? fmt(r.pop) : "–"}</td>
         <td class="num" style="padding:8px 6px;font-size:12px;">${r.per100k != null ? fmt(r.per100k) : "–"}</td>
@@ -557,6 +815,9 @@ async function renderIndiaWide(panel) {
     `
       )
       .join("");
+    tbody.querySelectorAll("tr[data-in-row]").forEach((tr) =>
+      tr.addEventListener("click", () => openStateDrawer(tr.dataset.inRow))
+    );
   }
 
   headers.forEach((th) =>
@@ -570,6 +831,8 @@ async function renderIndiaWide(panel) {
       renderTable();
     })
   );
+
+  drawMap();
   renderTable();
 }
 

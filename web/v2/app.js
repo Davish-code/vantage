@@ -53,7 +53,14 @@ document.addEventListener("keydown", (e) => {
 
 document.addEventListener("click", (e) => {
   if (!drawerEl.classList.contains("open")) return;
-  if (drawerEl.contains(e.target) || e.target.closest(".kpi-card") || e.target.id === "map-canvas") return;
+  if (
+    drawerEl.contains(e.target) ||
+    e.target.closest(".kpi-card") ||
+    e.target.id === "map-canvas" ||
+    e.target.id === "in-dots-cv" ||
+    e.target.closest("tr[data-in-row]")
+  )
+    return;
   closeDrawer();
 });
 
